@@ -21,10 +21,12 @@ const baseStyles =
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
     "bg-brand-primary text-foreground hover:bg-brand-secondary focus-visible:outline-brand-accent",
-  secondary: "bg-surface-elevated text-foreground hover:bg-surface-muted focus-visible:outline-brand-accent",
+  secondary:
+    "bg-surface-elevated text-foreground hover:bg-surface-muted focus-visible:outline-brand-accent",
   outline:
     "border border-border text-foreground hover:bg-surface-elevated hover:border-brand-accent focus-visible:outline-brand-accent",
-  ghost: "text-foreground-muted hover:text-foreground hover:bg-surface-elevated focus-visible:outline-brand-accent",
+  ghost:
+    "text-foreground-muted hover:text-foreground hover:bg-surface-elevated focus-visible:outline-brand-accent",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -43,7 +45,11 @@ export interface ButtonStyleOptions {
  * Resolve as classes visuais do botão. Reutilizável por elementos que
  * precisam da mesma aparência sem o elemento <button> (ex.: <a>).
  */
-export const buttonStyles = ({ variant = "primary", size = "md", className }: ButtonStyleOptions = {}) =>
+export const buttonStyles = ({
+  variant = "primary",
+  size = "md",
+  className,
+}: ButtonStyleOptions = {}) =>
   twMerge(clsx(baseStyles, variantStyles[variant], sizeStyles[size], className));
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
