@@ -98,7 +98,7 @@ export const TripInMotionSection: React.FC = () => {
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
-              <WhatsAppCta source="hero" size="md" variant="primary" aria-label={t.primaryCtaAria}>
+              <WhatsAppCta source="trip_in_motion" size="md" variant="primary" aria-label={t.primaryCtaAria}>
                 {t.primaryCta}
               </WhatsAppCta>
               <Button variant="outline" size="md" asChild>

@@ -41,6 +41,23 @@ describe("Issue #19 — Seção Sua Viagem em Movimento", () => {
 
     const exploreLink = screen.getByRole("link", { name: "Explorar destinos" });
     expect(exploreLink).toHaveAttribute("href", "#destinos");
+    // A11y: o CTA secundário deve ser um <a> real, nunca aninhado em <button>
+    expect(exploreLink.tagName).toBe("A");
+    expect(exploreLink.closest("button")).toBeNull();
+  });
+
+  it("identifica a conversão do WhatsApp como trip_in_motion", () => {
+    render(
+      <LocaleProvider initialLocale="pt">
+        <TripInMotionSection />
+      </LocaleProvider>
+    );
+
+    const whatsappCta = screen.getByRole("link", {
+      name: "Planeje sua viagem no WhatsApp (abre em nova aba)",
+    });
+    const text = decodeURIComponent(whatsappCta.getAttribute("href") ?? "");
+    expect(text).toContain("Sua viagem em movimento");
   });
 
   it("renderiza corretamente em EN e ES via LocaleProvider", () => {
