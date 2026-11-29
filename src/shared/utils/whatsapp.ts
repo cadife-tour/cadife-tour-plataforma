@@ -13,7 +13,7 @@ export interface WhatsAppUrlOptions {
   customMessage?: string;
 }
 
-const destinationSpecificMessages: Record<Locale, Record<string, string>> = {
+export const destinationSpecificMessages: Record<Locale, Record<string, string>> = {
   pt: {
     chile:
       "Olá! Estava conhecendo o Chile no site da CADIFE Tour e gostaria de conversar sobre essa viagem.",
@@ -79,6 +79,11 @@ const destinationSpecificMessages: Record<Locale, Record<string, string>> = {
   },
 };
 
+const destinationMessageAliases: Record<string, string> = {
+  resorts: "resort",
+  "rio-de-janeiro": "brasil",
+};
+
 const defaultMessages: Record<Locale, Record<string, string>> = {
   pt: {
     general: "Olá! Gostaria de conversar com um consultor da CADIFE Tour sobre uma viagem.",
@@ -122,6 +127,8 @@ export const sectionSpecificMessages: Record<Locale, Record<string, string>> = {
       "Olá! Gostaria de receber uma proposta personalizada de roteiro e cotação da CADIFE Tour.",
     footer:
       "Olá! Gostaria de tirar dúvidas sobre as opções de viagens da CADIFE Tour com um consultor.",
+    trip_in_motion:
+      'Olá! Vi a seção "Sua viagem em movimento" no site da CADIFE Tour e gostaria de iniciar o planejamento de uma viagem sob medida.',
   },
   en: {
     header: "Hello! I would like to speak with a CADIFE Tour consultant to plan my next journey.",
@@ -140,6 +147,8 @@ export const sectionSpecificMessages: Record<Locale, Record<string, string>> = {
       "Hello! I would like to receive a tailored itinerary proposal and travel quote from CADIFE Tour.",
     footer:
       "Hello! I would like assistance via WhatsApp to ask questions and plan my journey with CADIFE Tour.",
+    trip_in_motion:
+      'Hello! I saw the "Your journey in motion" section on the CADIFE Tour website and would like to start planning a tailored trip.',
   },
   es: {
     header: "¡Hola! Quisiera hablar con un asesor de CADIFE Tour para planificar mi próximo viaje.",
@@ -158,6 +167,8 @@ export const sectionSpecificMessages: Record<Locale, Record<string, string>> = {
       "¡Hola! Quisiera recibir una propuesta de itinerario personalizada y cotización de CADIFE Tour.",
     footer:
       "¡Hola! Quisiera consultar dudas sobre las opciones de viaje de CADIFE Tour con un asesor.",
+    trip_in_motion:
+      '¡Hola! Vi la sección "Tu viaje en movimiento" en el sitio web de CADIFE Tour y me gustaría empezar a planificar un viaje a medida.',
   },
 };
 
@@ -199,8 +210,9 @@ export function buildWhatsAppUrl(options: WhatsAppUrlOptions): string {
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(customMessage)}`;
   }
 
-  // 2. Destino específico por slug
-  const destKey = destination?.toLowerCase().trim();
+  // 2. Destino específico por slug (incluindo aliases oficiais de rota/config)
+  const rawDestKey = destination?.toLowerCase().trim();
+  const destKey = rawDestKey ? (destinationMessageAliases[rawDestKey] ?? rawDestKey) : undefined;
   if (destKey && destinationSpecificMessages[locale]?.[destKey]) {
     const specificMessage = destinationSpecificMessages[locale][destKey];
     return `https://wa.me/${cleanPhone}?text=${encodeURIComponent(specificMessage)}`;

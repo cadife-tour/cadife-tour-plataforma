@@ -11,6 +11,20 @@ describe("Shared UI Primitives", () => {
     expect(button).toBeInTheDocument();
   });
 
+  it("asChild renderiza o filho como raiz, sem aninhar elementos interativos", () => {
+    const { container } = render(
+      <Button asChild variant="outline" size="lg">
+        <a href="#destinos">Explorar destinos</a>
+      </Button>
+    );
+
+    const link = screen.getByRole("link", { name: /explorar destinos/i });
+    expect(link.tagName).toBe("A");
+    expect(link).toHaveAttribute("href", "#destinos");
+    expect(container.querySelector("button")).toBeNull();
+    expect(link).toHaveClass("h-12", "border");
+  });
+
   it("renders Container with children and correct sizing", () => {
     render(
       <Container size="lg" data-testid="container-el">
