@@ -350,7 +350,15 @@ function DestinationExperience({
   }, [autoAdvance, useStaticFallback]);
 
   useEffect(() => {
-    if (!autoAdvance || !playlist || playlistIndex === undefined) return;
+    if (
+      !autoAdvance ||
+      !hydrated ||
+      useStaticFallback ||
+      !playlist ||
+      playlistIndex === undefined
+    ) {
+      return;
+    }
     const nextIdx = (playlistIndex + 1) % playlist.length;
     const nextDest = getDestinationConfig(playlist[nextIdx]);
     if (nextDest.media.videoSrc) {
@@ -365,7 +373,7 @@ function DestinationExperience({
         }
       };
     }
-  }, [autoAdvance, playlist, playlistIndex]);
+  }, [autoAdvance, hydrated, playlist, playlistIndex, useStaticFallback]);
 
   useEffect(() => {
     const element = sharedFrame ? track : containerRef.current;
@@ -510,7 +518,7 @@ function DestinationExperience({
             playsInline
             muted
             autoPlay={autoAdvance}
-            preload={nearby ? "auto" : "none"}
+            preload={hydrated && nearby ? "auto" : "none"}
             aria-hidden="true"
             onError={() => setMediaFailed(true)}
             onEnded={handleEnded}
