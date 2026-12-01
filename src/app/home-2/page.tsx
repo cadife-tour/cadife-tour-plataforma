@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { LandingSections } from "@/features/marketing/LandingSections";
+import { GoogleReviewsSlot } from "@/features/reviews/GoogleReviewsSlot";
 import { HomePageSwitcher } from "@/features/marketing/HomePageSwitcher";
 import { ContinuousJourneyHero } from "@/features/travel-experience/components/ContinuousJourneyHero";
 
@@ -14,7 +15,7 @@ export default function AlternativeHomePage() {
     <div className="flex flex-col">
       <HomePageSwitcher current={2} />
       <ContinuousJourneyHero />
-      <LandingSections />
+      <LandingSections reviews={<GoogleReviewsSlot />} />
     </div>
   );
 }

@@ -26,16 +26,6 @@ export interface HowItWorksStep {
   description: Record<Locale, string>;
 }
 
-export interface TestimonialItem {
-  id: string;
-  author: string;
-  origin?: string;
-  text: Record<Locale, string>;
-  rating: number; // 1 a 5
-  source: "google_verified" | "direct_client" | "pending_verification";
-  verificationUrl?: string;
-}
-
 export interface FaqItem {
   question: Record<Locale, string>;
   answer: Record<Locale, string>;
@@ -106,5 +96,6 @@ export interface ContactInfo {
   cadasturNumber?: string;
   cadasturVerificationUrl?: string;
   isCadasturPending?: boolean;
-  googleReviewsUrl?: string;
+  googleReviewsUrl: string;
+  googleWriteReviewUrl: string;
 }

@@ -40,6 +40,11 @@ export type AnalyticsEventMap = {
     locale: Locale;
   };
 
+  /** Mede a intenção de escrever uma nova avaliação no Google */
+  google_write_review_clicked: {
+    locale: Locale;
+  };
+
   /** Telemetria técnica do status de inicialização/fallback da camada visual */
   webgl_status: {
     status:
