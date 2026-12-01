@@ -113,6 +113,10 @@ npm run build
 
 ---
 
+### Avaliações do Google
+
+Modos, variáveis, diagnóstico e pendências estão em [docs/GOOGLE_REVIEWS.md](docs/GOOGLE_REVIEWS.md).
+
 ### Biblioteca de componentes
 
 Execute a aplicação e abra `/design-system` para consultar os tokens visuais e exemplos

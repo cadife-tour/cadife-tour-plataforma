@@ -2,7 +2,6 @@ import type {
   DestinationItem,
   AgencyValueItem,
   HowItWorksStep,
-  TestimonialItem,
   FaqItem,
   ContactInfo,
   InstitutionalInfo,
@@ -98,7 +97,12 @@ export const contactInfo: ContactInfo = {
   cadasturNumber: institutionalInfo.cadastur.number,
   cadasturVerificationUrl: institutionalInfo.cadastur.verificationUrl,
   isCadasturPending: institutionalInfo.cadastur.isPending,
-  googleReviewsUrl: "https://maps.google.com",
+  googleReviewsUrl:
+    process.env.NEXT_PUBLIC_GOOGLE_REVIEWS_URL?.trim() ||
+    "https://maps.google.com/maps?cid=13963826498376935666",
+  googleWriteReviewUrl:
+    process.env.NEXT_PUBLIC_GOOGLE_WRITE_REVIEW_URL?.trim() ||
+    "https://search.google.com/local/writereview?placeid=ChIJ88Rqe530BaYR8qjxfDd6ycE",
 };
 
 /**
@@ -324,36 +328,6 @@ export const agencyValues: AgencyValueItem[] = [
       en: "Every element is shaped to your pace — whether a family journey, honeymoon, or expedition.",
       es: "Cada detalle adaptado a su ritmo — viaje familiar, luna de miel o expedición.",
     },
-  },
-];
-
-/**
- * Avaliações e Prova Social (Aguardando homologação de links diretos pela CADIFE)
- */
-export const testimonialsData: TestimonialItem[] = [
-  {
-    id: "test-1",
-    author: "Cliente CADIFE Tour",
-    origin: "Viagem Europa em Família",
-    text: {
-      pt: "Excelente atendimento e planejamento do roteiro. Todo o suporte com traslados e hotéis foi impecável do início ao fim.",
-      en: "Outstanding service and itinerary planning. Hotel bookings and transfers were seamless from start to finish.",
-      es: "Excelente atención y planificación del itinerario. El soporte en traslados y hoteles fue impecable.",
-    },
-    rating: 5,
-    source: "direct_client",
-  },
-  {
-    id: "test-2",
-    author: "Cliente CADIFE Tour",
-    origin: "Ecoturismo & Vinhedos",
-    text: {
-      pt: "A consultoria entendeu exatamente o que queríamos em Mendoza. As vinícolas e passeios foram perfeitos.",
-      en: "The team understood exactly what we wanted in Mendoza. The winery visits and tours were top notch.",
-      es: "El equipo entendió exactamente lo que buscábamos en Mendoza. Las visitas a bodegas fueron perfectas.",
-    },
-    rating: 5,
-    source: "direct_client",
   },
 ];
 
