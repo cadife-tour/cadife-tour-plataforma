@@ -174,14 +174,22 @@ export const Header: React.FC = () => {
 
   return (
     <header
-      className={`fixed left-0 right-0 top-0 z-50 w-full px-2 transition-all duration-reveal ease-standard motion-reduce:transition-none sm:px-4 ${
+      className={`fixed left-0 right-0 top-0 z-50 w-full px-2 transition-all duration-reveal ease-standard motion-reduce:transition-none sm:px-4 lg:px-0 ${
         isScrolled ? "pt-2" : "pt-3 sm:pt-4"
       }`}
     >
-      <div className="mx-auto w-full max-w-7xl">
+      {/* Esfumado atrás da pílula (PR #77): o conteúdo some antes de encostar na barra. */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-[var(--nav-scrim-height)] bg-gradient-to-b from-background/90 via-background/50 to-transparent transition-opacity duration-reveal motion-reduce:transition-none ${
+          isScrolled ? "opacity-100" : "opacity-0"
+        }`}
+      />
+      <div className="mx-auto w-full lg:w-[var(--header-desktop-width)]">
         <LiquidGlassSurface
-          look={glassPresets.bar}
-          className="liquid-glass-strong grid h-14 grid-cols-[1fr_auto] items-center gap-4 rounded-full pl-4 pr-2 sm:h-16 sm:pl-5 sm:pr-3 lg:grid-cols-[1fr_auto_1fr]"
+          look={isScrolled ? glassPresets.navScrolled : glassPresets.nav}
+          data-elevated={isScrolled}
+          className="liquid-glass-nav grid h-14 grid-cols-[1fr_auto] items-center gap-4 rounded-full pl-4 pr-2 sm:h-16 sm:pl-5 sm:pr-3 lg:h-[clamp(4rem,3.2vw,5rem)] lg:grid-cols-[1fr_auto_1fr] lg:px-[clamp(1.25rem,1.5vw,2.5rem)]"
         >
           {/* Logo */}
           <div className="flex items-center justify-self-start">
@@ -196,13 +204,16 @@ export const Header: React.FC = () => {
                 width={160}
                 height={40}
                 priority
-                className="h-7 w-auto object-contain transition-transform duration-reveal ease-standard group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none sm:h-9"
+                className="h-7 w-auto object-contain transition-transform duration-reveal ease-standard group-hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none sm:h-9 lg:h-[clamp(2.25rem,2vw,3rem)]"
               />
             </a>
           </div>
 
           {/* Desktop Navigation (centered) */}
-          <nav className="hidden items-center gap-1 justify-self-center lg:flex" aria-label={t.nav}>
+          <nav
+            className="hidden items-center gap-1 justify-self-center lg:flex lg:gap-[clamp(0.25rem,0.5vw,0.75rem)]"
+            aria-label={t.nav}
+          >
             {navigationItems.map((item) => {
               const isActive = activeSectionId === item.sectionId;
               return (
@@ -210,7 +221,7 @@ export const Header: React.FC = () => {
                   key={item.key}
                   href={hrefForSection(item.sectionId)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`rounded-full px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
+                  className={`rounded-full px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:text-[clamp(0.875rem,0.35vw+0.55rem,1.125rem)] ${
                     isActive
                       ? "bg-white/15 text-white"
                       : "text-white/80 hover:bg-white/10 hover:text-white"
