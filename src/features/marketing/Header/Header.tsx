@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef, useId } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { LanguageSelector } from "@/shared/ui/LanguageSelector/LanguageSelector";
 import { LiquidGlassSurface, glassPresets } from "@/shared/ui/LiquidGlass/LiquidGlassSurface";
 import { WhatsAppCta } from "@/shared/ui/WhatsAppCta";
@@ -24,7 +25,10 @@ const hrefForSection = (sectionId: string) => `/#${sectionId}`;
 
 const labels: Record<
   Locale,
-  Record<NavItem["key"] | "cta" | "ctaAria" | "menuOpen" | "menuClose", string>
+  Record<
+    NavItem["key"] | "cta" | "ctaAria" | "menuOpen" | "menuClose" | "nav" | "navMobile" | "home",
+    string
+  >
 > = {
   pt: {
     travel: "Viagens",
@@ -35,6 +39,9 @@ const labels: Record<
     ctaAria: "Planeje sua viagem no WhatsApp (abre em nova aba)",
     menuOpen: "Abrir menu de navegação",
     menuClose: "Fechar menu de navegação",
+    nav: "Navegação Principal",
+    navMobile: "Navegação Principal (móvel)",
+    home: "CADIFE Tour — Início",
   },
   en: {
     travel: "Travel",
@@ -45,6 +52,9 @@ const labels: Record<
     ctaAria: "Plan Your Trip on WhatsApp (opens in new tab)",
     menuOpen: "Open navigation menu",
     menuClose: "Close navigation menu",
+    nav: "Main navigation",
+    navMobile: "Main navigation (mobile)",
+    home: "CADIFE Tour — Home",
   },
   es: {
     travel: "Viajes",
@@ -55,6 +65,9 @@ const labels: Record<
     ctaAria: "Planifica tu Viaje en WhatsApp (abre en nueva pestaña)",
     menuOpen: "Abrir menú de navegación",
     menuClose: "Cerrar menú de navegación",
+    nav: "Navegación principal",
+    navMobile: "Navegación principal (móvil)",
+    home: "CADIFE Tour — Inicio",
   },
 };
 
@@ -65,6 +78,7 @@ export const Header: React.FC = () => {
   const [activeSectionId, setActiveSectionId] = useState<string | null>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const mobileMenuId = useId();
+  const pathname = usePathname();
 
   const t = labels[locale] || labels.pt;
 
@@ -75,31 +89,54 @@ export const Header: React.FC = () => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Estado ativo: refaz a observação a cada rota (o Header persiste no RootLayout).
   useEffect(() => {
-    if (typeof window === "undefined" || !("IntersectionObserver" in window)) return;
+    setIsMenuOpen(false);
 
     const sections = navigationItems
       .map((item) => document.getElementById(item.sectionId))
       .filter((el): el is HTMLElement => el !== null);
 
-    if (sections.length === 0) return;
+    const fromHash = () => {
+      const id = window.location.hash.slice(1);
+      setActiveSectionId(navigationItems.some((item) => item.sectionId === id) ? id : null);
+    };
 
+    if (
+      typeof (window as Window & { IntersectionObserver?: unknown }).IntersectionObserver ===
+      "undefined"
+    ) {
+      fromHash();
+      window.addEventListener("hashchange", fromHash);
+      return () => window.removeEventListener("hashchange", fromHash);
+    }
+
+    if (sections.length === 0) {
+      setActiveSectionId(null);
+      return;
+    }
+
+    const intersecting = new Set<HTMLElement>();
     const observer = new IntersectionObserver(
       (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible) {
-          setActiveSectionId(visible.target.id);
-        }
+        entries.forEach((entry) => {
+          const el = entry.target as HTMLElement;
+          if (entry.isIntersecting) intersecting.add(el);
+          else intersecting.delete(el);
+        });
+        // Seções aninhadas (depoimentos dentro de agência): vence a menor; empate, a mais recente.
+        const current = [...intersecting].reduce<HTMLElement | null>(
+          (best, el) => (!best || el.offsetHeight <= best.offsetHeight ? el : best),
+          null
+        );
+        if (current) setActiveSectionId(current.id);
       },
       { rootMargin: "-40% 0px -50% 0px", threshold: 0 }
     );
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (!isMenuOpen) return;
@@ -111,12 +148,13 @@ export const Header: React.FC = () => {
       }
     };
 
+    const previousOverflow = document.body.style.overflow;
     document.addEventListener("keydown", handleKeyDown);
     document.body.style.overflow = "hidden";
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.body.style.overflow = "";
+      document.body.style.overflow = previousOverflow;
     };
   }, [isMenuOpen]);
 
@@ -150,7 +188,7 @@ export const Header: React.FC = () => {
             <a
               href="/"
               className="group rounded focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"
-              aria-label="CADIFE Tour — Início"
+              aria-label={t.home}
             >
               <Image
                 src="/assets/brand/cadife-logo-horizontal.webp"
@@ -164,10 +202,7 @@ export const Header: React.FC = () => {
           </div>
 
           {/* Desktop Navigation (centered) */}
-          <nav
-            className="hidden items-center gap-1 justify-self-center lg:flex"
-            aria-label="Navegação Principal"
-          >
+          <nav className="hidden items-center gap-1 justify-self-center lg:flex" aria-label={t.nav}>
             {navigationItems.map((item) => {
               const isActive = activeSectionId === item.sectionId;
               return (
@@ -208,8 +243,9 @@ export const Header: React.FC = () => {
               onClick={() => setIsMenuOpen((prev) => !prev)}
               aria-expanded={isMenuOpen}
               aria-controls={mobileMenuId}
+              data-menu-toggle
               aria-label={isMenuOpen ? t.menuClose : t.menuOpen}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none lg:hidden"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -231,6 +267,34 @@ export const Header: React.FC = () => {
         </LiquidGlassSurface>
       </div>
 
+      {/* Sem JavaScript o painel móvel não existe: links essenciais e CTA ficam em <noscript>. */}
+      <noscript>
+        <style>{"[data-menu-toggle]{display:none}"}</style>
+        <nav
+          aria-label={t.navMobile}
+          className="mx-auto mt-2 flex w-full max-w-7xl flex-wrap justify-center gap-2 rounded-3xl bg-black/70 px-3 py-3 lg:hidden"
+        >
+          {navigationItems.map((item) => (
+            <a
+              key={item.key}
+              href={hrefForSection(item.sectionId)}
+              className="rounded-full px-3 py-2 text-base font-semibold text-white"
+            >
+              {t[item.key]}
+            </a>
+          ))}
+          <WhatsAppCta
+            source="header_nav"
+            size="md"
+            variant="primary"
+            className="rounded-full"
+            aria-label={t.ctaAria}
+          >
+            {t.cta}
+          </WhatsAppCta>
+        </nav>
+      </noscript>
+
       {/* Mobile Navigation Panel */}
       <div
         id={mobileMenuId}
@@ -242,7 +306,7 @@ export const Header: React.FC = () => {
           <LiquidGlassSurface
             as="nav"
             look={glassPresets.menu}
-            aria-label="Navegação Principal (móvel)"
+            aria-label={t.navMobile}
             className="liquid-glass-strong mt-2 flex max-h-[calc(100dvh-5.75rem)] flex-col gap-1 overflow-y-auto overscroll-contain rounded-3xl px-3 py-3 sm:max-h-[calc(100dvh-6.5rem)]"
             style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}
           >
