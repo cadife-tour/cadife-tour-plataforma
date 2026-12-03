@@ -604,3 +604,126 @@ describe("Issue #2 — Header & Navigation", () => {
     expect(menuButton.className).toMatch(/motion-reduce:transition-none/);
   });
 });
+
+describe("Issue #2 — refinamento (a11y, scroll lock, i18n, estado ativo)", () => {
+  const renderHeader = () =>
+    render(
+      <LocaleProvider>
+        <Header />
+      </LocaleProvider>
+    );
+
+  it("scroll lock restaura o overflow anterior ao fechar o menu", () => {
+    document.body.style.overflow = "scroll";
+    renderHeader();
+    const toggle = screen.getByRole("button", { name: /abrir menu de navegação/i });
+    fireEvent.click(toggle);
+    expect(document.body.style.overflow).toBe("hidden");
+    fireEvent.click(toggle);
+    expect(document.body.style.overflow).toBe("scroll");
+  });
+
+  it("Escape com dropdown de idioma aberto fecha só o dropdown; menu continua aberto", () => {
+    renderHeader();
+    fireEvent.click(screen.getByRole("button", { name: /abrir menu de navegação/i }));
+    const trigger = screen
+      .getAllByRole("button", { name: /idioma selecionado/i })
+      .at(-1) as HTMLElement;
+    fireEvent.click(trigger);
+    expect(screen.getByRole("listbox")).toBeInTheDocument();
+
+    fireEvent.keyDown(document.activeElement ?? document.body, { key: "Escape" });
+    expect(screen.queryByRole("listbox")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /fechar menu de navegação/i })).toHaveAttribute(
+      "aria-expanded",
+      "true"
+    );
+
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(screen.getByRole("button", { name: /abrir menu de navegação/i })).toBeInTheDocument();
+  });
+
+  it("listbox: foco vai à opção selecionada e setas/Home/End movem o foco", () => {
+    render(
+      <LocaleProvider>
+        <LanguageSelector />
+      </LocaleProvider>
+    );
+    fireEvent.click(screen.getByRole("button", { name: /idioma selecionado/i }));
+    const [pt, en, es] = screen.getAllByRole("option");
+    expect(document.activeElement).toBe(pt);
+
+    fireEvent.keyDown(pt!, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(en);
+    fireEvent.keyDown(en!, { key: "End" });
+    expect(document.activeElement).toBe(es);
+    fireEvent.keyDown(es!, { key: "ArrowDown" });
+    expect(document.activeElement).toBe(pt);
+    fireEvent.keyDown(pt!, { key: "ArrowUp" });
+    expect(document.activeElement).toBe(es);
+  });
+
+  it("nomes acessíveis de landmarks e logo seguem o idioma", () => {
+    localStorage.setItem("cadife_locale", "en");
+    renderHeader();
+    expect(screen.getByRole("navigation", { name: "Main navigation" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "CADIFE Tour — Home" })).toHaveAttribute("href", "/");
+    expect(screen.getAllByRole("button", { name: /selected language/i }).length).toBeGreaterThan(0);
+  });
+
+  it("sem IntersectionObserver, o item ativo vem do hash da URL", () => {
+    const original = window.IntersectionObserver;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    (window as any).IntersectionObserver = undefined;
+    window.location.hash = "#contato";
+    renderHeader();
+    expect(screen.getAllByRole("link", { name: "Contato" })[0]).toHaveAttribute(
+      "aria-current",
+      "location"
+    );
+    window.IntersectionObserver = original;
+    window.location.hash = "";
+  });
+
+  it("seção aninhada (menor) tem prioridade sobre a seção que a contém", () => {
+    const original = window.IntersectionObserver;
+    let cb: (e: Partial<IntersectionObserverEntry>[]) => void = () => {};
+    class IO {
+      constructor(c: typeof cb) {
+        cb = c;
+      }
+      observe() {}
+      disconnect() {}
+      unobserve() {}
+    }
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    window.IntersectionObserver = IO as any;
+    const mk = (id: string, h: number) => {
+      const el = document.createElement("div");
+      el.id = id;
+      Object.defineProperty(el, "offsetHeight", { value: h });
+      document.body.appendChild(el);
+      return el;
+    };
+    const agencia = mk("agencia", 2000);
+    const depoimentos = mk("depoimentos", 500);
+    renderHeader();
+
+    act(() =>
+      cb([
+        { target: depoimentos, isIntersecting: true },
+        { target: agencia, isIntersecting: true },
+      ])
+    );
+    expect(screen.getAllByRole("link", { name: "Depoimentos" })[0]).toHaveAttribute(
+      "aria-current",
+      "location"
+    );
+    expect(screen.getAllByRole("link", { name: "Sobre nós" })[0]).not.toHaveAttribute(
+      "aria-current"
+    );
+    agencia.remove();
+    depoimentos.remove();
+    window.IntersectionObserver = original;
+  });
+});
