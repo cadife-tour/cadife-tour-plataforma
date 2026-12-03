@@ -727,3 +727,45 @@ describe("Issue #2 — refinamento (a11y, scroll lock, i18n, estado ativo)", () 
     window.IntersectionObserver = original;
   });
 });
+
+describe("Issue #2 — superfície do Header (vidro e largura)", () => {
+  const renderHeader = () =>
+    render(
+      <LocaleProvider>
+        <Header />
+      </LocaleProvider>
+    );
+
+  it("usa a superfície de navegação do Design System e marca o estado elevado ao rolar", () => {
+    renderHeader();
+    const surface = document.querySelector(".liquid-glass-nav") as HTMLElement;
+    expect(surface).toHaveClass("liquid-glass");
+    expect(surface).toHaveAttribute("data-elevated", "false");
+
+    act(() => {
+      Object.defineProperty(window, "scrollY", { configurable: true, value: 200 });
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(surface).toHaveAttribute("data-elevated", "true");
+
+    act(() => {
+      Object.defineProperty(window, "scrollY", { configurable: true, value: 0 });
+      window.dispatchEvent(new Event("scroll"));
+    });
+    expect(surface).toHaveAttribute("data-elevated", "false");
+  });
+
+  it("camada de proteção é decorativa e não intercepta cliques", () => {
+    renderHeader();
+    const scrim = document.querySelector("header [aria-hidden='true'].pointer-events-none");
+    expect(scrim).toBeInTheDocument();
+  });
+
+  it("largura desktop vem do token (sem max-w fixo de 1280px) e o mobile não muda", () => {
+    renderHeader();
+    const surface = document.querySelector(".liquid-glass-nav") as HTMLElement;
+    const wrapper = surface.parentElement as HTMLElement;
+    expect(wrapper.className).toContain("lg:w-[var(--header-desktop-width)]");
+    expect(wrapper.className).not.toContain("max-w-7xl");
+  });
+});
