@@ -81,7 +81,7 @@ export const DestinationsSection: React.FC = () => {
 
   return (
     <section id="destinos" className="scroll-mt-24 border-b border-border py-20 lg:py-28">
-      <Container>
+      <Container size="wide">
         <Reveal variant="editorial" className="mb-16 max-w-2xl">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-accent">
             {t.badge}
@@ -94,7 +94,7 @@ export const DestinationsSection: React.FC = () => {
           </p>
         </Reveal>
 
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,20rem),1fr))] gap-8">
           {destinationsData.map((item, idx) => {
             const title = item.title[locale] || item.title.pt;
             const subtitle = item.subtitle[locale] || item.subtitle.pt;

@@ -55,7 +55,7 @@ export const sharedUiCatalog: SharedUiCatalogEntry[] = [
     source: "src/shared/ui/Container/Container.tsx",
     preview: (
       <div className="grid gap-3">
-        {(["sm", "md", "lg", "full"] as const).map((size) => (
+        {(["sm", "md", "lg", "wide", "full"] as const).map((size) => (
           <Container
             key={size}
             size={size}
