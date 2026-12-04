@@ -84,7 +84,7 @@ export const SocialIcon: React.FC<{ id: SocialNetworkId; className?: string }> =
 };
 
 const linkClass =
-  "rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none";
+  "inline-flex min-h-[44px] items-center rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none";
 
 /** Âncoras reais da landing (ids em DestinationsSection, HowItWorks, AboutAndTrust e FaqAndCta). */
 const NAV_ITEMS = [
@@ -197,10 +197,10 @@ export const Footer: React.FC = () => {
                 CADIFE <span className="font-medium text-brand-primary">Tour</span>
               </span>
             </div>
-            <p className="text-xs leading-relaxed text-foreground-subtle">{t.tagline}</p>
+            <p className="text-xs leading-relaxed text-foreground-muted">{t.tagline}</p>
 
             <div className="pt-1">
-              <p className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-foreground-subtle">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-foreground-muted">
                 {t.socialTitle}
               </p>
               <ul className="flex flex-wrap gap-2">
@@ -223,11 +223,14 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* 2. Navegação */}
-          <div className="space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-foreground">
+          <nav aria-labelledby="footer-navTitle" className="space-y-3">
+            <h2
+              id="footer-navTitle"
+              className="text-xs font-bold uppercase tracking-wider text-foreground"
+            >
               {t.navTitle}
-            </p>
-            <ul className="space-y-2 text-xs">
+            </h2>
+            <ul className="space-y-0.5 text-sm">
               {NAV_ITEMS.map(({ href, key }) => (
                 <li key={href}>
                   <a href={href} className={linkClass}>
@@ -236,20 +239,23 @@ export const Footer: React.FC = () => {
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* 3. Contato Oficial */}
           <div className="space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-foreground">
+            <h2
+              id="footer-contactTitle"
+              className="text-xs font-bold uppercase tracking-wider text-foreground"
+            >
               {t.contactTitle}
-            </p>
-            <ul className="space-y-2 text-xs">
+            </h2>
+            <ul className="space-y-0.5 text-sm">
               <li>
                 <WhatsAppCta
                   source="footer"
                   variant="link"
                   showIcon={false}
-                  className="py-0.5 font-medium"
+                  className="min-h-[44px] py-0.5 font-medium"
                   aria-label={t.whatsappAria}
                 >
                   {t.whatsappBtn} →
@@ -259,7 +265,7 @@ export const Footer: React.FC = () => {
                 <a
                   href={`tel:+${rawPhone}`}
                   aria-label={t.phoneAria(whatsappDisplay)}
-                  className="rounded py-0.5 font-medium text-foreground-muted transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
+                  className={linkClass}
                 >
                   {whatsappDisplay}
                 </a>
@@ -267,31 +273,36 @@ export const Footer: React.FC = () => {
               <li>
                 <a
                   href={`mailto:${contactInfo.email}`}
-                  className="rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
+                  className={`${linkClass} [overflow-wrap:anywhere]`}
                 >
                   {contactInfo.email}
                 </a>
               </li>
-              <li className="pt-1 text-[11px] leading-relaxed text-foreground-subtle">
-                <p>{institutionalInfo.fiscalAddress.formattedLine1}</p>
-                <p>{institutionalInfo.fiscalAddress.formattedLine2}</p>
+              <li className="pt-2 text-xs leading-relaxed text-foreground-muted">
+                <address className="not-italic">
+                  <p>{institutionalInfo.fiscalAddress.formattedLine1}</p>
+                  <p>{institutionalInfo.fiscalAddress.formattedLine2}</p>
+                </address>
               </li>
             </ul>
           </div>
 
           {/* 4. Conformidade, Registro Oficial e Políticas */}
           <div className="space-y-3">
-            <p className="text-xs font-bold uppercase tracking-wider text-foreground">
+            <h2
+              id="footer-legalTitle"
+              className="text-xs font-bold uppercase tracking-wider text-foreground"
+            >
               {t.legalTitle}
-            </p>
-            <ul className="space-y-2 text-xs">
+            </h2>
+            <ul className="space-y-0.5 text-sm">
               <li>
                 <a
                   href={institutionalInfo.legalLinks.privacyPolicyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t.privacyPolicyAria}
-                  className="rounded py-0.5 font-medium text-foreground-muted transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
+                  className={linkClass}
                 >
                   {t.privacyPolicy} ↗
                 </a>
@@ -299,14 +310,14 @@ export const Footer: React.FC = () => {
               <li>
                 <Link
                   href={institutionalInfo.legalLinks.cookiePreferencesUrl}
-                  className="rounded py-0.5 font-medium text-foreground-muted transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
+                  className={linkClass}
                 >
                   {t.cookiePreferences}
                 </Link>
               </li>
             </ul>
 
-            <dl className="space-y-1 pt-2 text-[11px] leading-relaxed text-foreground-subtle">
+            <dl className="space-y-1 pt-2 text-xs leading-relaxed text-foreground-muted">
               <div>
                 <dt className="inline font-semibold text-foreground-muted">{t.cnpjLabel}: </dt>
                 <dd className="inline">{institutionalInfo.cnpj}</dd>
@@ -325,7 +336,7 @@ export const Footer: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.cadasturVerifyAria(institutionalInfo.cadastur.number)}
-                    className="underline underline-offset-2 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
+                    className="inline-block py-2 underline underline-offset-2 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
                   >
                     {institutionalInfo.cadastur.number}
                   </a>
@@ -335,13 +346,9 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border/50 pt-8 text-xs text-foreground-subtle sm:flex-row">
+        <div className="mt-14 border-t border-border/50 pt-8 text-xs text-foreground-muted">
           <p>
             © {new Date().getFullYear()} {institutionalInfo.brandName}. {t.rights}
-          </p>
-          <p className="text-[11px]">
-            {institutionalInfo.fiscalAddress.city}/{institutionalInfo.fiscalAddress.state} —{" "}
-            {institutionalInfo.fiscalAddress.country}
           </p>
         </div>
       </Container>
