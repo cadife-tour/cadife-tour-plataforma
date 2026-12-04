@@ -8,7 +8,7 @@ import { contactInfo, institutionalInfo } from "@/content/data";
 import type { SocialNetworkId } from "@/content/types";
 import { useLocale } from "@/core/i18n/LocaleContext";
 
-const SocialIcon: React.FC<{ id: SocialNetworkId; className?: string }> = ({
+export const SocialIcon: React.FC<{ id: SocialNetworkId; className?: string }> = ({
   id,
   className = "h-3.5 w-3.5 shrink-0",
 }) => {
