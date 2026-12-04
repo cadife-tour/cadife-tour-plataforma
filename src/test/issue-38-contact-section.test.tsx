@@ -64,7 +64,7 @@ describe("Issue #38 — Seção Contato", () => {
     fireEvent.click(screen.getByRole("link", { name: /talk to cadife tour/i }));
     const calls = track.mock.calls.filter(([n]) => n === "whatsapp_conversion");
     expect(calls).toHaveLength(1);
-    expect(calls[0][1]).toEqual({ cta_location: "faq_banner", locale: "en" });
+    expect(calls[0]?.[1]).toEqual({ cta_location: "faq_banner", locale: "en" });
   });
 
   it("fallback por e-mail quando o WhatsApp não está configurado", () => {
