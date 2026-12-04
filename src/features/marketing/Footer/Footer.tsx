@@ -8,7 +8,7 @@ import { contactInfo, institutionalInfo } from "@/content/data";
 import type { SocialNetworkId } from "@/content/types";
 import { useLocale } from "@/core/i18n/LocaleContext";
 
-const SocialIcon: React.FC<{ id: SocialNetworkId; className?: string }> = ({
+export const SocialIcon: React.FC<{ id: SocialNetworkId; className?: string }> = ({
   id,
   className = "h-3.5 w-3.5 shrink-0",
 }) => {
@@ -82,6 +82,17 @@ const SocialIcon: React.FC<{ id: SocialNetworkId; className?: string }> = ({
       );
   }
 };
+
+const linkClass =
+  "rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none";
+
+/** Âncoras reais da landing (ids em DestinationsSection, HowItWorks, AboutAndTrust e FaqAndCta). */
+const NAV_ITEMS = [
+  { href: "/#destinos", key: "destinations" },
+  { href: "/#como-funciona", key: "howItWorks" },
+  { href: "/#agencia", key: "about" },
+  { href: "/#faq", key: "faq" },
+] as const;
 
 export const Footer: React.FC = () => {
   const { locale } = useLocale();
@@ -217,38 +228,13 @@ export const Footer: React.FC = () => {
               {t.navTitle}
             </p>
             <ul className="space-y-2 text-xs">
-              <li>
-                <a
-                  href="/#destinos"
-                  className="rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
-                >
-                  {t.destinations}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#como-funciona"
-                  className="rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
-                >
-                  {t.howItWorks}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#agencia"
-                  className="rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
-                >
-                  {t.about}
-                </a>
-              </li>
-              <li>
-                <a
-                  href="/#faq"
-                  className="rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
-                >
-                  {t.faq}
-                </a>
-              </li>
+              {NAV_ITEMS.map(({ href, key }) => (
+                <li key={href}>
+                  <a href={href} className={linkClass}>
+                    {t[key]}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
 
