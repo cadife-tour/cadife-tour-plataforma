@@ -23,7 +23,7 @@ para todas as rotas. Esta issue **consolidou** o trabalho das PRs #68 (CTA Whats
 
 ## Alterações desta issue
 
-- **Wave 1:** `SocialIcon` exportado (contrato usado por `ContactSection` na PR #85) e navegação
+- **Wave 1:** `SocialIcon` (hoje em `src/shared/ui/SocialIcon`, ver abaixo) e navegação
   gerada de uma lista de âncoras reais.
 - **Wave 2:** `<nav aria-labelledby>`, títulos `h2`, `<address>`, alvos de clique de 44px (antes
   18px), contraste (`foreground-subtle` 4,07:1 → `foreground-muted` 7,0:1, sem alterar tokens
@@ -32,9 +32,12 @@ para todas as rotas. Esta issue **consolidou** o trabalho das PRs #68 (CTA Whats
 
 ## Compatibilidade com a PR #85
 
-A #85 altera uma única linha do Footer: `export const SocialIcon`. Esta branch fez a mesma
-alteração, na mesma linha, de modo que o merge é automático. Não mover `SocialIcon` sem manter a
-reexportação em `Footer.tsx`. Um teste protege o contrato.
+Após o review da #85, `SocialIcon` foi extraído para `src/shared/ui/SocialIcon` (import:
+`@/shared/ui/SocialIcon`). Footer e `ContactSection` o consomem de forma independente (sem
+acoplamento entre features; o Footer não o reexporta). SVGs, `className` padrão
+(`h-3.5 w-3.5 shrink-0`) e `aria-hidden`/`focusable` foram preservados. `SocialNetworkId` permanece
+em `src/content/types.ts` (única fonte; `shared/ui` já importa tipos de lá, como `WhatsAppCta`).
+Testes: `src/test/shared-social-icon.test.tsx` e guarda em `issue-41-footer.test.tsx`.
 
 Simulações descartáveis (sem push), a partir desta branch:
 

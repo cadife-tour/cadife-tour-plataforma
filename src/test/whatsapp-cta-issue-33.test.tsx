@@ -546,7 +546,7 @@ describe("Issue #33 — Componente Reutilizável de CTA para WhatsApp", () => {
       expect(contatoTarget).toHaveClass("scroll-mt-24");
 
       const faqCta = screen.getByRole("link", {
-        name: /falar com consultor no whatsapp/i,
+        name: /fale com a cadife tour/i,
       });
       expect(faqCta).toBeInTheDocument();
       fireEvent.click(faqCta);
