@@ -62,6 +62,7 @@ docs/*
 !docs/PEDRO_IMPLEMENTATION_PLAN.md
 !docs/DEVELOPMENT_WORKFLOW.md
 !docs/HEADER_NAVIGATION.md
+!docs/FOOTER.md
 !docs/ai/
 docs/ai/*
 !docs/ai/MOTION_GUIDELINES.md
