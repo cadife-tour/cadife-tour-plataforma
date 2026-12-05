@@ -8,7 +8,7 @@ import { contactInfo, institutionalInfo } from "@/content/data";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { isWhatsAppConfigured } from "@/shared/utils/whatsapp";
 import { Reveal } from "@/shared/motion";
-import { SocialIcon } from "@/features/marketing/Footer/Footer";
+import { SocialIcon } from "@/shared/ui/SocialIcon";
 import { contactCopy } from "./content";
 
 /**
