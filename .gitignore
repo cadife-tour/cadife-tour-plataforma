@@ -61,6 +61,7 @@ docs/*
 !docs/HERO_ARCHITECTURE_SPIKE.md
 !docs/PEDRO_IMPLEMENTATION_PLAN.md
 !docs/DEVELOPMENT_WORKFLOW.md
+!docs/HEADER_NAVIGATION.md
 !docs/ai/
 docs/ai/*
 !docs/ai/MOTION_GUIDELINES.md
