@@ -64,6 +64,7 @@ docs/*
 !docs/CONTACT_SECTION.md
 !docs/HEADER_NAVIGATION.md
 !docs/FOOTER.md
+!docs/DIFFERENTIALS_CARDS.md
 !docs/ai/
 docs/ai/*
 !docs/ai/MOTION_GUIDELINES.md
