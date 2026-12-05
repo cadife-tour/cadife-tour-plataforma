@@ -6,7 +6,7 @@ import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import * as analytics from "@/core/analytics";
 import { institutionalInfo } from "@/content/data";
 import type { Locale } from "@/content/types";
-import { Footer, SocialIcon } from "@/features/marketing/Footer/Footer";
+import { Footer } from "@/features/marketing/Footer/Footer";
 
 const renderFooter = (locale: Locale = "pt") =>
   render(
@@ -122,13 +122,12 @@ describe("Issue #41 — Footer institucional e CTA final", () => {
     expect(src).not.toContain("foreground-subtle");
   });
 
-  it("mantém o contrato SocialIcon exportado para consumidores externos (ContactSection)", () => {
-    for (const { id } of institutionalInfo.socialLinks) {
-      const { container, unmount } = render(<SocialIcon id={id} className="h-4 w-4" />);
-      const svg = container.querySelector("svg");
-      expect(svg).toHaveAttribute("aria-hidden", "true");
-      expect(svg).toHaveClass("h-4", "w-4");
-      unmount();
-    }
+  it("não exporta nem implementa SocialIcon (vive em shared/ui)", () => {
+    const src = fs.readFileSync(
+      path.join(process.cwd(), "src/features/marketing/Footer/Footer.tsx"),
+      "utf8"
+    );
+    expect(src).not.toMatch(/export const SocialIcon/);
+    expect(src).toContain('from "@/shared/ui/SocialIcon"');
   });
 });
