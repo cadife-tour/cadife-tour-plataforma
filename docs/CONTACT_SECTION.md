@@ -5,7 +5,7 @@
 - `src/features/marketing/ContactSection/ContactSection.tsx` — seção `#contato` (única âncora), `<section aria-labelledby>` com `h2`.
 - `src/features/marketing/ContactSection/content.ts` — textos PT/EN/ES.
 - `FaqAndCtaSection` mantém sua API pública (`phoneNumber`), o FAQ e o evento `faq_toggle`; passou a renderizar `<ContactSection>` após o FAQ. `LandingSections.tsx` não foi alterado.
-- `Footer.tsx`: apenas `SocialIcon` passou a ser exportado (reuso dos ícones, sem refatoração; o Footer é escopo da Issue #41).
+- Ícones sociais: `SocialIcon` compartilhado em `src/shared/ui/SocialIcon` (extraído do Footer após o review da PR #85 para eliminar o acoplamento entre features; `SocialNetworkId` segue em `src/content/types.ts`). O Footer não foi alterado além do import.
 
 ## Dados e canais
 
