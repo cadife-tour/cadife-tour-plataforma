@@ -4,12 +4,14 @@ import React from "react";
 import Image from "next/image";
 import { Container } from "@/shared/ui/Container/Container";
 import { agencyValues, contactInfo, institutionalInfo } from "@/content/data";
+import { aboutInstitutionalCopy } from "@/content/aboutInstitutional";
 import type { Locale } from "@/content/types";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { Reveal } from "@/shared/motion";
 import { ReviewsActions } from "@/features/reviews/ReviewsActions";
 import { ReviewsContent } from "@/features/reviews/ReviewsContent";
 import { reviewsLabels } from "@/features/reviews/labels";
+import { InstitutionalIdentity } from "./InstitutionalIdentity";
 
 /** Formata uma data ISO `YYYY-MM-DD` no padrão esperado pelo locale sem deslocamento de fuso. */
 function formatCadasturDate(isoDate: string, locale: Locale): string {
@@ -35,6 +37,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
   reviews = <ReviewsContent data={{ status: "unavailable" }} />,
 }) => {
   const { locale } = useLocale();
+  const institutional = aboutInstitutionalCopy[locale] ?? aboutInstitutionalCopy.pt;
 
   const labels = {
     pt: {
@@ -93,10 +96,16 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
   const t = labels[locale] || labels.pt;
 
   return (
-    <section id="agencia" className="scroll-mt-24 border-b border-border py-20 lg:py-28">
+    <section
+      id="agencia"
+      aria-labelledby="about-institutional-heading"
+      className="scroll-mt-24 border-b border-border py-20 lg:py-28"
+    >
       <Container>
-        {/* 1. Diferenciais Institucionais */}
-        <Reveal variant="editorial" className="mb-16 max-w-3xl">
+        <InstitutionalIdentity locale={locale} />
+
+        {/* 1. Autoridade e valores */}
+        <Reveal variant="editorial" className="mt-16 max-w-3xl">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-accent">
             {t.badge}
           </span>
@@ -105,6 +114,13 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
           </h2>
           <p className="mt-4 text-base text-foreground-muted sm:text-lg">{t.subtitle}</p>
         </Reveal>
+
+        <h3
+          id="about-values-heading"
+          className="mb-6 mt-8 font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+        >
+          {institutional.valuesLabel}
+        </h3>
 
         <div className="grid gap-8 md:grid-cols-3">
           {agencyValues.map((val, idx) => {
