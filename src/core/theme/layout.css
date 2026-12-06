@@ -1,0 +1,28 @@
+/**
+ * CADIFE Tour — Layout Tokens (Issue #4)
+ *
+ * Fonte única das medidas estruturais compartilhadas (gutter, largura wide,
+ * offset do header). Não redefine tokens de navegação
+ * (`--header-desktop-width` e afins pertencem ao Header).
+ */
+
+:root {
+  /* Gutter lateral fluido: 16px em 320px, ~25px em 768px, ~33px em 1024px, ~46px em 1440px, 64px a partir de ~2000px. */
+  --layout-gutter: clamp(1rem, 3.2vw, 4rem);
+
+  /* Largura máxima da variante wide (inclui o gutter, como o max-w-* do Tailwind); sm/md/lg seguem max-w-3xl/5xl/7xl. */
+  --layout-wide-max: 100rem; /* wide: grids, galerias e coleções visuais */
+
+  /* Espaço reservado no topo para o Header flutuante (conteúdo sobre cenas full bleed). */
+  --layout-header-offset: 5rem;
+}
+
+/*
+ * Escala da raiz em telas amplas. Abaixo de ~1920 CSS px (e em telas baixas,
+ * como ultrawide 3840×1080) permanece 100%; cresce com a menor entre largura e
+ * altura para que 4K/5K não mostrem conteúdo minúsculo num contêiner de 1280px.
+ * Tudo que usa rem (Tailwind, containers, tipografia) acompanha.
+ */
+html {
+  font-size: max(100%, min(calc(0.52vw + 0.375rem), 1.48vh));
+}

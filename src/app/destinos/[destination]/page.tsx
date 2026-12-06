@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { destinationPages } from "@/content/destinationPages";
 import { LandingSections } from "@/features/marketing/LandingSections";
+import { GoogleReviewsSlot } from "@/features/reviews/GoogleReviewsSlot";
 import { TravelExperience } from "@/features/travel-experience/TravelExperience";
 import { getDestinationConfig } from "@/features/travel-experience/config/travelExperienceConfig";
 
@@ -50,7 +51,7 @@ export default async function DestinationPage(props: PageProps) {
             : { pt: content.pt.title, en: content.en.title, es: content.es.title }
         }
       />
-      <LandingSections />
+      <LandingSections reviews={<GoogleReviewsSlot />} />
     </div>
   );
 }

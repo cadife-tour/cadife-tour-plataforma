@@ -1,3 +1,4 @@
+import type React from "react";
 import Link from "next/link";
 import { TripInMotionSection } from "@/features/marketing/TripInMotionSection/TripInMotionSection";
 import { DestinationsSection } from "@/features/destinations/DestinationsSection/DestinationsSection";
@@ -6,7 +7,7 @@ import { HowItWorksSection } from "@/features/marketing/HowItWorksSection/HowItW
 import { AboutAndTrustSection } from "@/features/marketing/AboutAndTrustSection/AboutAndTrustSection";
 import { FaqAndCtaSection } from "@/features/marketing/FaqAndCtaSection/FaqAndCtaSection";
 
-export function LandingSections() {
+export function LandingSections({ reviews }: { reviews?: React.ReactNode }) {
   return (
     <>
       <TripInMotionSection />
@@ -19,7 +20,7 @@ export function LandingSections() {
         ))}
       </nav>
       <HowItWorksSection />
-      <AboutAndTrustSection />
+      <AboutAndTrustSection reviews={reviews} />
       <FaqAndCtaSection />
     </>
   );

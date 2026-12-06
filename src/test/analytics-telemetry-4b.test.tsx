@@ -86,12 +86,12 @@ describe("Fase 4B — Telemetria & Analytics Privacy-First", () => {
 
   it("renders AboutAndTrustSection and allows clicking Google Reviews link", () => {
     render(
-      <LocaleProvider>
+      <LocaleProvider initialLocale="pt">
         <AboutAndTrustSection />
       </LocaleProvider>
     );
 
-    const reviewLink = screen.getByRole("link", { name: /google/i });
+    const reviewLink = screen.getByRole("link", { name: /ver todas as avaliações no google/i });
     expect(reviewLink).toBeInTheDocument();
     fireEvent.click(reviewLink);
   });

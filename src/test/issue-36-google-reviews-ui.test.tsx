@@ -1,0 +1,137 @@
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import * as analytics from "@/core/analytics";
+import { LocaleProvider } from "@/core/i18n/LocaleContext";
+import type { Locale } from "@/content/types";
+import { AboutAndTrustSection } from "@/features/marketing/AboutAndTrustSection/AboutAndTrustSection";
+import { reviewsLabels } from "@/features/reviews/labels";
+import { demoReviews } from "@/features/reviews/mock";
+import { ReviewsContent, ReviewsSkeleton } from "@/features/reviews/ReviewsContent";
+import type { ReviewsData } from "@/features/reviews/types";
+
+const SEE_ALL = "https://maps.google.com/maps?cid=13963826498376935666";
+const WRITE = "https://search.google.com/local/writereview?placeid=ChIJ88Rqe530BaYR8qjxfDd6ycE";
+
+const renderIn = (node: React.ReactNode, locale: Locale = "pt") =>
+  render(<LocaleProvider initialLocale={locale}>{node}</LocaleProvider>);
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+describe("seção de avaliações", () => {
+  it.each(["pt", "en", "es"] as const)("%s: fallback com os dois links oficiais", (locale) => {
+    const track = vi.spyOn(analytics, "trackEvent");
+    const { container } = renderIn(<AboutAndTrustSection />, locale);
+    const t = reviewsLabels[locale];
+
+    expect(screen.getByRole("heading", { level: 3, name: t.title })).toBeInTheDocument();
+    expect(screen.getByText(t.unavailable)).toBeInTheDocument();
+    expect(container.querySelector("blockquote")).toBeNull();
+    expect(container.querySelector("#cadife-official-heading")).not.toBeNull();
+
+    for (const [name, href, event] of [
+      [t.seeAllAria, SEE_ALL, "google_reviews_clicked"],
+      [t.writeAria, WRITE, "google_write_review_clicked"],
+    ] as const) {
+      const link = screen.getByRole("link", { name });
+      expect(link).toHaveAttribute("href", href);
+      expect(link).toHaveAttribute("target", "_blank");
+      expect(link).toHaveAttribute("rel", "noopener noreferrer");
+      expect(link.closest("button")).toBeNull();
+      fireEvent.click(link);
+      expect(track).toHaveBeenLastCalledWith(event, { locale });
+    }
+  });
+
+  it("mostra resumo, estrelas, cards e aviso de demonstração", () => {
+    renderIn(<ReviewsContent data={{ status: "ready", source: "demo", ...demoReviews }} />);
+    expect(screen.getByText(reviewsLabels.pt.demo)).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Nota 4,3 de 5" })).toBeInTheDocument();
+    expect(screen.getByText("27 avaliações")).toBeInTheDocument();
+    expect(screen.queryByText(/Avaliações do Google/)).toBeNull();
+    expect(screen.getAllByRole("listitem")).toHaveLength(demoReviews.reviews.length);
+    expect(screen.getByText(reviewsLabels.pt.noComment)).toBeInTheDocument();
+    expect(screen.getByText(reviewsLabels.pt.anonymous)).toBeInTheDocument();
+    expect(screen.getByText("10 de mar. de 2026")).toBeInTheDocument();
+  });
+
+  it("identifica a fonte Google, usa singular e o formato do idioma", () => {
+    const data: ReviewsData = {
+      status: "ready",
+      source: "google",
+      averageRating: 4,
+      totalCount: 1,
+      reviews: demoReviews.reviews.slice(0, 1),
+    };
+    renderIn(<ReviewsContent data={data} />, "en");
+    expect(screen.getByText("1 review · Google reviews")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Rated 4.0 out of 5" })).toBeInTheDocument();
+    expect(screen.queryByText(reviewsLabels.en.demo)).toBeNull();
+    expect(screen.queryByRole("button", { name: reviewsLabels.en.next })).toBeNull();
+  });
+
+  it("navega com os botões do carrossel", () => {
+    renderIn(<ReviewsContent data={{ status: "ready", source: "demo", ...demoReviews }} />);
+    const scrollBy = vi.fn();
+    Object.assign(screen.getByRole("list"), { scrollBy });
+    fireEvent.click(screen.getByRole("button", { name: reviewsLabels.pt.next }));
+    fireEvent.click(screen.getByRole("button", { name: reviewsLabels.pt.previous }));
+    expect(scrollBy).toHaveBeenCalledTimes(2);
+  });
+
+  it("desabilita a seta anterior no início e a próxima no fim da lista", () => {
+    renderIn(<ReviewsContent data={{ status: "ready", source: "demo", ...demoReviews }} />);
+    const list = screen.getByRole("list");
+    Object.defineProperty(list, "scrollWidth", { configurable: true, value: 900 });
+    Object.defineProperty(list, "clientWidth", { configurable: true, value: 300 });
+    Object.defineProperty(list, "scrollLeft", { configurable: true, writable: true, value: 0 });
+
+    const previous = screen.getByRole("button", { name: reviewsLabels.pt.previous });
+    const next = screen.getByRole("button", { name: reviewsLabels.pt.next });
+
+    fireEvent.scroll(list);
+    expect(previous).toBeDisabled();
+    expect(next).toBeEnabled();
+
+    list.scrollLeft = 600;
+    fireEvent.scroll(list);
+    expect(previous).toBeEnabled();
+    expect(next).toBeDisabled();
+  });
+
+  it("hidrata com o idioma do servidor mesmo quando o idioma salvo já mudou", () => {
+    const data: ReviewsData = { status: "ready", source: "demo", ...demoReviews };
+    const html = renderToString(<ReviewsContent data={data} />);
+    expect(html).toContain(reviewsLabels.pt.demo);
+    // Primeira renderização no cliente, antes dos efeitos, com provider já em ES.
+    expect(
+      renderToString(
+        <LocaleProvider initialLocale="es">
+          <ReviewsContent data={data} />
+        </LocaleProvider>
+      )
+    ).toBe(html);
+  });
+
+  it("mostra estados vazio e de carregamento", () => {
+    renderIn(
+      <>
+        <ReviewsContent
+          data={{
+            status: "ready",
+            source: "demo",
+            averageRating: null,
+            totalCount: 0,
+            reviews: [],
+          }}
+        />
+        <ReviewsSkeleton />
+      </>
+    );
+    expect(screen.getByText(reviewsLabels.pt.empty)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(reviewsLabels.pt.loading);
+  });
+});

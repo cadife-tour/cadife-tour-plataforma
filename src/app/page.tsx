@@ -1,5 +1,6 @@
 import { HeroSection } from "@/features/marketing/HeroSection/HeroSection";
 import { LandingSections } from "@/features/marketing/LandingSections";
+import { GoogleReviewsSlot } from "@/features/reviews/GoogleReviewsSlot";
 import { HomePageSwitcher } from "@/features/marketing/HomePageSwitcher";
 
 export default function HomePage() {
@@ -10,7 +11,7 @@ export default function HomePage() {
       <HeroSection />
 
       {/* 2. Destinos & Roteiros H�bridos: Inspira��o + Informa��o Objetiva */}
-      <LandingSections />
+      <LandingSections reviews={<GoogleReviewsSlot />} />
     </div>
   );
 }
