@@ -80,6 +80,35 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
   const locale = useHydratedLocale();
   const t = reviewsLabels[locale];
   const list = useRef<HTMLUListElement>(null);
+  const [edges, setEdges] = useState({ start: false, end: false });
+
+  useEffect(() => {
+    const element = list.current;
+    if (!element) return;
+
+    const update = () => {
+      const maxScroll = element.scrollWidth - element.clientWidth;
+      // Sem overflow (ou sem layout, como no jsdom) não há como decidir: mantém os dois habilitados.
+      if (maxScroll <= 0) {
+        setEdges({ start: false, end: false });
+        return;
+      }
+      setEdges({
+        start: element.scrollLeft <= 1,
+        end: element.scrollLeft >= maxScroll - 1,
+      });
+    };
+
+    update();
+    element.addEventListener("scroll", update, { passive: true });
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(element);
+    return () => {
+      element.removeEventListener("scroll", update);
+      observer?.disconnect();
+    };
+  }, [reviews.length]);
+
   const scroll = (direction: 1 | -1) =>
     list.current?.scrollBy({
       left: direction * list.current.clientWidth,
@@ -104,10 +133,20 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
       </ul>
       {reviews.length > 1 && (
         <div className="mt-2 flex justify-end gap-2">
-          <Button variant="outline" aria-label={t.previous} onClick={() => scroll(-1)}>
+          <Button
+            variant="outline"
+            aria-label={t.previous}
+            onClick={() => scroll(-1)}
+            disabled={edges.start}
+          >
             <ChevronLeft aria-hidden="true" className="h-5 w-5" />
           </Button>
-          <Button variant="outline" aria-label={t.next} onClick={() => scroll(1)}>
+          <Button
+            variant="outline"
+            aria-label={t.next}
+            onClick={() => scroll(1)}
+            disabled={edges.end}
+          >
             <ChevronRight aria-hidden="true" className="h-5 w-5" />
           </Button>
         </div>

@@ -82,6 +82,26 @@ describe("seção de avaliações", () => {
     expect(scrollBy).toHaveBeenCalledTimes(2);
   });
 
+  it("desabilita a seta anterior no início e a próxima no fim da lista", () => {
+    renderIn(<ReviewsContent data={{ status: "ready", source: "demo", ...demoReviews }} />);
+    const list = screen.getByRole("list");
+    Object.defineProperty(list, "scrollWidth", { configurable: true, value: 900 });
+    Object.defineProperty(list, "clientWidth", { configurable: true, value: 300 });
+    Object.defineProperty(list, "scrollLeft", { configurable: true, writable: true, value: 0 });
+
+    const previous = screen.getByRole("button", { name: reviewsLabels.pt.previous });
+    const next = screen.getByRole("button", { name: reviewsLabels.pt.next });
+
+    fireEvent.scroll(list);
+    expect(previous).toBeDisabled();
+    expect(next).toBeEnabled();
+
+    list.scrollLeft = 600;
+    fireEvent.scroll(list);
+    expect(previous).toBeEnabled();
+    expect(next).toBeDisabled();
+  });
+
   it("hidrata com o idioma do servidor mesmo quando o idioma salvo já mudou", () => {
     const data: ReviewsData = { status: "ready", source: "demo", ...demoReviews };
     const html = renderToString(<ReviewsContent data={data} />);

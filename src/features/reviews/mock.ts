@@ -45,7 +45,8 @@ export const demoReviews: ReviewsSummary = {
       avatarUrl: null,
       rating: 2,
       date: "2025-11-05T12:00:00Z",
-      comment: "[Demonstração] Caracteres especiais: ção, ñ, ü, “aspas”, <tag>, & e 100% — ✈️",
+      comment:
+        "[Demonstração] Caracteres especiais: ção, ñ, ü, “aspas”, <tag>, &, 100% e € 1.234,56",
     },
   ],
 };
