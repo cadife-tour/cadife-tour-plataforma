@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { sharedUiCatalog } from "@/shared/ui/catalog";
+import { Button } from "@/shared/ui/Button/Button";
+import { MOTION_DURATIONS_MS } from "@/shared/motion/tokens";
 import styles from "@/shared/ui/design-system.module.css";
 
 const colors = [
@@ -200,19 +202,30 @@ export function DesignSystemLibrary() {
         <div className={styles.tokenColumns}>
           <div className={styles.tokenGroup}>
             <h3>Tipografia</h3>
-            <div className={styles.specimen} aria-hidden="true">
-              <span className={styles.specimenGlyph}>Aa</span>
-              <span className={styles.specimenMeta}>
-                <strong>Roboto</strong>
-                <span>Fonte principal da interface e dos títulos</span>
-                <span>ABCDEFGHIJKLM · abcdefghijklm · 0123456789</span>
-                <span>400 Regular · 500 Medium · 700 Bold</span>
-              </span>
+            <div className={styles.specimenStack}>
+              <div className={styles.specimen}>
+                <span className={`${styles.specimenGlyph} ${styles.specimenGlyphHeading}`}>Aa</span>
+                <span className={styles.specimenMeta}>
+                  <strong>Bai Jamjuree</strong>
+                  <span>Títulos, display, navegação e ênfase de CTA</span>
+                  <span>ABCDEFGHIJKLM · abcdefghijklm · 0123456789</span>
+                  <span>500 Medium · 600 SemiBold · 700 Bold</span>
+                </span>
+              </div>
+              <div className={styles.specimen}>
+                <span className={`${styles.specimenGlyph} ${styles.specimenGlyphBody}`}>Aa</span>
+                <span className={styles.specimenMeta}>
+                  <strong>Roboto</strong>
+                  <span>Corpo de texto, apoio e leitura contínua</span>
+                  <span>ABCDEFGHIJKLM · abcdefghijklm · 0123456789</span>
+                  <span>400 Regular · 500 Medium · 700 Bold</span>
+                </span>
+              </div>
             </div>
             <p className={styles.tokenHint}>
               Interface: <code>var(--font-sans)</code> · Roboto → sans-serif
               <br />
-              Títulos: <code>var(--font-heading)</code> · Roboto → sans-serif
+              Títulos: <code>var(--font-heading)</code> · Bai Jamjuree → Roboto → sans-serif
             </p>
             <div className={styles.typeList}>
               {typeScale.map((size) => (
@@ -221,6 +234,40 @@ export function DesignSystemLibrary() {
                   <span style={{ fontSize: `var(--text-${size})` }}>Uma nova memória</span>
                 </div>
               ))}
+            </div>
+
+            <h4 className={styles.textStylesTitle}>Estilos de texto</h4>
+            <div className={styles.textStyles}>
+              <div className={styles.textStyleRow}>
+                <code>Display</code>
+                <p className="font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl">
+                  Uma nova memória
+                </p>
+              </div>
+              <div className={styles.textStyleRow}>
+                <code>Headline</code>
+                <p className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+                  Sua viagem em movimento
+                </p>
+              </div>
+              <div className={styles.textStyleRow}>
+                <code>Body</code>
+                <p className="text-base leading-relaxed text-foreground-muted">
+                  Curadoria, reservas seguras e acompanhamento humano em cada etapa.
+                </p>
+              </div>
+              <div className={styles.textStyleRow}>
+                <code>Caption</code>
+                <p className="text-xs font-medium uppercase tracking-wider text-foreground-subtle">
+                  Desde 2020
+                </p>
+              </div>
+              <div className={styles.textStyleRow}>
+                <code>CTA</code>
+                <div>
+                  <Button size="lg">Planeje sua viagem</Button>
+                </div>
+              </div>
             </div>
           </div>
 
@@ -253,15 +300,15 @@ export function DesignSystemLibrary() {
           <h3>Motion</h3>
           <div className={styles.motionGrid}>
             <button type="button" className={`${styles.motionSample} ${styles.motionFast}`}>
-              <code>--duration-fast · 150ms</code>
+              <code>{`--duration-fast · ${MOTION_DURATIONS_MS.micro}ms`}</code>
               <span>Hover ou foque para experimentar</span>
             </button>
             <button type="button" className={`${styles.motionSample} ${styles.motionNormal}`}>
-              <code>--duration-normal · 250ms</code>
+              <code>{`--duration-normal · ${MOTION_DURATIONS_MS.reveal}ms`}</code>
               <span>Hover ou foque para experimentar</span>
             </button>
             <button type="button" className={`${styles.motionSample} ${styles.motionSlow}`}>
-              <code>--duration-slow · 400ms</code>
+              <code>{`--duration-slow · ${MOTION_DURATIONS_MS.editorial}ms`}</code>
               <span>Hover ou foque para experimentar</span>
             </button>
           </div>

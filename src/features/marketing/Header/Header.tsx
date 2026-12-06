@@ -221,7 +221,7 @@ export const Header: React.FC = () => {
                   key={item.key}
                   href={hrefForSection(item.sectionId)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`rounded-full px-3.5 py-2 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:text-[clamp(0.875rem,0.35vw+0.55rem,1.125rem)] ${
+                  className={`rounded-full px-3.5 py-2 font-heading text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white lg:text-[clamp(0.875rem,0.35vw+0.55rem,1.125rem)] ${
                     isActive
                       ? "bg-white/15 text-white"
                       : "text-white/80 hover:bg-white/10 hover:text-white"
@@ -289,7 +289,7 @@ export const Header: React.FC = () => {
             <a
               key={item.key}
               href={hrefForSection(item.sectionId)}
-              className="rounded-full px-3 py-2 text-base font-semibold text-white"
+              className="rounded-full px-3 py-2 font-heading text-base font-semibold text-white"
             >
               {t[item.key]}
             </a>
@@ -329,7 +329,7 @@ export const Header: React.FC = () => {
                   href={hrefForSection(item.sectionId)}
                   onClick={closeMenu}
                   aria-current={isActive ? "location" : undefined}
-                  className={`rounded-2xl px-3 py-3 text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
+                  className={`rounded-2xl px-3 py-3 font-heading text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
                     isActive
                       ? "bg-white/10 text-brand-accent"
                       : "text-white/85 hover:bg-white/5 hover:text-white"
