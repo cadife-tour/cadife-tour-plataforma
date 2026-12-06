@@ -86,7 +86,7 @@ export const DestinationsSection: React.FC = () => {
           <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
             {t.badge}
           </span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {t.title}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-foreground-muted sm:text-lg">
@@ -153,7 +153,7 @@ export const DestinationsSection: React.FC = () => {
                       source="destination_card"
                       variant="link"
                       showIcon={false}
-                      className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-accent-text transition-colors duration-micro ease-standard hover:text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
+                      className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-accent-text transition-colors duration-micro ease-standard hover:text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
                       aria-label={t.ctaAria(title)}
                     >
                       <span>{t.ctaText}</span>

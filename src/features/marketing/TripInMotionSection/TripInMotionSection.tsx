@@ -82,7 +82,7 @@ export const TripInMotionSection: React.FC = () => {
 
             <h2
               id="trip-in-motion-heading"
-              className="font-heading text-3xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+              className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-5xl"
             >
               {t.headline}
             </h2>

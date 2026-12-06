@@ -297,7 +297,7 @@ describe("Issue #33 — Componente Reutilizável de CTA para WhatsApp", () => {
       );
       const link = screen.getByRole("link");
       expect(link).toHaveClass("focus-visible:outline-2");
-      expect(link).toHaveClass("focus-visible:outline-brand-accent");
+      expect(link).toHaveClass("focus-visible:outline-focus");
     });
 
     it("bloqueia navegação, telemetria e cliques quando disabled={true}", () => {

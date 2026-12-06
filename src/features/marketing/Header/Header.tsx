@@ -256,7 +256,7 @@ export const Header: React.FC = () => {
               aria-controls={mobileMenuId}
               data-menu-toggle
               aria-label={isMenuOpen ? t.menuClose : t.menuOpen}
-              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-white/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none lg:hidden"
             >
               <svg
                 viewBox="0 0 24 24"

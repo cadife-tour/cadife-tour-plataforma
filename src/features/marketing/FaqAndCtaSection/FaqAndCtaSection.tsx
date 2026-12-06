@@ -54,7 +54,7 @@ export const FaqAndCtaSection: React.FC<FaqAndCtaSectionProps> = ({ phoneNumber 
             <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
               {t.badge}
             </span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+            <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
               {t.title}
             </h2>
             <p className="mt-4 text-base text-foreground-muted sm:text-lg">{t.subtitle}</p>
@@ -71,7 +71,7 @@ export const FaqAndCtaSection: React.FC<FaqAndCtaSectionProps> = ({ phoneNumber 
                   onToggle={(e) => handleToggleFaq(idx, e)}
                   className="group rounded-xl border border-border bg-surface p-5 transition-colors duration-micro ease-standard open:bg-surface-elevated motion-reduce:transition-none"
                 >
-                  <summary className="flex cursor-pointer list-none items-center justify-between rounded p-1 text-base font-semibold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent">
+                  <summary className="flex cursor-pointer list-none items-center justify-between rounded p-1 text-base font-semibold text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus">
                     <span>{question}</span>
                     <span className="ml-4 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-surface-muted text-xs font-bold text-brand-accent-text transition-transform duration-micro ease-standard group-open:rotate-180 motion-reduce:transition-none">
                       ▼

@@ -153,7 +153,7 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
                 <span>{t.airplane.badge}</span>
               </div>
 
-              <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl [@media(max-height:26rem)]:!text-3xl">
+              <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl [@media(max-height:26rem)]:!text-3xl">
                 {introTitle?.[locale] ?? t.airplane.title}
               </h1>
 
@@ -219,11 +219,11 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
               </div>
 
               {showIntro || _mode === "full" ? (
-                <h2 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl">
+                <h2 className="text-4xl font-bold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl">
                   {destContent.title}
                 </h2>
               ) : (
-                <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl">
+                <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl">
                   {destContent.title}
                 </h1>
               )}
