@@ -30,6 +30,18 @@ export async function getPublicReviews(env: Env = process.env): Promise<ReviewsD
   }
 
   const config = getLiveConfig(env)!;
+  // Chamadas simultâneas compartilham uma única consulta; nada é guardado depois que ela termina.
+  inflight ??= fetchLive(config).finally(() => {
+    inflight = null;
+  });
+  return inflight;
+}
+
+let inflight: Promise<ReviewsData> | null = null;
+
+async function fetchLive(
+  config: NonNullable<ReturnType<typeof getLiveConfig>>
+): Promise<ReviewsData> {
   try {
     const { averageRating, totalCount, reviews } = await fetchGoogleReviews(
       config.credentials,

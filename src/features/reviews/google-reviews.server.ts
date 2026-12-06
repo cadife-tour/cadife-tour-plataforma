@@ -12,6 +12,8 @@ export function reviewsUrl({ accountId, locationId }: GoogleProfile, pageToken?:
     `https://mybusiness.googleapis.com/v4/accounts/${accountId}/locations/${locationId}/reviews`
   );
   url.searchParams.set("pageSize", String(PAGE_SIZE));
+  // Ordem explícita: não depende do padrão da API.
+  url.searchParams.set("orderBy", "updateTime desc");
   if (pageToken) url.searchParams.set("pageToken", pageToken);
   return url.href;
 }
@@ -41,7 +43,7 @@ export interface FetchedReviews extends ReviewsSummary {
 }
 
 /**
- * Lê até `maxPages` páginas, na ordem da API (mais recentes primeiro).
+ * Lê até `maxPages` páginas, na ordem da API (atualizadas mais recentemente primeiro, via orderBy).
  * Falha na primeira página é erro; nas seguintes, mantém o que já foi lido.
  */
 export async function fetchGoogleReviews(

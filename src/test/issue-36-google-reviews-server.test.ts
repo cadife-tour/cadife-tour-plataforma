@@ -156,7 +156,7 @@ describe("serviço de avaliações", () => {
     expect(result.reviews).toHaveLength(2);
     expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(fetchMock.mock.calls[1]![0]).toBe(
-      "https://mybusiness.googleapis.com/v4/accounts/111/locations/222/reviews?pageSize=10"
+      "https://mybusiness.googleapis.com/v4/accounts/111/locations/222/reviews?pageSize=10&orderBy=updateTime+desc"
     );
     expect(fetchMock.mock.calls[1]![1]?.headers).toEqual({ Authorization: "Bearer fake-access" });
     expect(fetchMock.mock.calls[2]![0]).toContain("pageToken=p2");
