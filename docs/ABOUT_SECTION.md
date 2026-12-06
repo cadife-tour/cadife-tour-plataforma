@@ -21,23 +21,23 @@ segue priorizando a subseção menor.
 
 ## Conteúdo e status de validação
 
-| Bloco                              | Origem                                               | Status                                            |
-| ---------------------------------- | ---------------------------------------------------- | ------------------------------------------------- |
-| Trajetória iniciada em 2012        | documento institucional do proprietário (06/12/2026) | Validado como fato                                |
-| Fundação da agência em 2020        | `institutionalInfo.foundedYear` + documento          | Validado como fato                                |
-| Origem do nome CA + DI + FE + Tour | documento institucional                              | Validado como fato; redação sujeita a homologação |
-| B2C, B2B e modelo multibandeiras   | documento institucional                              | Validado como fato; redação sujeita a homologação |
-| História (redação)                 | síntese do documento                                 | Revisão editorial recomendada                     |
-| Missão e visão                     | proposta baseada no documento                        | **Pendente de homologação**                       |
-| Valores institucionais             | proposta baseada no documento                        | **Pendente de homologação**                       |
-| Diferenciais comerciais            | copy aprovada da Issue #37                           | Preservados na PR #87                             |
+| Bloco                              | Origem                                               | Status                                     |
+| ---------------------------------- | ---------------------------------------------------- | ------------------------------------------ |
+| Trajetória iniciada em 2012        | documento institucional do proprietário (06/12/2026) | Validado como fato                         |
+| Fundação da agência em 2020        | `institutionalInfo.foundedYear` + documento          | Validado como fato                         |
+| Origem do nome CA + DI + FE + Tour | documento institucional                              | Homologado pelo proprietário em 06/12/2026 |
+| B2C, B2B e modelo multibandeiras   | documento institucional                              | Homologado pelo proprietário em 06/12/2026 |
+| História (redação)                 | síntese do documento                                 | Homologado pelo proprietário em 06/12/2026 |
+| Missão e visão                     | documento institucional                              | Homologado pelo proprietário em 06/12/2026 |
+| Valores institucionais             | documento institucional                              | Homologado pelo proprietário em 06/12/2026 |
+| Diferenciais comerciais            | copy aprovada da Issue #37                           | Preservados na PR #87                      |
 
 Regras aplicadas:
 
 - A atuação profissional desde 2012 não é apresentada como fundação da agência.
 - A fundação da agência permanece em 2020.
 - Nenhum hotel, companhia aérea, operadora ou parceiro é nomeado.
-- Missão, visão e valores ampliados são propostas até homologação.
+- O conteúdo foi homologado pelo proprietário em 06/12/2026 e pode ser publicado.
 - O texto não promete concessão de visto nem resultados comerciais absolutos.
 - "Centenas de viajantes" não foi usado para evitar afirmação sem número validado.
 
@@ -85,9 +85,6 @@ Regras aplicadas:
 
 ## Limitações
 
-- Missão, visão e valores aguardam homologação institucional.
-- A redação da história e da origem do nome foi sintetizada a partir do documento
-  e também deve ser revisada pelo proprietário.
 - A PR está empilhada sobre a #87; o merge da #87 deve acontecer primeiro.
 - Validação visual em dispositivo físico, WebKit, Firefox e leitor de tela
   permanece pendente.

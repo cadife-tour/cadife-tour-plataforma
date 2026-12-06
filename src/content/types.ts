@@ -23,10 +23,9 @@ export interface AgencyValueItem {
 /**
  * Copy institucional da seção Sobre Nós (Issue #39).
  *
- * Fatos fornecidos pelo proprietário: início da trajetória no turismo em 2012,
- * fundação da agência em 2020, origem do nome (CA + DI + FE + Tour), atuação
- * B2C/B2B e modelo multibandeiras. A redação de história, missão, visão e
- * valores permanece como proposta até homologação institucional.
+ * Fatos e redação homologados pelo proprietário em 06/12/2026: início da
+ * trajetória no turismo em 2012, fundação da agência em 2020, origem do nome
+ * (CA + DI + FE + Tour), atuação B2C/B2B e modelo multibandeiras.
  */
 export interface InstitutionalTimelineItem {
   year?: string;

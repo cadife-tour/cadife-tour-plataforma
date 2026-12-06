@@ -6,10 +6,9 @@ const foundedYear = institutionalInfo.foundedYear;
 /**
  * Conteúdo da seção Sobre Nós (Issue #39), separado da camada visual.
  *
- * Base institucional fornecida pelo proprietário em 06/12/2026. A história e a
- * origem do nome usam os fatos desse material; missão, visão e valores são
- * propostas editoriais pendentes de homologação. Nenhum parceiro, hotel ou
- * companhia é nomeado.
+ * Conteúdo homologado pelo proprietário em 06/12/2026: história, origem do nome,
+ * missão, visão, valores, B2C/B2B e modelo multibandeiras. Nenhum parceiro, hotel
+ * ou companhia é nomeado.
  */
 export const aboutInstitutionalCopy: Record<Locale, InstitutionalCopy> = {
   pt: {
