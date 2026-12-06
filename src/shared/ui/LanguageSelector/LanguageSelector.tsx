@@ -73,6 +73,15 @@ const languages: LanguageOption[] = [
   { code: "es", shortLabel: "ES", name: "Español", flag: <SpainFlag /> },
 ];
 
+const selectorLabels: Record<Locale, { trigger: string; list: string }> = {
+  pt: { trigger: "Idioma selecionado: {name}. Clique para alterar.", list: "Opções de idioma" },
+  en: { trigger: "Selected language: {name}. Click to change.", list: "Language options" },
+  es: {
+    trigger: "Idioma seleccionado: {name}. Haz clic para cambiar.",
+    list: "Opciones de idioma",
+  },
+};
+
 export const LanguageSelector: React.FC<{
   className?: string;
   trackChanges?: boolean;
@@ -81,6 +90,7 @@ export const LanguageSelector: React.FC<{
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const labels = selectorLabels[locale] ?? selectorLabels.pt;
 
   const currentLanguage = languages.find((lang) => lang.code === locale) ?? languages[0]!;
 
@@ -98,31 +108,62 @@ export const LanguageSelector: React.FC<{
     triggerRef.current?.focus();
   };
 
-  // Fecha o dropdown ao clicar fora ou pressionar ESC
+  // Fecha o dropdown ao clicar fora, com Escape ou se a instância ficar oculta (troca de breakpoint)
   useEffect(() => {
+    if (!isOpen) return;
+
     const handleClickOutside = (event: MouseEvent) => {
       if (containerRef.current && !containerRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
     };
 
+    // Captura + stopPropagation: Escape fecha só o dropdown, não o menu móvel por baixo.
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        event.stopPropagation();
         setIsOpen(false);
         triggerRef.current?.focus();
       }
     };
 
-    if (isOpen) {
-      document.addEventListener("mousedown", handleClickOutside);
-      document.addEventListener("keydown", handleKeyDown);
-    }
+    const handleResize = () => {
+      if (containerRef.current && containerRef.current.offsetParent === null) setIsOpen(false);
+    };
 
+    document.addEventListener("mousedown", handleClickOutside);
+    document.addEventListener("keydown", handleKeyDown, true);
+    window.addEventListener("resize", handleResize);
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("keydown", handleKeyDown);
+      document.removeEventListener("keydown", handleKeyDown, true);
+      window.removeEventListener("resize", handleResize);
     };
   }, [isOpen]);
+
+  // Padrão listbox: ao abrir, o foco vai para a opção selecionada.
+  useEffect(() => {
+    if (!isOpen) return;
+    const options = containerRef.current?.querySelectorAll<HTMLElement>('[role="option"]');
+    const selected = containerRef.current?.querySelector<HTMLElement>('[aria-selected="true"]');
+    (selected ?? options?.[0])?.focus();
+  }, [isOpen]);
+
+  const handleListKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    const options = Array.from(
+      containerRef.current?.querySelectorAll<HTMLElement>('[role="option"]') ?? []
+    );
+    const index = options.indexOf(document.activeElement as HTMLElement);
+    const move = (next: number) => {
+      event.preventDefault();
+      options[(next + options.length) % options.length]?.focus();
+    };
+    if (event.key === "ArrowDown") move(index + 1);
+    else if (event.key === "ArrowUp") move(index - 1);
+    else if (event.key === "Home") move(0);
+    else if (event.key === "End") move(options.length - 1);
+    else if (event.key === "Tab") setIsOpen(false);
+  };
 
   return (
     <div ref={containerRef} className={`relative inline-block text-left ${className}`}>
@@ -133,8 +174,8 @@ export const LanguageSelector: React.FC<{
         onClick={() => setIsOpen((prev) => !prev)}
         aria-haspopup="listbox"
         aria-expanded={isOpen}
-        aria-label={`Idioma selecionado: ${currentLanguage.name}. Clique para alterar.`}
-        className="liquid-glass flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-white transition-all duration-micro ease-standard hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary motion-reduce:transition-none"
+        aria-label={labels.trigger.replace("{name}", currentLanguage.name)}
+        className="liquid-glass flex min-h-11 items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold text-white transition-all duration-micro ease-standard hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-primary motion-reduce:transition-none"
       >
         <span className="shadow-xs rounded-xs flex items-center overflow-hidden">
           {currentLanguage.flag}
@@ -159,7 +200,8 @@ export const LanguageSelector: React.FC<{
         <LiquidGlassSurface
           look={glassPresets.menu}
           role="listbox"
-          aria-label="Opções de idioma"
+          aria-label={labels.list}
+          onKeyDown={handleListKeyDown}
           className="liquid-glass-strong animate-in fade-in zoom-in-95 !absolute right-0 z-50 mt-2 w-44 origin-top-right rounded-2xl p-1.5 duration-micro motion-reduce:animate-none"
         >
           {languages.map((lang) => {
@@ -169,6 +211,8 @@ export const LanguageSelector: React.FC<{
                 key={lang.code}
                 type="button"
                 role="option"
+                lang={lang.code}
+                tabIndex={-1}
                 aria-selected={isSelected}
                 onClick={() => handleSelect(lang.code)}
                 className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-medium transition-all duration-micro ease-standard motion-reduce:transition-none ${
