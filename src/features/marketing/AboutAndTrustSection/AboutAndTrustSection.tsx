@@ -3,15 +3,16 @@
 import React from "react";
 import Image from "next/image";
 import { Container } from "@/shared/ui/Container/Container";
-import { agencyValues, contactInfo, institutionalInfo } from "@/content/data";
+import { contactInfo, institutionalInfo } from "@/content/data";
 import { aboutInstitutionalCopy } from "@/content/aboutInstitutional";
 import type { Locale } from "@/content/types";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { Reveal } from "@/shared/motion";
+import { DifferentialCards } from "./DifferentialCards";
+import { InstitutionalIdentity } from "./InstitutionalIdentity";
 import { ReviewsActions } from "@/features/reviews/ReviewsActions";
 import { ReviewsContent } from "@/features/reviews/ReviewsContent";
 import { reviewsLabels } from "@/features/reviews/labels";
-import { InstitutionalIdentity } from "./InstitutionalIdentity";
 
 /** Formata uma data ISO `YYYY-MM-DD` no padrão esperado pelo locale sem deslocamento de fuso. */
 function formatCadasturDate(isoDate: string, locale: Locale): string {
@@ -104,51 +105,20 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
       <Container>
         <InstitutionalIdentity locale={locale} />
 
-        {/* 1. Autoridade e valores */}
         <Reveal variant="editorial" className="mt-16 max-w-3xl">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-accent">
             {t.badge}
           </span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
             {t.title}
           </h2>
           <p className="mt-4 text-base text-foreground-muted sm:text-lg">{t.subtitle}</p>
         </Reveal>
 
-        <h2
-          id="about-values-heading"
-          className="mb-6 mt-8 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
-        >
-          {institutional.valuesLabel}
-        </h2>
-
-        <div
-          className="grid gap-8 md:grid-cols-3"
-          role="group"
-          aria-labelledby="about-values-heading"
-        >
-          {agencyValues.map((val, idx) => {
-            const title = val.title[locale] || val.title.pt;
-            const desc = val.description[locale] || val.description.pt;
-
-            return (
-              <Reveal key={idx} index={idx} className="h-full">
-                <div className="h-full rounded-xl border border-border bg-surface p-7 shadow-sm transition-all duration-micro ease-standard hover:border-brand-accent/40 motion-reduce:transition-none">
-                  <div
-                    aria-hidden="true"
-                    className="mb-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary/20 text-sm font-bold text-brand-accent"
-                  >
-                    ✓
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{desc}</p>
-                </div>
-              </Reveal>
-            );
-          })}
+        <div className="mt-8">
+          <DifferentialCards />
         </div>
 
-        {/* 2. Prova Social & Avaliações */}
         <div id="depoimentos" className="mt-20 scroll-mt-24 border-t border-border/60 pt-16">
           <div className="mb-10 max-w-3xl">
             <h3 className="text-2xl font-bold text-foreground">{reviewsLabels[locale].title}</h3>
@@ -160,7 +130,6 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
           {reviews}
           <ReviewsActions />
 
-          {/* Registro Oficial & Conformidade CADASTUR */}
           {contactInfo.isCadasturPending ? (
             <p className="mt-8 text-center text-xs text-foreground-subtle">
               {t.cadasturPendingNotice}
