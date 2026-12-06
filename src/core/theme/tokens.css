@@ -77,6 +77,17 @@
   --glass-highlight: rgba(255, 255, 255, 0.55);
   --glass-blur: 18px;
 
+  /* Superfície de navegação (Header): fallback CSS do preset glassPresets.nav / navScrolled.
+     Alpha 0,70 no topo e 0,82 com scroll sobre o grafite da marca (#1e1a19). */
+  --glass-tint-nav: rgba(30, 26, 25, 0.7);
+  --glass-tint-nav-scrolled: rgba(30, 26, 25, 0.82);
+  --glass-blur-nav: 20px;
+  --glass-blur-nav-scrolled: 28px;
+  /* Camada de proteção atrás da barra rolada (altura e cor do esfumado). */
+  --nav-scrim-height: 7rem;
+  /* Largura da superfície do Header em desktop (>= lg); as seções mantêm o container próprio. */
+  --header-desktop-width: 96%;
+
   /* ==========================================================================
      5. Motion & Transitions
      ========================================================================== */

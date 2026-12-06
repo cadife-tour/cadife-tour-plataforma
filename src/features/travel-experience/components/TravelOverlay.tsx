@@ -131,13 +131,13 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
       : `${destContent.primaryCta} — WhatsApp (${t.newTab})`;
 
   return (
-    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center">
+    <div className="pointer-events-none absolute inset-0 z-10 flex flex-col justify-center pb-6 pt-[var(--layout-header-offset)] [justify-content:safe_center] [@media(max-height:32rem)]:pb-[4.5rem] [@media(max-height:32rem)]:pt-16">
       <Container>
-        <div className="relative flex min-h-[460px] max-w-3xl items-center">
+        <div className="relative flex min-h-[min(28.75rem,calc(100svh-9rem))] max-w-3xl items-center">
           {/* 1. INTRO / AIRPLANE */}
           {showIntro && (!isFallback || introOpacity > 0.05) && (
             <div
-              className={`space-y-6 ${
+              className={`space-y-6 [@media(max-height:32rem)]:space-y-3 ${
                 introOpacity > 0.05
                   ? "pointer-events-auto opacity-100"
                   : "pointer-events-none invisible opacity-0"
@@ -145,7 +145,7 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
               style={{ opacity: introOpacity }}
               aria-hidden={introOpacity <= 0.05}
             >
-              <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur-md">
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-border bg-surface/80 px-4 py-1.5 text-xs font-semibold text-white shadow-sm backdrop-blur-md [@media(max-height:26rem)]:hidden">
                 <span
                   className={`h-2 w-2 rounded-full bg-brand-accent ${isFallback ? "" : "animate-pulse motion-reduce:animate-none"}`}
                   aria-hidden="true"
@@ -153,7 +153,7 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
                 <span>{t.airplane.badge}</span>
               </div>
 
-              <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl">
+              <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl [@media(max-height:26rem)]:!text-3xl">
                 {introTitle?.[locale] ?? t.airplane.title}
               </h1>
 
@@ -175,7 +175,7 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
               </div>
 
               {!isFallback && (
-                <div className="flex items-center gap-2 pt-4 text-xs font-medium text-white/90">
+                <div className="flex items-center gap-2 pt-4 text-xs font-medium text-white/90 [@media(max-height:26rem)]:hidden">
                   <span>↓</span>
                   <span>{t.airplane.scrollHint}</span>
                 </div>
@@ -205,7 +205,7 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
           {/* 3. REVEAL / CONFIGURABLE DESTINATION */}
           {(!isFallback || destinationOpacity > 0.05) && (
             <div
-              className={`absolute inset-0 flex flex-col justify-center space-y-6 ${
+              className={`absolute inset-0 flex flex-col justify-center space-y-6 [@media(max-height:32rem)]:space-y-3 ${
                 destinationOpacity > 0.05
                   ? "pointer-events-auto opacity-100"
                   : "pointer-events-none invisible opacity-0"

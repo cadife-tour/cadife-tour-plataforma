@@ -1,4 +1,5 @@
 @import "./tokens.css";
+@import "./layout.css";
 
 @tailwind base;
 @tailwind components;
@@ -17,6 +18,7 @@
 
   body {
     min-height: 100vh;
+    min-height: 100dvh;
     overflow-x: hidden;
   }
 
@@ -58,6 +60,18 @@
   .liquid-glass-strong {
     --glass-tint: var(--glass-tint-strong);
     --glass-blur: 24px;
+  }
+
+  /* Superfície de navegação: mais opaca que a base, ainda translúcida; sobe com o scroll.
+     Só o fundo da superfície muda (nunca opacity), então texto e logo seguem nítidos. */
+  .liquid-glass-nav {
+    --glass-tint: var(--glass-tint-nav);
+    --glass-blur: var(--glass-blur-nav);
+  }
+
+  .liquid-glass-nav[data-elevated="true"] {
+    --glass-tint: var(--glass-tint-nav-scrolled);
+    --glass-blur: var(--glass-blur-nav-scrolled);
   }
 
   /* Aro especular: reflexo diagonal só na borda. */

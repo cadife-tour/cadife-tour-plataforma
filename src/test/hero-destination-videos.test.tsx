@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
+import { renderToString } from "react-dom/server";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
@@ -31,8 +32,15 @@ function journey(id: string) {
   );
 }
 
+function prefetchLinks(): HTMLLinkElement[] {
+  return [...document.head.querySelectorAll<HTMLLinkElement>('link[rel="prefetch"]')];
+}
+
 beforeEach(() => {
   vi.restoreAllMocks();
+  // O head do jsdom não é limpo pelo testing-library: sem isso, um link de
+  // prefetch criado por um teste vaza para o próximo.
+  document.head.querySelectorAll('link[rel="prefetch"]').forEach((link) => link.remove());
   capability.mockReturnValue({
     canRender3D: true,
     isReducedMotion: false,
@@ -126,5 +134,39 @@ describe("Vídeo próprio por destino", () => {
     );
     const params = Promise.resolve({ destination: "portugal" });
     expect((await generateMetadata({ params })).alternates?.canonical).toBe("/destinos/portugal");
+  });
+
+  it("não faz prefetch de vídeo quando useStaticFallback está ativo", () => {
+    capability.mockReturnValue({ ...capability(), isReducedMotion: true });
+    render(
+      <LocaleProvider initialLocale="pt">
+        <TravelExperience autoAdvance />
+      </LocaleProvider>
+    );
+    // O jsdom não reflete `link.as` em atributo; selecionar por rel/href é o
+    // único jeito de o teste enxergar o link que o navegador realmente busca.
+    expect(prefetchLinks()).toHaveLength(0);
+  });
+
+  it("faz prefetch do próximo vídeo quando o 3D está ativo", () => {
+    render(
+      <LocaleProvider initialLocale="pt">
+        <TravelExperience autoAdvance />
+      </LocaleProvider>
+    );
+    const link = prefetchLinks().find((item) =>
+      item.getAttribute("href")?.includes("argentina-scrub.mp4")
+    );
+    expect(link).toBeDefined();
+  });
+
+  it("não carrega mídia de vídeo antes da hidratação", () => {
+    const html = renderToString(
+      <LocaleProvider initialLocale="pt">
+        <TravelExperience autoAdvance />
+      </LocaleProvider>
+    );
+    expect(html).not.toMatch(/<video[^>]*\ssrc=/);
+    expect(html).toContain('preload="none"');
   });
 });

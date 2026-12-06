@@ -26,6 +26,7 @@ coverage/
 # ==============================================================================
 .env
 .env.*
+.env*.local
 !.env.example
 
 # ==============================================================================
@@ -61,6 +62,10 @@ docs/*
 !docs/HERO_ARCHITECTURE_SPIKE.md
 !docs/PEDRO_IMPLEMENTATION_PLAN.md
 !docs/DEVELOPMENT_WORKFLOW.md
+!docs/CONTACT_SECTION.md
+!docs/HEADER_NAVIGATION.md
+!docs/FOOTER.md
+!docs/RESPONSIVE_LAYOUT.md
 !docs/GOOGLE_REVIEWS.md
 !docs/ai/
 docs/ai/*

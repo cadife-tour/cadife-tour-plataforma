@@ -6,6 +6,7 @@ import {
   Container,
   LanguageSelector,
   LiquidGlassSurface,
+  glassPresets,
   SkipToContent,
   WhatsAppCta,
 } from "@/shared/ui";
@@ -55,7 +56,7 @@ export const sharedUiCatalog: SharedUiCatalogEntry[] = [
     source: "src/shared/ui/Container/Container.tsx",
     preview: (
       <div className="grid gap-3">
-        {(["sm", "md", "lg", "full"] as const).map((size) => (
+        {(["sm", "md", "lg", "wide", "full"] as const).map((size) => (
           <Container
             key={size}
             size={size}
@@ -102,6 +103,15 @@ export const sharedUiCatalog: SharedUiCatalogEntry[] = [
           <p className="mt-1 text-sm text-white/85">
             Texto sobre vidro: o conteúdo permanece legível mesmo quando o WebGL2 não está
             disponível e a reserva em CSS assume.
+          </p>
+        </LiquidGlassSurface>
+        <LiquidGlassSurface
+          look={glassPresets.nav}
+          className="liquid-glass-nav mx-auto mt-4 max-w-sm rounded-full px-6 py-3 text-white"
+        >
+          <p className="text-sm font-semibold">
+            Preset de navegação (glassPresets.nav / navScrolled): mais corpo e desfoque para logo e
+            links não se misturarem ao fundo.
           </p>
         </LiquidGlassSurface>
       </div>
