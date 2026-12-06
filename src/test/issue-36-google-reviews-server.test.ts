@@ -262,3 +262,49 @@ describe("dev:mock", () => {
     });
   });
 });
+
+describe("proteções da integração live", () => {
+  it("consultas simultâneas compartilham uma única chamada e nada fica em cache", async () => {
+    queue(token(), page(["a"]), page(["b"]));
+    const [one, two] = await Promise.all([getPublicReviews(env), getPublicReviews(env)]);
+    expect(one).toEqual(two);
+    expect(fetchMock).toHaveBeenCalledTimes(2); // 1 OAuth + 1 reviews
+    await getPublicReviews(env);
+    expect(fetchMock).toHaveBeenCalledTimes(3); // nova consulta; token reaproveitado
+  });
+
+  it.each([429, 403, 404, 500])("HTTP %i vira fallback sem retry", async (status) => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    queue(token(), json({}, status));
+    await expect(getPublicReviews(env)).resolves.toEqual({ status: "unavailable" });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    warn.mockRestore();
+  });
+
+  it("Refresh Token revogado vira fallback e não vaza segredos no log", async () => {
+    const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+    queue(json({ error: "invalid_grant" }, 400));
+    await expect(getPublicReviews(env)).resolves.toEqual({ status: "unavailable" });
+    expect(JSON.stringify(warn.mock.calls)).not.toMatch(/fake-/);
+    warn.mockRestore();
+  });
+
+  it("credenciais sintéticas não liberam exibição com a flag desligada", async () => {
+    const off = { ...env, GOOGLE_REVIEWS_PUBLIC_DISPLAY_ENABLED: "false" };
+    await expect(getPublicReviews(off)).resolves.toEqual({ status: "unavailable" });
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("mock lento responde com dados após o atraso, sem rede", async () => {
+    vi.useFakeTimers();
+    const pending = getPublicReviews({
+      NODE_ENV: "development",
+      GOOGLE_REVIEWS_MODE: "mock",
+      GOOGLE_REVIEWS_MOCK_SCENARIO: "slow",
+    });
+    await vi.advanceTimersByTimeAsync(3000);
+    await expect(pending).resolves.toMatchObject({ status: "ready", source: "demo" });
+    expect(fetchMock).not.toHaveBeenCalled();
+    vi.useRealTimers();
+  });
+});
