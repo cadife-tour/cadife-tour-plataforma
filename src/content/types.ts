@@ -23,20 +23,57 @@ export interface AgencyValueItem {
 /**
  * Copy institucional da seção Sobre Nós (Issue #39).
  *
- * A história usa apenas fatos já validados no projeto (fundação em 2020 e
- * atendimento de Joinville para todo o Brasil). Missão e visão são propostas
- * editoriais pendentes de validação institucional, registradas em
- * `docs/ABOUT_SECTION.md`. A origem do nome não é exibida até ser validada.
+ * Fatos fornecidos pelo proprietário: início da trajetória no turismo em 2012,
+ * fundação da agência em 2020, origem do nome (CA + DI + FE + Tour), atuação
+ * B2C/B2B e modelo multibandeiras. A redação de história, missão, visão e
+ * valores permanece como proposta até homologação institucional.
  */
+export interface InstitutionalTimelineItem {
+  year?: string;
+  title: string;
+  description: string;
+}
+
+export interface InstitutionalNamePart {
+  token: string;
+  label: string;
+}
+
+export interface InstitutionalValue {
+  title: string;
+  description: string;
+}
+
 export interface InstitutionalCopy {
   eyebrow: string;
   title: string;
+  intro: string;
+  historyTitle: string;
   history: string;
+  timeline: InstitutionalTimelineItem[];
+  nameTitle: string;
+  nameParts: InstitutionalNamePart[];
+  nameSummary: string;
   missionLabel: string;
   mission: string;
   visionLabel: string;
   vision: string;
-  valuesLabel: string;
+  valuesTitle: string;
+  valuesIntro: string;
+  values: InstitutionalValue[];
+  differentialsTitle: string;
+  differentialsIntro: string;
+  workingTitle: string;
+  workingIntro: string;
+  b2cTitle: string;
+  b2cDescription: string;
+  b2cItems: string[];
+  b2bTitle: string;
+  b2bDescription: string;
+  b2bItems: string[];
+  independenceTitle: string;
+  independence: string;
+  closing: string;
 }
 
 export interface HowItWorksStep {
