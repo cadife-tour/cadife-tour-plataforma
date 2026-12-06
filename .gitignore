@@ -67,6 +67,7 @@ docs/*
 !docs/FOOTER.md
 !docs/RESPONSIVE_LAYOUT.md
 !docs/GOOGLE_REVIEWS.md
+!docs/ABOUT_SECTION.md
 !docs/ai/
 docs/ai/*
 !docs/ai/MOTION_GUIDELINES.md

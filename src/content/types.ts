@@ -20,6 +20,25 @@ export interface AgencyValueItem {
   description: Record<Locale, string>;
 }
 
+/**
+ * Copy institucional da seção Sobre Nós (Issue #39).
+ *
+ * A história usa apenas fatos já validados no projeto (fundação em 2020 e
+ * atendimento de Joinville para todo o Brasil). Missão e visão são propostas
+ * editoriais pendentes de validação institucional, registradas em
+ * `docs/ABOUT_SECTION.md`. A origem do nome não é exibida até ser validada.
+ */
+export interface InstitutionalCopy {
+  eyebrow: string;
+  title: string;
+  history: string;
+  missionLabel: string;
+  mission: string;
+  visionLabel: string;
+  vision: string;
+  valuesLabel: string;
+}
+
 export interface HowItWorksStep {
   stepNumber: number;
   title: Record<Locale, string>;
