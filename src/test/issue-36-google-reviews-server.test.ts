@@ -245,3 +245,20 @@ describe("segurança", () => {
     }
   });
 });
+
+describe("dev:mock", () => {
+  it("força mock, mantém exibição pública desligada e preserva o resto do ambiente", async () => {
+    const { mockEnv } = await import("../../tools/dev-mock.mjs");
+    const env = mockEnv({
+      NODE_ENV: "development",
+      GOOGLE_REVIEWS_MODE: "live",
+      GOOGLE_REVIEWS_PUBLIC_DISPLAY_ENABLED: "true",
+      FOO: "1",
+    });
+    expect(env).toMatchObject({
+      GOOGLE_REVIEWS_MODE: "mock",
+      GOOGLE_REVIEWS_PUBLIC_DISPLAY_ENABLED: "false",
+      FOO: "1",
+    });
+  });
+});
