@@ -2,66 +2,95 @@
 
 ## Objetivo
 
-Apresentar a CADIFE Tour como marca humana e institucional dentro da âncora
-`#agencia`: história, missão, visão e valores, em PT/EN/ES e com leitura clara
-em desktop, tablet e mobile.
+Apresentar a CADIFE Tour de forma autêntica e sintética dentro da âncora
+`#agencia`: origem, história, nome, missão, visão, valores, diferenciais e forma
+de trabalhar, em PT/EN/ES.
 
-## Estrutura implementada
+## Estrutura
 
 - `src/content/aboutInstitutional.ts` — copy localizada, separada da camada visual.
-- `src/features/marketing/AboutAndTrustSection/InstitutionalIdentity.tsx` — headline,
-  história e blocos de Missão e Visão.
-- `AboutAndTrustSection` — renderiza o bloco institucional no topo da seção e rotula
-  a grade existente de `agencyValues` como "Nossos valores".
+- `InstitutionalIdentity.tsx` — introdução, história, linha do tempo, origem do
+  nome, missão e visão.
+- `InstitutionalValues.tsx` — valores institucionais.
+- `WorkingModel.tsx` — atendimento B2C/B2B e independência multibandeiras.
+- `AboutAndTrustSection.tsx` — composição da seção, diferenciais, depoimentos e
+  card CADIFE Tour Oficial/Cadastur.
 
-A âncora `#agencia` permanece única e continua sendo o destino do item "Sobre nós"
-do Header. Depoimentos e o card CADIFE Tour Oficial/Cadastur foram preservados.
+A seção permanece em `#agencia`; `#depoimentos` continua aninhada e o Header
+segue priorizando a subseção menor.
 
-## Conteúdo: o que é validado e o que é proposta
+## Conteúdo e status de validação
 
-| Bloco                                       | Origem                                                              | Status                                            |
-| ------------------------------------------- | ------------------------------------------------------------------- | ------------------------------------------------- |
-| Fundação em 2020                            | `institutionalInfo.foundedYear`                                     | Validado no projeto                               |
-| Atendimento de Joinville para todo o Brasil | copy aprovada da seção Contato (#38)                                | Validado no projeto                               |
-| Copy dos valores                            | hoje: `agencyValues` da `developer`; após #87: copy aprovada da #37 | Atual: copy antiga; a aprovada chega com a PR #87 |
-| História (parágrafo)                        | composição apenas com os fatos acima                                | Revisão editorial recomendada                     |
-| Missão                                      | proposta editorial                                                  | **Pendente de validação institucional**           |
-| Visão                                       | proposta editorial                                                  | **Pendente de validação institucional**           |
-| Origem do nome                              | não implementada                                                    | **Pendente de validação**                         |
+| Bloco                              | Origem                                               | Status                                            |
+| ---------------------------------- | ---------------------------------------------------- | ------------------------------------------------- |
+| Trajetória iniciada em 2012        | documento institucional do proprietário (06/12/2026) | Validado como fato                                |
+| Fundação da agência em 2020        | `institutionalInfo.foundedYear` + documento          | Validado como fato                                |
+| Origem do nome CA + DI + FE + Tour | documento institucional                              | Validado como fato; redação sujeita a homologação |
+| B2C, B2B e modelo multibandeiras   | documento institucional                              | Validado como fato; redação sujeita a homologação |
+| História (redação)                 | síntese do documento                                 | Revisão editorial recomendada                     |
+| Missão e visão                     | proposta baseada no documento                        | **Pendente de homologação**                       |
+| Valores institucionais             | proposta baseada no documento                        | **Pendente de homologação**                       |
+| Diferenciais comerciais            | copy aprovada da Issue #37                           | Preservados na PR #87                             |
 
-Nenhum fato novo sobre a empresa foi inventado: a origem do nome, datas, eventos
-ou diferenciais não documentados ficaram fora da UI. Quando a instituição validar
-missão, visão e a origem do nome, basta editar `src/content/aboutInstitutional.ts`
-sem alterar a estrutura visual.
+Regras aplicadas:
 
-## Design e acessibilidade
+- A atuação profissional desde 2012 não é apresentada como fundação da agência.
+- A fundação da agência permanece em 2020.
+- Nenhum hotel, companhia aérea, operadora ou parceiro é nomeado.
+- Missão, visão e valores ampliados são propostas até homologação.
+- O texto não promete concessão de visto nem resultados comerciais absolutos.
+- "Centenas de viajantes" não foi usado para evitar afirmação sem número validado.
 
-- Hierarquia: `h2` institucional (nomeia a seção via `aria-labelledby`), `h3` para
-  Missão e Visão; `h2` de autoridade/confiança; `h2` "Nossos valores" associado ao
-  grupo de cards (`role="group"` + `aria-labelledby`), com títulos `h3`; `h3` de
-  Depoimentos e `h4` no card Cadastur.
-- Composição editorial com barras vermelhas e divisórias, sem repetir o padrão de cards.
-- Classes e tokens existentes (`brand-accent`, `brand-primary`, `border`, `surface`,
-  `foreground-muted`, `font-heading`); nenhum token ou dependência novo.
-- `Reveal` com `prefers-reduced-motion` e fallback visível em SSR.
-- Grid de Missão/Visão em uma coluna no mobile e duas a partir de `md`.
-- Textos em EN/ES preveem expansão; nenhuma largura fixa dependente do português.
+## Composição editorial
+
+1. **Introdução** — slogan, fundação em 2020 e trajetória desde 2012.
+2. **Nossa história** — parágrafo + linha do tempo compacta:
+   `2012` → formação e estágios → cruzeiros e hotelaria → `2020` → hoje.
+3. **Origem do nome** — composição tipográfica `CA + DI + FE + Tour`, sem tocar
+   no logotipo oficial; a composição visual fica `aria-hidden` e a leitura
+   acessível é fornecida em texto alternativo.
+4. **Missão e visão** — dois blocos editoriais.
+5. **Nossos valores** — 7 valores institucionais em lista, separados dos
+   diferenciais comerciais.
+6. **Por que planejar sua viagem?** — introdução + `DifferentialCards` da #87.
+7. **Como trabalhamos** — B2C, B2B e independência multibandeiras.
+8. **Depoimentos** — Google Reviews preservado.
+9. **Conformidade** — card CADIFE Tour Oficial/Cadastur preservado.
+
+## Motion e acessibilidade
+
+- Apenas `Reveal` existente; nenhuma animação nova, parallax ou scroll vinculado.
+- `h2` institucional nomeia a seção; `h3` para história, missão, visão, valores,
+  B2C/B2B, independência e depoimentos; `h4` na linha do tempo e no card Cadastur.
+- Linha do tempo e valores usam `ol`/`ul` com `aria-label`.
+- A composição CA/DI/FE/Tour é decorativa para tecnologias assistivas; o texto
+  equivalente é renderizado em `sr-only`.
+- Eyebrow institucional usa `brand-gold` para contraste AA; a #32/#89 introduz
+  `brand-accent-text` para padronizar texto vermelho no restante do site.
+- Conteúdo funciona sem JavaScript; o reveal inicia visível em SSR.
+- Nenhum link/botão novo dentro dos cards.
 
 ## Testes
 
 `src/test/issue-39-about-institutional.test.tsx` cobre:
 
-- âncora única `#agencia` e `aria-labelledby` da seção;
-- headline, Missão, Visão e `h2` "Nossos valores" em PT, com o grupo de cards nomeado;
-- corpos de história, missão e visão em PT/EN/ES;
-- presença dos valores atuais de `agencyValues` dentro do grupo.
+- âncora única e `aria-labelledby`;
+- história com 2012 e 2020;
+- linha do tempo com 4 marcos;
+- origem do nome CA + DI + FE + Tour e síntese;
+- 7 valores institucionais separados dos 3 diferenciais;
+- B2C, B2B e independência;
+- missão, visão, depoimentos e card CADIFE Tour Oficial;
+- versões EN/ES de história, missão, visão, valores e forma de trabalhar.
 
 ## Limitações
 
-- Missão e visão são propostas até validação do proprietário.
-- Origem do nome não foi publicada por falta de fonte validada.
-- A grade atual usa a copy de `agencyValues` da `developer`; a PR #87 substitui a
-  apresentação por `DifferentialCards` com a copy aprovada da #37.
-- O eyebrow usa `text-brand-accent` em 12 px (contraste ~4,46:1), padrão existente
-  nas demais seções; não foi alterado para evitar divergência visual.
-- Não foi feita auditoria com leitor de tela nem medição de Core Web Vitals.
+- Missão, visão e valores aguardam homologação institucional.
+- A redação da história e da origem do nome foi sintetizada a partir do documento
+  e também deve ser revisada pelo proprietário.
+- A PR está empilhada sobre a #87; o merge da #87 deve acontecer primeiro.
+- Validação visual em dispositivo físico, WebKit, Firefox e leitor de tela
+  permanece pendente.
+- A matriz completa da #84 não foi repetida.
+- A discussão sobre subdomínios/SPA é uma decisão de produto; o módulo de
+  conteúdo é reutilizável se a seção for movida no futuro.
