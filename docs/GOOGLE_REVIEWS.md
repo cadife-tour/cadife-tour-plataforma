@@ -67,18 +67,55 @@ O escopo permite escrita, mas este código só faz leituras. O Access Token (cer
 renovado automaticamente. Com o app em **Testing**, o Refresh Token expira em cerca de 7 dias: o
 diagnóstico mostra `invalid_grant`; gere outro e atualize o arquivo.
 
-## Validação
+## Code Review sem credenciais
+
+Nenhuma credencial nem `.env.local` é necessário. O `.env.local`, se existir, é opcional e deve ter
+apenas `GOOGLE_REVIEWS_MODE=mock` e `GOOGLE_REVIEWS_PUBLIC_DISPLAY_ENABLED=false`.
 
 ```bash
-npm run reviews:diagnose                       # consulta real, saída sanitizada
-GOOGLE_REVIEWS_MODE=mock npm run dev           # interface com dados fictícios
-GOOGLE_REVIEWS_MODE=mock GOOGLE_REVIEWS_MOCK_SCENARIO=error npm run dev
-GOOGLE_REVIEWS_MODE=disabled npm run dev       # somente links
-npm test
+git fetch origin
+git switch feature/issue-36-google-reviews   # ou: git switch -c feature/issue-36-google-reviews --track origin/feature/issue-36-google-reviews
+npm ci
+npm run dev:mock
 ```
 
-Variáveis passadas no terminal têm prioridade sobre o `.env.local`. O diagnóstico confere o Place
-ID do local configurado, lê até 5 páginas e funciona com a exibição pública desligada.
+`npm run dev:mock` (`tools/dev-mock.mjs`, multiplataforma) inicia `next dev` com
+`GOOGLE_REVIEWS_MODE=mock` e `GOOGLE_REVIEWS_PUBLIC_DISPLAY_ENABLED=false`, sem alterar arquivos.
+Equivalentes manuais:
+
+```bash
+GOOGLE_REVIEWS_MODE=mock npm run dev                 # macOS e Linux
+GOOGLE_REVIEWS_MODE=mock GOOGLE_REVIEWS_MOCK_SCENARIO=empty npm run dev   # empty | error | slow
+```
+
+```powershell
+$env:GOOGLE_REVIEWS_MODE="mock"; npm run dev          # Windows PowerShell
+```
+
+Roteiro: abrir `/#depoimentos` (também `/home-2` e `/destinos/chile`); confirmar o aviso de dados
+fictícios, nota média, cards e carrossel (toque, setas, teclado); alternar PT/EN/ES; testar desktop e
+mobile; testar `empty`, `error` e `slow`; conferir os dois links oficiais; rodar
+`npm run format:check && npm run lint && npm run typecheck && npm test && npm run build`.
+
+**Não execute `npm run reviews:diagnose` no review**: é o diagnóstico autenticado da integração real,
+restrito ao proprietário (ou responsável autorizado) em ambiente controlado, com credenciais
+próprias. Também não use `live` com a exibição pública ligada.
+
+Ordenação: a requisição envia `orderBy=updateTime desc` (explícito, não depende do padrão da API).
+Sem filtro por nota; a média e o total vêm da API.
+
+## Resultados observados (execução de preparação do review)
+
+- Quality Gates locais: format, lint, typecheck, test e build aprovados (ver PR para a contagem).
+- Navegador (dev, mock): Chromium e WebKit, 15 viewports de 280×653 a 5120×2880 em `/` (PT) e
+  `/home-2` e `/destinos/chile` em 390×844 e 1440×900; EN/ES em `/` (390, 768, 1440) e nas demais
+  rotas (390, 1440). Sem overflow horizontal do documento, sem erros de console, links com
+  `rel="noopener noreferrer"`. Firefox não estava disponível.
+- Build de produção em worktree limpo: (A) sem configuração, (B) `mock`, (C) `live` com flag
+  desligada e credenciais sintéticas. Em todos: sem fixtures, sem sentinelas, sem consulta ao Google,
+  com os dois links oficiais no HTML.
+- Não executado: zoom real de 200%/400%, dispositivos físicos, Firefox, live contra a API real
+  (somente respostas simuladas em teste unitário).
 
 ## Links, idiomas e analytics
 
@@ -103,6 +140,20 @@ vez. Falha em uma página seguinte preserva as anteriores.
 2. Publicar o app OAuth em produção e definir credencial de longa duração.
 3. **Rotacionar as credenciais**: há uma exposição anterior de chave conhecida pelo proprietário.
 4. Definir cache permitido, limite de consultas e monitoramento. Hoje cada visita com exibição
-   ligada consulta a API (quota informada: 300/min).
+   ligada consulta a API (quota informada: 300/min); apenas consultas simultâneas no mesmo processo
+   compartilham uma chamada, sem armazenar resultado. Limites globais dependem da topologia real da
+   hospedagem (várias instâncias não compartilham esse controle). Sem cache persistente nesta PR.
 5. Se a exibição for liberada, o avatar é carregado do Google pelo navegador do visitante;
    revisar na política de privacidade.
+
+## Estado da Issue #36
+
+| Item                                                             | Estado                                             |
+| ---------------------------------------------------------------- | -------------------------------------------------- |
+| Infraestrutura técnica (OAuth, consulta, normalização, fallback) | Concluída, testada com respostas simuladas         |
+| Interface validada com mock                                      | Concluída                                          |
+| Integração real                                                  | Pendente de homologação (nunca executada nesta PR) |
+| Exibição pública de avaliações reais                             | Pendente de autorização do proprietário            |
+| Cache e quota definitivos                                        | Pendentes                                          |
+
+A Issue #36 permanece aberta até esses critérios de produção serem atendidos.

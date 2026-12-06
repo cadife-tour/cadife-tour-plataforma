@@ -115,7 +115,7 @@ npm run build
 
 ### Avaliações do Google
 
-Modos, variáveis, diagnóstico e pendências estão em [docs/GOOGLE_REVIEWS.md](docs/GOOGLE_REVIEWS.md).
+Para revisar sem credenciais: `npm run dev:mock` (avaliações fictícias; exibição pública real desligada). Modos, variáveis, guia de review e pendências estão em [docs/GOOGLE_REVIEWS.md](docs/GOOGLE_REVIEWS.md).
 
 ### Biblioteca de componentes
 
