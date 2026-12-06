@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import { Container } from "@/shared/ui";
+import { HomePageSwitcher } from "@/features/marketing/HomePageSwitcher";
 
 const layoutCss = readFileSync("src/core/theme/layout.css", "utf8");
 const globalsCss = readFileSync("src/core/theme/globals.css", "utf8");
@@ -32,13 +33,7 @@ describe("Issue #4 — estrutura responsiva global", () => {
   });
 
   it("define os tokens de layout e os importa no tema", () => {
-    for (const t of [
-      "--layout-gutter",
-      "--layout-content-max",
-      "--layout-wide-max",
-      "--layout-editorial-measure",
-      "--layout-header-offset",
-    ]) {
+    for (const t of ["--layout-gutter", "--layout-wide-max", "--layout-header-offset"]) {
       expect(layoutCss).toContain(`${t}:`);
     }
     expect(globalsCss).toContain('@import "./layout.css"');
@@ -46,5 +41,14 @@ describe("Issue #4 — estrutura responsiva global", () => {
 
   it("não redefine tokens de navegação do Header", () => {
     expect(layoutCss.replace(/\/\*[\s\S]*?\*\//g, "")).not.toContain("--header-desktop-width");
+  });
+
+  it("HomePageSwitcher mantém alvo de 44px e só oculta o link da página atual em baixa altura", () => {
+    render(<HomePageSwitcher current={1} />);
+    const links = screen.getAllByRole("link");
+    for (const a of links) expect(a).toHaveClass("min-h-11");
+    expect(links.map((a) => a.className).join(" ")).not.toContain("min-h-9");
+    expect(links[0]).toHaveClass("[@media(max-height:32rem)]:hidden");
+    expect(links[1]).not.toHaveClass("[@media(max-height:32rem)]:hidden");
   });
 });

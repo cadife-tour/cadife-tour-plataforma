@@ -114,7 +114,7 @@ export const DestinationsSection: React.FC = () => {
                         src={item.imageRef}
                         alt={title}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        sizes="(max-width: 40rem) 100vw, (max-width: 64rem) 50vw, 25vw"
                         className="object-cover transition-transform duration-reveal ease-standard hover:scale-105 motion-reduce:transform-none motion-reduce:transition-none"
                         loading="lazy"
                       />
