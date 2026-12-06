@@ -1,0 +1,50 @@
+﻿/*
+ * Cards de diferenciais (Issue #37).
+ *
+ * Mobile/reduced motion: lista estática, um card abaixo do outro.
+ * Desktop: palco sticky com os cards sobrepostos; o JS atualiza --offset.
+ */
+.track {
+  position: relative;
+}
+
+.stage {
+  display: grid;
+  gap: 1.5rem;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.cardSlot {
+  position: static;
+}
+
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .track {
+    height: calc(100svh + (var(--cards) - 1) * 70vh + 20vh);
+  }
+
+  .stage {
+    position: sticky;
+    top: var(--layout-header-offset, 5rem);
+    display: block;
+    height: calc(100svh - var(--layout-header-offset, 5rem));
+    max-width: none;
+  }
+
+  .cardSlot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100%;
+    max-width: 48rem;
+    transform: translate(
+      -50%,
+      calc(-50% + var(--offset, var(--i)) * 110% - var(--stack, 0) * 4.5rem)
+    );
+    will-change: transform;
+  }
+}
