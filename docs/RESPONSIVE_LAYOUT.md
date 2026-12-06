@@ -8,13 +8,13 @@ Layout fluido (Grid/Flex, `minmax()`, `clamp()`, rem) sobre os breakpoints padr�
 
 ## Tokens (`src/core/theme/layout.css`)
 
-| Token                         | Valor                  | Uso                                           |
-| ----------------------------- | ---------------------- | --------------------------------------------- |
-| `--layout-gutter`             | `clamp(1rem,3.2vw,4rem)` | Padding lateral do `Container` (16px em 320 → 64px em ~2000) |
-| `--layout-content-max`        | `80rem`                | Largura standard (= `max-w-7xl`)              |
-| `--layout-wide-max`           | `100rem`               | Variante `wide`                               |
-| `--layout-editorial-measure`  | `68ch`                 | Medida de texto corrido                       |
-| `--layout-header-offset`      | `5rem`                 | Folga no topo para o Header flutuante em cenas full bleed |
+| Token                        | Valor                    | Uso                                                          |
+| ---------------------------- | ------------------------ | ------------------------------------------------------------ |
+| `--layout-gutter`            | `clamp(1rem,3.2vw,4rem)` | Padding lateral do `Container` (16px em 320 → 64px em ~2000) |
+| `--layout-content-max`       | `80rem`                  | Largura standard (= `max-w-7xl`)                             |
+| `--layout-wide-max`          | `100rem`                 | Variante `wide`                                              |
+| `--layout-editorial-measure` | `68ch`                   | Medida de texto corrido                                      |
+| `--layout-header-offset`     | `5rem`                   | Folga no topo para o Header flutuante em cenas full bleed    |
 
 Não redefine tokens do Header (`--header-desktop-width`, presets `nav`/`navScrolled`, PR #83).
 
