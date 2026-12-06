@@ -19,6 +19,11 @@ export default defineConfig({
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"),
+      // O Next resolve `server-only` sozinho; fora dele, usa o módulo vazio embutido.
+      "server-only": path.resolve(
+        __dirname,
+        "./node_modules/next/dist/compiled/server-only/empty.js"
+      ),
     },
   },
 });

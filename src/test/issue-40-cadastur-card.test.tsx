@@ -26,11 +26,11 @@ describe("Issue #40 — Card CADIFE Tour Oficial e selo Cadastur", () => {
       })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 3, name: "O que dizem os nossos viajantes" })
+      screen.getByRole("heading", { level: 3, name: "Quem viaja com a gente, viaja acompanhado." })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
-        name: /ver avaliações verificadas no google/i,
+        name: /ver todas as avaliações no google/i,
       })
     ).toBeInTheDocument();
 

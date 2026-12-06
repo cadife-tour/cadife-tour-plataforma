@@ -24,8 +24,9 @@ coverage/
 # ==============================================================================
 # 3. Variáveis de Ambiente e Segredos
 # ==============================================================================
-.env*.local
 .env
+.env.*
+.env*.local
 !.env.example
 
 # ==============================================================================
@@ -65,6 +66,7 @@ docs/*
 !docs/HEADER_NAVIGATION.md
 !docs/FOOTER.md
 !docs/RESPONSIVE_LAYOUT.md
+!docs/GOOGLE_REVIEWS.md
 !docs/ai/
 docs/ai/*
 !docs/ai/MOTION_GUIDELINES.md
