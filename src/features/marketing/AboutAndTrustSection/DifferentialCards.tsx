@@ -14,13 +14,10 @@ const listLabels = {
 /**
  * Cards de diferenciais da CADIFE Tour (Issue #37).
  *
- * No desktop, um palco sticky mantém o card atual no centro enquanto o próximo
- * sobe por cima. O JS apenas calcula o progresso do scroll e atualiza
- * `--offset`; não há GSAP, pin de ScrollTrigger ou sequestro de scroll: o
- * documento rola normalmente.
- *
- * Em tablet/mobile e com `prefers-reduced-motion: reduce`, o componente cai no
- * fluxo normal, um card abaixo do outro.
+ * A lista nasce estática (SSR e falha de hidratação). O palco sticky só é
+ * ativado depois que o JS confirma desktop + altura suficiente + ausência de
+ * `prefers-reduced-motion`. O JS apenas calcula o progresso do scroll e atualiza
+ * `--offset`; não há GSAP, pin de ScrollTrigger ou sequestro de scroll.
  */
 export const DifferentialCards: React.FC = () => {
   const { locale } = useLocale();
@@ -34,22 +31,33 @@ export const DifferentialCards: React.FC = () => {
     if (!track || !stage) return;
 
     const media = window.matchMedia(
-      "(min-width: 1024px) and (prefers-reduced-motion: no-preference)"
+      "(min-width: 1024px) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)"
     );
     const slots = Array.from(stage.querySelectorAll<HTMLElement>("[data-differential-slot]"));
 
     let frame = 0;
 
+    const clearOffsets = () => {
+      for (const slot of slots) {
+        slot.style.removeProperty("--offset");
+        slot.style.removeProperty("--stack");
+      }
+    };
+
+    const syncMode = () => {
+      if (media.matches) {
+        track.dataset.enhanced = "true";
+        return;
+      }
+
+      delete track.dataset.enhanced;
+      clearOffsets();
+    };
+
     const update = () => {
       frame = 0;
 
-      if (!media.matches) {
-        for (const slot of slots) {
-          slot.style.removeProperty("--offset");
-          slot.style.removeProperty("--stack");
-        }
-        return;
-      }
+      if (!media.matches) return;
 
       const stickyTop = Number.parseFloat(getComputedStyle(stage).top) || 0;
       const scrollable = track.offsetHeight - stage.offsetHeight - stickyTop;
@@ -76,16 +84,24 @@ export const DifferentialCards: React.FC = () => {
       if (!frame) frame = window.requestAnimationFrame(update);
     };
 
+    const handleMediaChange = () => {
+      syncMode();
+      update();
+    };
+
+    syncMode();
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    media.addEventListener?.("change", update);
+    media.addEventListener?.("change", handleMediaChange);
 
     return () => {
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      media.removeEventListener?.("change", update);
+      media.removeEventListener?.("change", handleMediaChange);
       if (frame) window.cancelAnimationFrame(frame);
+      delete track.dataset.enhanced;
+      clearOffsets();
     };
   }, []);
 

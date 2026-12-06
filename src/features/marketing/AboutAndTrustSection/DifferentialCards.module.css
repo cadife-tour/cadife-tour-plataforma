@@ -1,8 +1,9 @@
 ﻿/*
  * Cards de diferenciais (Issue #37).
  *
- * Mobile/reduced motion: lista estática, um card abaixo do outro.
- * Desktop: palco sticky com os cards sobrepostos; o JS atualiza --offset.
+ * Padrão: lista estática, um card abaixo do outro. O palco sticky só entra
+ * quando o JS adiciona `data-enhanced="true"` ao track. Assim, SSR, falha de
+ * hidratação e JavaScript desabilitado preservam a leitura completa.
  */
 .track {
   position: relative;
@@ -22,12 +23,12 @@
   position: static;
 }
 
-@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
-  .track {
+@media (min-width: 1024px) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
+  .track[data-enhanced="true"] {
     height: calc(100svh + (var(--cards) - 1) * 70vh + 20vh);
   }
 
-  .stage {
+  .track[data-enhanced="true"] .stage {
     position: sticky;
     top: var(--layout-header-offset, 5rem);
     display: block;
@@ -35,7 +36,7 @@
     max-width: none;
   }
 
-  .cardSlot {
+  .track[data-enhanced="true"] .cardSlot {
     position: absolute;
     top: 50%;
     left: 50%;

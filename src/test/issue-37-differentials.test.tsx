@@ -1,11 +1,14 @@
 import fs from "node:fs";
-import { describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { act, render, screen, within } from "@testing-library/react";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import type { Locale } from "@/content/types";
 import { AboutAndTrustSection } from "@/features/marketing/AboutAndTrustSection/AboutAndTrustSection";
 import { DifferentialCards } from "@/features/marketing/AboutAndTrustSection/DifferentialCards";
 import styles from "@/features/marketing/AboutAndTrustSection/DifferentialCards.module.css";
+
+const MEDIA_QUERY =
+  "(min-width: 1024px) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)";
 
 const renderCards = (locale: Locale = "pt") =>
   render(
@@ -13,6 +16,34 @@ const renderCards = (locale: Locale = "pt") =>
       <DifferentialCards />
     </LocaleProvider>
   );
+
+function mockMedia(matches: boolean) {
+  const listeners = new Set<(event: MediaQueryListEvent) => void>();
+  const media = {
+    matches,
+    media: MEDIA_QUERY,
+    onchange: null,
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    addEventListener: vi.fn((type: string, listener: (event: MediaQueryListEvent) => void) => {
+      if (type === "change") listeners.add(listener);
+    }),
+    removeEventListener: vi.fn((type: string, listener: (event: MediaQueryListEvent) => void) => {
+      if (type === "change") listeners.delete(listener);
+    }),
+    dispatchEvent: vi.fn(),
+    dispatchChange: () => {
+      for (const listener of listeners) {
+        listener({ matches: media.matches } as MediaQueryListEvent);
+      }
+    },
+  };
+
+  vi.spyOn(window, "matchMedia").mockReturnValue(media as unknown as MediaQueryList);
+  return media;
+}
+
+afterEach(() => vi.restoreAllMocks());
 
 describe("Issue #37 — Cards de diferenciais", () => {
   it("renderiza os três cards na ordem e com a copy aprovada em PT", () => {
@@ -58,14 +89,16 @@ describe("Issue #37 — Cards de diferenciais", () => {
     expect(screen.getByText(new RegExp(description))).toBeInTheDocument();
   });
 
-  it("monta o palco sticky somente no desktop e sem reduced motion", () => {
+  it("mantém a lista estática por padrão, sem depender de JS", () => {
     renderCards();
 
     const list = screen.getByRole("list", { name: "Diferenciais da CADIFE Tour" });
+    const track = list.parentElement as HTMLElement;
     const items = within(list).getAllByRole("listitem");
 
+    expect(track).not.toHaveAttribute("data-enhanced");
     expect(list.className).toContain(styles.stage);
-    expect(list.parentElement?.className).toContain(styles.track);
+    expect(track.className).toContain(styles.track);
     items.forEach((item, index) => {
       expect(item.className).toContain(styles.cardSlot);
       expect(item.style.getPropertyValue("--i")).toBe(String(index));
@@ -75,11 +108,50 @@ describe("Issue #37 — Cards de diferenciais", () => {
       "src/features/marketing/AboutAndTrustSection/DifferentialCards.module.css",
       "utf8"
     );
-    expect(css).toContain("@media (min-width: 1024px) and (prefers-reduced-motion: no-preference)");
+    expect(css).toMatch(/\.cardSlot\s*{\s*position:\s*static;/);
+    expect(css).toContain(
+      "@media (min-width: 1024px) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)"
+    );
+    expect(css).toContain('.track[data-enhanced="true"] .stage');
+    expect(css).toContain('.track[data-enhanced="true"] .cardSlot');
     expect(css).toContain("height: calc(100svh + (var(--cards) - 1) * 70vh + 20vh)");
     expect(css).toContain("var(--offset, var(--i)) * 110%");
     expect(css).toContain("var(--stack, 0) * 4.5rem");
     expect(css).toContain("position: sticky");
+
+    const component = fs.readFileSync(
+      "src/features/marketing/AboutAndTrustSection/DifferentialCards.tsx",
+      "utf8"
+    );
+    expect(component).toContain(MEDIA_QUERY);
+  });
+
+  it("ativa o palco somente quando o JS confirma desktop, altura e motion", () => {
+    const media = mockMedia(true);
+    renderCards();
+
+    const list = screen.getByRole("list", { name: "Diferenciais da CADIFE Tour" });
+    const track = list.parentElement as HTMLElement;
+
+    expect(track).toHaveAttribute("data-enhanced", "true");
+
+    media.matches = false;
+    act(() => media.dispatchChange());
+    expect(track).not.toHaveAttribute("data-enhanced");
+
+    media.matches = true;
+    act(() => media.dispatchChange());
+    expect(track).toHaveAttribute("data-enhanced", "true");
+  });
+
+  it("não ativa o palco quando a viewport não atende aos critérios", () => {
+    mockMedia(false);
+    renderCards();
+
+    const list = screen.getByRole("list", { name: "Diferenciais da CADIFE Tour" });
+    const track = list.parentElement as HTMLElement;
+
+    expect(track).not.toHaveAttribute("data-enhanced");
   });
 
   it("não adiciona elementos interativos dentro dos cards", () => {
