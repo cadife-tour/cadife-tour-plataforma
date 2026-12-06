@@ -33,5 +33,19 @@ export const demoReviews: ReviewsSummary = {
       date: null,
       comment: "[Demonstração] Exemplo de nota baixa.\n\nSegundo parágrafo.",
     },
+    {
+      author: "Pessoa Fictícia E",
+      avatarUrl: null,
+      rating: 5,
+      date: "2025-12-20T12:00:00Z",
+      comment: `[Demonstração] Palavra extensa sem espaços: ${"supercalifragilistico".repeat(6)}`,
+    },
+    {
+      author: "Pessoa Fictícia F",
+      avatarUrl: null,
+      rating: 2,
+      date: "2025-11-05T12:00:00Z",
+      comment: "[Demonstração] Caracteres especiais: ção, ñ, ü, “aspas”, <tag>, & e 100% — ✈️",
+    },
   ],
 };

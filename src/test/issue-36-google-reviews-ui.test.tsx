@@ -52,7 +52,7 @@ describe("seção de avaliações", () => {
     expect(screen.getByRole("img", { name: "Nota 4,3 de 5" })).toBeInTheDocument();
     expect(screen.getByText("27 avaliações")).toBeInTheDocument();
     expect(screen.queryByText(/Avaliações do Google/)).toBeNull();
-    expect(screen.getAllByRole("listitem")).toHaveLength(4);
+    expect(screen.getAllByRole("listitem")).toHaveLength(demoReviews.reviews.length);
     expect(screen.getByText(reviewsLabels.pt.noComment)).toBeInTheDocument();
     expect(screen.getByText(reviewsLabels.pt.anonymous)).toBeInTheDocument();
     expect(screen.getByText("10 de mar. de 2026")).toBeInTheDocument();
