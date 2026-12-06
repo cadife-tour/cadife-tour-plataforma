@@ -92,6 +92,7 @@ describe("Design system library", () => {
       "--color-brand-primary",
       "--color-brand-secondary",
       "--color-brand-accent",
+      "--color-brand-accent-text",
       "--color-brand-dark",
       "--color-brand-gold",
       "--color-border",

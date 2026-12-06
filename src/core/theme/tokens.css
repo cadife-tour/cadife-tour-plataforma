@@ -23,14 +23,15 @@
   /* Brand Accents (CADIFE Tour Original Identity) */
   --color-brand-primary: #dd0b0e; /* Vermelho vibrante oficial Cadife */
   --color-brand-secondary: #b8090b; /* Vermelho mais escuro para hover */
-  --color-brand-accent: #f0282b; /* Vermelho luminoso para highlights */
+  --color-brand-accent: #f0282b; /* Vermelho luminoso para destaques e bordas */
+  --color-brand-accent-text: #ff5c5f; /* Vermelho claro para texto AA em superfícies escuras */
   --color-brand-dark: #393532; /* Grafite clássico da marca Cadife */
   --color-brand-gold: #eab308; /* Dourado quente de viagem / sol */
 
   /* Functional / Borders / States */
   --color-border: rgba(255, 255, 255, 0.12);
   --color-border-hover: rgba(255, 255, 255, 0.25);
-  --color-focus: #dd0b0e;
+  --color-focus: #f0282b;
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-error: #dd0b0e;

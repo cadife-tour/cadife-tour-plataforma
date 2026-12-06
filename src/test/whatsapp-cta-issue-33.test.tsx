@@ -252,7 +252,7 @@ describe("Issue #33 — Componente Reutilizável de CTA para WhatsApp", () => {
           <WhatsAppCta variant="link">Opção Link</WhatsAppCta>
         </LocaleProvider>
       );
-      expect(screen.getByRole("link")).toHaveClass("text-brand-accent");
+      expect(screen.getByRole("link")).toHaveClass("text-brand-accent-text");
     });
 
     it("renderiza ícone SVG com aria-hidden por padrão em variantes de botão", () => {

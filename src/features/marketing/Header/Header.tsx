@@ -331,7 +331,7 @@ export const Header: React.FC = () => {
                   aria-current={isActive ? "location" : undefined}
                   className={`rounded-2xl px-3 py-3 font-heading text-base font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white ${
                     isActive
-                      ? "bg-white/10 text-brand-accent"
+                      ? "bg-white/10 text-brand-accent-text"
                       : "text-white/85 hover:bg-white/5 hover:text-white"
                   }`}
                 >

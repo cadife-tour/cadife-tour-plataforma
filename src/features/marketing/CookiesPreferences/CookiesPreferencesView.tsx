@@ -27,7 +27,7 @@ export const CookiesPreferencesView: React.FC = () => {
             </Link>
 
             <div className="space-y-3">
-              <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-accent">
+              <span className="inline-block text-xs font-bold uppercase tracking-wider text-brand-accent-text">
                 {content.badge}
               </span>
               <h1 className="font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
@@ -65,7 +65,7 @@ export const CookiesPreferencesView: React.FC = () => {
           >
             <div className="flex items-start gap-3">
               <ShieldCheck
-                className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent"
+                className="mt-0.5 h-5 w-5 shrink-0 text-brand-accent-text"
                 aria-hidden="true"
               />
               <div className="space-y-2">
@@ -216,7 +216,7 @@ export const CookiesPreferencesView: React.FC = () => {
                 <dd className="mt-1">
                   <a
                     href={`mailto:${institutionalInfo.email}`}
-                    className="font-medium text-foreground underline-offset-4 transition-colors duration-micro ease-standard hover:text-brand-accent hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
+                    className="font-medium text-foreground underline-offset-4 transition-colors duration-micro ease-standard hover:text-brand-accent-text hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
                   >
                     {institutionalInfo.email}
                   </a>

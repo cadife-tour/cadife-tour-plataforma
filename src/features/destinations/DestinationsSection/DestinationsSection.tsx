@@ -83,7 +83,7 @@ export const DestinationsSection: React.FC = () => {
     <section id="destinos" className="scroll-mt-24 border-b border-border py-20 lg:py-28">
       <Container size="wide">
         <Reveal variant="editorial" className="mb-16 max-w-2xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-accent">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
             {t.badge}
           </span>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
@@ -121,7 +121,7 @@ export const DestinationsSection: React.FC = () => {
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
-                      <span className="rounded bg-surface-muted px-2.5 py-1 text-xs font-semibold text-brand-accent">
+                      <span className="rounded bg-surface-muted px-2.5 py-1 text-xs font-semibold text-brand-accent-text">
                         {item.category.toUpperCase()}
                       </span>
                     </div>
@@ -138,7 +138,7 @@ export const DestinationsSection: React.FC = () => {
                       <ul className="space-y-1.5 text-xs text-foreground-muted">
                         {highlights.map((h, i) => (
                           <li key={i} className="flex items-start gap-2">
-                            <span className="font-bold text-brand-accent">•</span>
+                            <span className="font-bold text-brand-accent-text">•</span>
                             <span>{h}</span>
                           </li>
                         ))}
@@ -153,7 +153,7 @@ export const DestinationsSection: React.FC = () => {
                       source="destination_card"
                       variant="link"
                       showIcon={false}
-                      className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-accent transition-colors duration-micro ease-standard hover:text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
+                      className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-accent-text transition-colors duration-micro ease-standard hover:text-brand-primary focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
                       aria-label={t.ctaAria(title)}
                     >
                       <span>{t.ctaText}</span>

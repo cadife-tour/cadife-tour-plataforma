@@ -245,7 +245,7 @@ export const WhatsAppCta = React.forwardRef<HTMLAnchorElement, WhatsAppCtaProps>
       glass: "liquid-glass text-white hover:bg-white/10 focus-visible:outline-white",
       outline:
         "bg-transparent border border-border text-foreground hover:bg-surface-elevated hover:border-brand-accent focus-visible:outline-brand-accent",
-      link: "bg-transparent p-0 text-brand-accent hover:text-brand-primary hover:underline underline-offset-4 focus-visible:outline-brand-accent shadow-none active:scale-100",
+      link: "bg-transparent p-0 text-brand-accent-text hover:text-brand-primary hover:underline underline-offset-4 focus-visible:outline-brand-accent shadow-none active:scale-100",
     };
 
     const buttonSizeStyles = {

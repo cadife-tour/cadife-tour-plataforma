@@ -46,7 +46,7 @@ export const HowItWorksSection: React.FC = () => {
     >
       <Container>
         <Reveal variant="editorial" className="mx-auto mb-16 max-w-2xl text-center">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-accent">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
             {t.badge}
           </span>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
@@ -63,7 +63,7 @@ export const HowItWorksSection: React.FC = () => {
             return (
               <Reveal key={step.stepNumber} index={idx} className="h-full">
                 <div className="relative flex h-full flex-col rounded-xl border border-border bg-surface p-6 shadow-sm transition-all duration-micro ease-standard hover:border-brand-primary/40 motion-reduce:transition-none">
-                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-primary/15 text-base font-bold text-brand-accent">
+                  <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-primary/15 text-base font-bold text-brand-accent-text">
                     {step.stepNumber}
                   </div>
                   <h3 className="text-lg font-bold text-foreground">{title}</h3>

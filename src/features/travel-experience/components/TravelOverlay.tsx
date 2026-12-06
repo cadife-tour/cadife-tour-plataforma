@@ -249,19 +249,19 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
               {/* Trust Indicators na fase do destino */}
               <div className="flex flex-wrap items-center gap-4 border-t border-white/40 pt-4 text-xs font-medium text-white/90 sm:text-sm">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-brand-accent" aria-hidden="true">
+                  <span className="font-bold text-brand-accent-text" aria-hidden="true">
                     ✓
                   </span>
                   <span>{t.trustPill1}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-brand-accent" aria-hidden="true">
+                  <span className="font-bold text-brand-accent-text" aria-hidden="true">
                     ✓
                   </span>
                   <span>{t.trustPill2}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-brand-accent" aria-hidden="true">
+                  <span className="font-bold text-brand-accent-text" aria-hidden="true">
                     ✓
                   </span>
                   <span>{t.trustPill3}</span>

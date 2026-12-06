@@ -75,7 +75,7 @@ export const TripInMotionSection: React.FC = () => {
           <Reveal variant="editorial" className="lg:col-span-7">
             <div className="mb-5 flex items-center gap-3">
               <span className="h-0.5 w-10 bg-brand-primary" aria-hidden="true" />
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-accent">
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-brand-accent-text">
                 {t.eyebrow}
               </span>
             </div>

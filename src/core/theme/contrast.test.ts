@@ -32,21 +32,34 @@ function contrast(foreground: string, background: string): number {
 describe("Contraste dos tokens", () => {
   const background = token("--color-bg");
   const surface = token("--color-surface");
+  const elevated = token("--color-surface-elevated");
+  const muted = token("--color-surface-muted");
+  const surfaces = [background, surface, elevated, muted];
   const brandPrimary = token("--color-brand-primary");
   const focus = token("--color-focus");
+  const accentText = token("--color-brand-accent-text");
 
   it.each([
     ["texto principal", "--color-text"],
     ["texto secundário", "--color-text-muted"],
     ["texto de apoio", "--color-text-subtle"],
-  ])("mantém %s em AA sobre fundo e superfície", (_label, name) => {
+  ])("mantém %s em AA sobre as superfícies", (_label, name) => {
     const color = token(name);
-    expect(contrast(color, background)).toBeGreaterThanOrEqual(4.5);
-    expect(contrast(color, surface)).toBeGreaterThanOrEqual(4.5);
+    for (const bg of surfaces) {
+      expect(contrast(color, bg)).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it("mantém o texto de accent em AA sobre as superfícies", () => {
+    for (const bg of surfaces) {
+      expect(contrast(accentText, bg)).toBeGreaterThanOrEqual(4.5);
+    }
   });
 
   it("mantém o anel de foco visível como elemento não textual", () => {
-    expect(contrast(focus, background)).toBeGreaterThanOrEqual(3);
+    for (const bg of surfaces) {
+      expect(contrast(focus, bg)).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it("mantém texto branco legível no CTA primário", () => {

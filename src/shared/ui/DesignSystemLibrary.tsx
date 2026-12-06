@@ -17,6 +17,7 @@ const colors = [
   ["Brand primary", "--color-brand-primary"],
   ["Brand secondary", "--color-brand-secondary"],
   ["Brand accent", "--color-brand-accent"],
+  ["Brand accent text", "--color-brand-accent-text"],
   ["Brand dark", "--color-brand-dark"],
   ["Brand gold", "--color-brand-gold"],
   ["Border", "--color-border"],
@@ -240,7 +241,7 @@ export function DesignSystemLibrary() {
             <div className={styles.textStyles}>
               <div className={styles.textStyleRow}>
                 <code>Display</code>
-                <p className="font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl">
+                <p className="font-heading text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
                   Uma nova memória
                 </p>
               </div>

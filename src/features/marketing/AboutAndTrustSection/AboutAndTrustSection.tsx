@@ -97,7 +97,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
       <Container>
         {/* 1. Diferenciais Institucionais */}
         <Reveal variant="editorial" className="mb-16 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-accent">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
             {t.badge}
           </span>
           <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
@@ -114,7 +114,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
             return (
               <Reveal key={idx} index={idx} className="h-full">
                 <div className="h-full rounded-xl border border-border bg-surface p-7 shadow-sm transition-all duration-micro ease-standard hover:border-brand-accent/40 motion-reduce:transition-none">
-                  <div className="mb-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary/20 text-sm font-bold text-brand-accent">
+                  <div className="mb-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary/20 text-sm font-bold text-brand-accent-text">
                     ✓
                   </div>
                   <h3 className="text-lg font-bold text-foreground">{title}</h3>
@@ -186,7 +186,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={t.cadasturVerifyAria(institutionalInfo.cadastur.number)}
-                        className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent"
+                        className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-accent-text underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent"
                       >
                         {t.cadasturVerifyLink}
                       </a>
