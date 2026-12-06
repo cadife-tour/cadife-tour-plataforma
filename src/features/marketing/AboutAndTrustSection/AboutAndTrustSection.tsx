@@ -37,7 +37,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
   reviews = <ReviewsContent data={{ status: "unavailable" }} />,
 }) => {
   const { locale } = useLocale();
-  const institutional = aboutInstitutionalCopy[locale] ?? aboutInstitutionalCopy.pt;
+  const institutional = aboutInstitutionalCopy[locale];
 
   const labels = {
     pt: {
@@ -115,14 +115,18 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
           <p className="mt-4 text-base text-foreground-muted sm:text-lg">{t.subtitle}</p>
         </Reveal>
 
-        <h3
+        <h2
           id="about-values-heading"
-          className="mb-6 mt-8 font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl"
+          className="mb-6 mt-8 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
         >
           {institutional.valuesLabel}
-        </h3>
+        </h2>
 
-        <div className="grid gap-8 md:grid-cols-3">
+        <div
+          className="grid gap-8 md:grid-cols-3"
+          role="group"
+          aria-labelledby="about-values-heading"
+        >
           {agencyValues.map((val, idx) => {
             const title = val.title[locale] || val.title.pt;
             const desc = val.description[locale] || val.description.pt;
@@ -130,7 +134,10 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
             return (
               <Reveal key={idx} index={idx} className="h-full">
                 <div className="h-full rounded-xl border border-border bg-surface p-7 shadow-sm transition-all duration-micro ease-standard hover:border-brand-accent/40 motion-reduce:transition-none">
-                  <div className="mb-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary/20 text-sm font-bold text-brand-accent">
+                  <div
+                    aria-hidden="true"
+                    className="mb-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary/20 text-sm font-bold text-brand-accent"
+                  >
                     ✓
                   </div>
                   <h3 className="text-lg font-bold text-foreground">{title}</h3>

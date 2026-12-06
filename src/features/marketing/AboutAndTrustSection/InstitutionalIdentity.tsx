@@ -13,7 +13,7 @@ export interface InstitutionalIdentityProps {
  * criar uma nova boundary de cliente. A copy fica em `src/content`.
  */
 export function InstitutionalIdentity({ locale }: InstitutionalIdentityProps) {
-  const t = aboutInstitutionalCopy[locale] ?? aboutInstitutionalCopy.pt;
+  const t = aboutInstitutionalCopy[locale];
 
   return (
     <div>
