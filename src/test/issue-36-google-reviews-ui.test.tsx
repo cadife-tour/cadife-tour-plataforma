@@ -27,7 +27,7 @@ describe("seção de avaliações", () => {
     const { container } = renderIn(<AboutAndTrustSection />, locale);
     const t = reviewsLabels[locale];
 
-    expect(screen.getByRole("heading", { level: 3, name: t.title })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: t.title })).toBeInTheDocument();
     expect(screen.getByText(t.unavailable)).toBeInTheDocument();
     expect(container.querySelector("blockquote")).toBeNull();
     expect(container.querySelector("#cadife-official-heading")).not.toBeNull();

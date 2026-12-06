@@ -18,12 +18,12 @@ export function InstitutionalIdentity({ locale }: InstitutionalIdentityProps) {
   return (
     <div>
       <Reveal variant="editorial" className="max-w-3xl">
-        <span className="text-xs font-bold uppercase tracking-wider text-brand-gold">
+        <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
           {t.eyebrow}
         </span>
         <h2
           id="about-institutional-heading"
-          className="mt-3 font-heading text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl"
+          className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
         >
           {t.title}
         </h2>

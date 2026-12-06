@@ -118,12 +118,12 @@ describe("Issue #39 — Seção Sobre Nós", () => {
     ).toBeInTheDocument();
     expect(
       within(section).getByRole("heading", {
-        level: 3,
+        level: 2,
         name: "Quem viaja com a gente, viaja acompanhado.",
       })
     ).toBeInTheDocument();
     expect(
-      within(section).getByRole("heading", { level: 4, name: "CADIFE Tour Oficial" })
+      within(section).getByRole("heading", { level: 3, name: "CADIFE Tour Oficial" })
     ).toBeInTheDocument();
   });
 
