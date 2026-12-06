@@ -9,7 +9,7 @@ import { SocialIcon } from "@/shared/ui/SocialIcon";
 import { useLocale } from "@/core/i18n/LocaleContext";
 
 const linkClass =
-  "inline-flex min-h-[44px] items-center rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none";
+  "inline-flex min-h-[44px] items-center rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none";
 
 /** Âncoras reais da landing (ids em DestinationsSection, HowItWorks, AboutAndTrust e FaqAndCta). */
 const NAV_ITEMS = [
@@ -136,7 +136,7 @@ export const Footer: React.FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={t.socialAria(social.name)}
-                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground-muted transition-colors duration-micro ease-standard hover:border-brand-accent/50 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-border bg-surface px-2.5 py-1.5 text-xs font-medium text-foreground-muted transition-colors duration-micro ease-standard hover:border-brand-accent/50 hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
                     >
                       <SocialIcon id={social.id} />
                       <span>{social.name}</span>
@@ -261,7 +261,7 @@ export const Footer: React.FC = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={t.cadasturVerifyAria(institutionalInfo.cadastur.number)}
-                    className="inline-block py-2 underline underline-offset-2 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent motion-reduce:transition-none"
+                    className="inline-block py-2 underline underline-offset-2 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none"
                   >
                     {institutionalInfo.cadastur.number}
                   </a>

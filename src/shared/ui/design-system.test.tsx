@@ -59,6 +59,9 @@ describe("Design system library", () => {
 
     const buttonSection = screen.getByRole("region", { name: /button/i });
     expect(within(buttonSection).getByRole("button", { name: /primary/i })).toBeEnabled();
+    expect(within(buttonSection).getByRole("button", { name: /primary/i })).toHaveClass(
+      "font-heading"
+    );
     expect(within(buttonSection).getByRole("button", { name: /disabled/i })).toBeDisabled();
     expect(within(buttonSection).getByRole("button", { name: /secondary/i })).toBeEnabled();
   });
@@ -89,6 +92,7 @@ describe("Design system library", () => {
       "--color-brand-primary",
       "--color-brand-secondary",
       "--color-brand-accent",
+      "--color-brand-accent-text",
       "--color-brand-dark",
       "--color-brand-gold",
       "--color-border",
@@ -211,17 +215,34 @@ describe("Design system library", () => {
     expect(gtag).not.toHaveBeenCalled();
   });
 
-  it("identifies Roboto as the documented typeface and uses only shipped weights", () => {
+  it("identifies Bai Jamjuree for headings and Roboto for body with only shipped weights", () => {
     render(<DesignSystemLibrary />);
 
+    expect(screen.getByText("Bai Jamjuree")).toBeInTheDocument();
     expect(screen.getByText("Roboto")).toBeInTheDocument();
-    expect(screen.getByText(/fonte principal da interface e dos títulos/i)).toBeInTheDocument();
-    expect(screen.getByText(/interface:/i).closest("p")?.textContent).toMatch(
-      /Roboto → sans-serif.*Roboto → sans-serif/
+    expect(screen.getByText(/títulos, display, navegação e ênfase de cta/i)).toBeInTheDocument();
+    expect(screen.getByText(/corpo de texto, apoio e leitura contínua/i)).toBeInTheDocument();
+    expect(screen.getByText(/títulos:/i).closest("p")?.textContent).toMatch(
+      /Bai Jamjuree → Roboto → sans-serif/
     );
     expect(readFileSync("src/shared/ui/design-system.module.css", "utf8")).not.toMatch(
-      /font-weight:\s*(?!400|500|700)\d+/
+      /font-weight:\s*(?!400|500|600|700)\d+/
     );
+  });
+
+  it("documents the text styles and the real motion durations", () => {
+    render(<DesignSystemLibrary />);
+
+    expect(screen.getByRole("heading", { name: /estilos de texto/i })).toBeInTheDocument();
+    expect(screen.getByText("Display")).toBeInTheDocument();
+    expect(screen.getByText("Headline")).toBeInTheDocument();
+    expect(screen.getByText("Body")).toBeInTheDocument();
+    expect(screen.getByText("Caption")).toBeInTheDocument();
+    expect(screen.getByText("CTA")).toBeInTheDocument();
+
+    expect(screen.getByText("--duration-fast · 180ms")).toBeInTheDocument();
+    expect(screen.getByText("--duration-normal · 360ms")).toBeInTheDocument();
+    expect(screen.getByText("--duration-slow · 680ms")).toBeInTheDocument();
   });
 
   it("renders the WhatsAppCta glass variant on the shared .liquid-glass CSS foundation", () => {

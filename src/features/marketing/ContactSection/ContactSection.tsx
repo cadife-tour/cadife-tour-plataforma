@@ -58,7 +58,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ phoneNumber }) =
           </p>
           <h2
             id="contato-title"
-            className="mt-4 text-balance text-3xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl"
+            className="mt-4 text-balance text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl"
           >
             {t.title}
           </h2>

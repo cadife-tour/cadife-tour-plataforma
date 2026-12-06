@@ -239,13 +239,13 @@ export const WhatsAppCta = React.forwardRef<HTMLAnchorElement, WhatsAppCtaProps>
 
     const variantStyles = {
       primary:
-        "bg-brand-primary text-white hover:bg-brand-secondary hover:-translate-y-0.5 shadow-brand-primary/20 hover:shadow-md focus-visible:outline-brand-accent",
+        "bg-brand-primary text-white hover:bg-brand-secondary hover:-translate-y-0.5 shadow-brand-primary/20 hover:shadow-md focus-visible:outline-focus",
       secondary:
-        "bg-surface-elevated text-foreground hover:bg-surface-muted hover:border-brand-accent/40 focus-visible:outline-brand-accent border border-border",
+        "bg-surface-elevated text-foreground hover:bg-surface-muted hover:border-brand-accent/40 focus-visible:outline-focus border border-border",
       glass: "liquid-glass text-white hover:bg-white/10 focus-visible:outline-white",
       outline:
-        "bg-transparent border border-border text-foreground hover:bg-surface-elevated hover:border-brand-accent focus-visible:outline-brand-accent",
-      link: "bg-transparent p-0 text-brand-accent hover:text-brand-primary hover:underline underline-offset-4 focus-visible:outline-brand-accent shadow-none active:scale-100",
+        "bg-transparent border border-border text-foreground hover:bg-surface-elevated hover:border-brand-accent focus-visible:outline-focus",
+      link: "bg-transparent p-0 text-brand-accent-text hover:text-brand-primary hover:underline underline-offset-4 focus-visible:outline-focus shadow-none active:scale-100",
     };
 
     const buttonSizeStyles = {

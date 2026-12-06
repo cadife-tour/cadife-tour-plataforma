@@ -122,7 +122,9 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
         {/* Prova Social & Avaliações */}
         <div id="depoimentos" className="mt-20 scroll-mt-24 border-t border-border/60 pt-16">
           <div className="mb-10 max-w-3xl">
-            <h3 className="text-2xl font-bold text-foreground">{reviewsLabels[locale].title}</h3>
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              {reviewsLabels[locale].title}
+            </h2>
             <p className="mt-2 text-sm text-foreground-muted sm:text-base">
               {reviewsLabels[locale].description}
             </p>
@@ -146,12 +148,12 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
                   <div className="space-y-4 text-center md:col-span-8 md:text-left">
                     <div className="flex items-center justify-center gap-3 md:justify-start">
                       <span className="h-0.5 w-8 bg-brand-primary" aria-hidden="true" />
-                      <h4
+                      <h3
                         id="cadife-official-heading"
                         className="font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl"
                       >
                         {t.officialCardTitle}
-                      </h4>
+                      </h3>
                     </div>
 
                     <p className="max-w-2xl text-sm leading-relaxed text-foreground-muted sm:text-base">
@@ -180,7 +182,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={t.cadasturVerifyAria(institutionalInfo.cadastur.number)}
-                        className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-gold underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-gold"
+                        className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-accent-text underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
                       >
                         {t.cadasturVerifyLink}
                       </a>
