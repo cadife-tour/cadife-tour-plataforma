@@ -27,7 +27,13 @@ export function InstitutionalIdentity({ locale }: InstitutionalIdentityProps) {
         >
           {t.title}
         </h2>
-        <p className="mt-5 text-base leading-relaxed text-foreground-muted sm:text-lg">{t.intro}</p>
+        <div className="mt-5 space-y-4">
+          {t.intro.map((paragraph, index) => (
+            <p key={index} className="text-base leading-relaxed text-foreground-muted sm:text-lg">
+              {paragraph}
+            </p>
+          ))}
+        </div>
       </Reveal>
 
       <div className="mt-14">
@@ -35,9 +41,13 @@ export function InstitutionalIdentity({ locale }: InstitutionalIdentityProps) {
           <h3 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {t.historyTitle}
           </h3>
-          <p className="mt-4 text-sm leading-relaxed text-foreground-muted sm:text-base">
-            {t.history}
-          </p>
+          <div className="mt-4 space-y-4">
+            {t.history.map((paragraph, index) => (
+              <p key={index} className="text-sm leading-relaxed text-foreground-muted sm:text-base">
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </Reveal>
 
         <ol aria-label={t.historyTitle} className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -71,6 +81,9 @@ export function InstitutionalIdentity({ locale }: InstitutionalIdentityProps) {
           <h3 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             {t.nameTitle}
           </h3>
+          <p className="mt-4 text-sm leading-relaxed text-foreground-muted sm:text-base">
+            {t.nameIntro}
+          </p>
         </Reveal>
 
         <div

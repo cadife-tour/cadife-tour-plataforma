@@ -23,9 +23,10 @@ export interface AgencyValueItem {
 /**
  * Copy institucional da seção Sobre Nós (Issue #39).
  *
- * Fatos e redação homologados pelo proprietário em 06/12/2026: início da
- * trajetória no turismo em 2012, fundação da agência em 2020, origem do nome
- * (CA + DI + FE + Tour), atuação B2C/B2B e modelo multibandeiras.
+ * Fonte: documento institucional v1.0 enviado pelo proprietário (06/12/2026) e
+ * revisão de 07/12/2026. Registra o início da trajetória no turismo em 2012, a
+ * fundação da agência em 2020, a origem do nome (CA + DI + FE + Tour), os sete
+ * valores institucionais, a atuação B2C/B2B e o modelo multibandeiras.
  */
 export interface InstitutionalTimelineItem {
   year?: string;
@@ -46,11 +47,12 @@ export interface InstitutionalValue {
 export interface InstitutionalCopy {
   eyebrow: string;
   title: string;
-  intro: string;
+  intro: string[];
   historyTitle: string;
-  history: string;
+  history: string[];
   timeline: InstitutionalTimelineItem[];
   nameTitle: string;
+  nameIntro: string;
   nameParts: InstitutionalNamePart[];
   nameSummary: string;
   missionLabel: string;
@@ -71,7 +73,7 @@ export interface InstitutionalCopy {
   b2bDescription: string;
   b2bItems: string[];
   independenceTitle: string;
-  independence: string;
+  independence: string[];
   closing: string;
 }
 

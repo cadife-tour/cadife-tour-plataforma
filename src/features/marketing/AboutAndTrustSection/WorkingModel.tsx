@@ -61,9 +61,13 @@ export function WorkingModel({ locale }: WorkingModelProps) {
         <h3 className="font-heading text-lg font-bold tracking-tight text-foreground sm:text-xl">
           {t.independenceTitle}
         </h3>
-        <p className="mt-3 text-sm leading-relaxed text-foreground-muted sm:text-base">
-          {t.independence}
-        </p>
+        <div className="mt-3 space-y-3">
+          {t.independence.map((paragraph, index) => (
+            <p key={index} className="text-sm leading-relaxed text-foreground-muted sm:text-base">
+              {paragraph}
+            </p>
+          ))}
+        </div>
       </div>
 
       <p className="mt-8 font-heading text-lg font-semibold tracking-tight text-foreground-muted">
