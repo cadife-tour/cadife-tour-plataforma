@@ -2,9 +2,10 @@
 
 ## Objetivo
 
-Apresentar a CADIFE Tour de forma autêntica e sintética dentro da âncora
-`#agencia`: origem, história, nome, missão, visão, valores, diferenciais e forma
-de trabalhar, em PT/EN/ES.
+Apresentar a CADIFE Tour dentro da âncora `#agencia` com a redação do documento
+institucional v1.0 enviado pelo proprietário, sem síntese editorial: origem,
+história, nome, missão, visão, valores, diferenciais e forma de trabalhar, em
+PT/EN/ES.
 
 ## Estrutura
 
@@ -21,39 +22,47 @@ segue priorizando a subseção menor.
 
 ## Conteúdo e status de validação
 
-| Bloco                              | Origem                                               | Status                                     |
-| ---------------------------------- | ---------------------------------------------------- | ------------------------------------------ |
-| Trajetória iniciada em 2012        | documento institucional do proprietário (06/12/2026) | Validado como fato                         |
-| Fundação da agência em 2020        | `institutionalInfo.foundedYear` + documento          | Validado como fato                         |
-| Origem do nome CA + DI + FE + Tour | documento institucional                              | Homologado pelo proprietário em 06/12/2026 |
-| B2C, B2B e modelo multibandeiras   | documento institucional                              | Homologado pelo proprietário em 06/12/2026 |
-| História (redação)                 | síntese do documento                                 | Homologado pelo proprietário em 06/12/2026 |
-| Missão e visão                     | documento institucional                              | Homologado pelo proprietário em 06/12/2026 |
-| Valores institucionais             | documento institucional                              | Homologado pelo proprietário em 06/12/2026 |
-| Diferenciais comerciais            | copy aprovada da Issue #37                           | Preservados na PR #87                      |
+| Bloco                              | Origem                                      | Status                         |
+| ---------------------------------- | ------------------------------------------- | ------------------------------ |
+| Trajetória iniciada em 2012        | documento institucional v1.0 (06/12/2026)   | Redação integral aplicada      |
+| Fundação da agência em 2020        | `institutionalInfo.foundedYear` + documento | Redação integral aplicada      |
+| Origem do nome CA + DI + FE + Tour | documento institucional v1.0                | Redação integral aplicada      |
+| B2C, B2B e modelo multibandeiras   | documento institucional v1.0                | Redação integral aplicada      |
+| História (redação)                 | documento institucional v1.0                | Redação integral aplicada      |
+| Missão e visão                     | documento v1.0 + revisão de 07/12/2026      | Redação oficial definida       |
+| Valores institucionais             | documento institucional v1.0                | Títulos e descrições integrais |
+| Diferenciais comerciais            | copy aprovada da Issue #37                  | Preservados na PR #87          |
 
 Regras aplicadas:
 
 - A atuação profissional desde 2012 não é apresentada como fundação da agência.
 - A fundação da agência permanece em 2020.
-- Nenhum hotel, companhia aérea, operadora ou parceiro é nomeado.
-- O conteúdo foi homologado pelo proprietário em 06/12/2026 e pode ser publicado.
-- O texto não promete concessão de visto nem resultados comerciais absolutos.
-- "Centenas de viajantes" não foi usado para evitar afirmação sem número validado.
+- Nenhum hotel, companhia aérea, operadora ou parceiro é nomeado; as duas
+  companhias de cruzeiro permanecem sem identificação, como no documento.
+- Missão, visão e valores seguem a redação do documento, sem ajuste editorial.
+- "Centenas de viajantes" foi mantido conforme o documento, que registra que o
+  número é oriundo do texto institucional fornecido.
+- O texto não promete concessão de visto nem resultados comerciais absolutos: o
+  apoio de parceiros jurídicos é apresentado como possibilidade, conforme cada
+  situação.
 
 ## Composição editorial
 
-1. **Introdução** — slogan, fundação em 2020 e trajetória desde 2012.
-2. **Nossa história** — parágrafo + linha do tempo compacta:
+1. **Introdução** — slogan oficial, apresentação, fundação em 2020, trajetória
+   desde 2012, atuação nacional/internacional/receptivo/emissivo/corporativo e
+   essência do atendimento.
+2. **Nossa história** — três parágrafos do documento + linha do tempo compacta:
    `2012` → formação e estágios → cruzeiros e hotelaria → `2020` → hoje.
-3. **Origem do nome** — composição tipográfica `CA + DI + FE + Tour`, sem tocar
-   no logotipo oficial; a composição visual fica `aria-hidden` e a leitura
-   acessível é fornecida em texto alternativo.
-4. **Missão e visão** — dois blocos editoriais.
+3. **Origem do nome** — texto de abertura, composição tipográfica
+   `CA + DI + FE + Tour`, sem tocar no logotipo oficial. A composição visual fica
+   `aria-hidden` e a leitura acessível é fornecida em texto alternativo. Em EN/ES
+   a letra CA mantém a palavra "Casal" com a tradução entre parênteses.
+4. **Missão e visão** — dois blocos editoriais com a redação oficial.
 5. **Nossos valores** — 7 valores institucionais em lista, separados dos
    diferenciais comerciais.
 6. **Por que planejar sua viagem?** — introdução + `DifferentialCards` da #87.
-7. **Como trabalhamos** — B2C, B2B e independência multibandeiras.
+7. **Como trabalhamos** — B2C, B2B, independência multimarcas/multibandeiras,
+   rede de parceiros, apoio documental e soluções integradas.
 8. **Depoimentos** — Google Reviews preservado.
 9. **Conformidade** — card CADIFE Tour Oficial/Cadastur preservado.
 
@@ -65,8 +74,7 @@ Regras aplicadas:
 - Linha do tempo e valores usam `ol`/`ul` com `aria-label`.
 - A composição CA/DI/FE/Tour é decorativa para tecnologias assistivas; o texto
   equivalente é renderizado em `sr-only`.
-- Eyebrow institucional usa `brand-gold` para contraste AA; a #32/#89 introduz
-  `brand-accent-text` para padronizar texto vermelho no restante do site.
+- Eyebrow institucional usa `brand-accent-text`, token AA introduzido na #89.
 - Conteúdo funciona sem JavaScript; o reveal inicia visível em SSR.
 - Nenhum link/botão novo dentro dos cards.
 
@@ -76,16 +84,21 @@ Regras aplicadas:
 
 - âncora única e `aria-labelledby`;
 - história com 2012 e 2020;
+- redação integral da apresentação e da história (Univille, estágios, cruzeiros,
+  hotelaria/hospitalidade/gastronomia/atendimento);
 - linha do tempo com 4 marcos;
 - origem do nome CA + DI + FE + Tour e síntese;
-- 7 valores institucionais separados dos 3 diferenciais;
-- B2C, B2B e independência;
-- missão, visão, depoimentos e card CADIFE Tour Oficial;
+- "Casal" preservado com tradução em EN/ES;
+- 7 valores institucionais separados dos 3 diferenciais, com descrições integrais;
+- B2C, B2B, independência, rede de parceiros e apoio documental;
+- redação oficial de missão e visão;
+- depoimentos e card CADIFE Tour Oficial;
 - versões EN/ES de história, missão, visão, valores e forma de trabalhar.
 
 ## Limitações
 
-- A PR está empilhada sobre a #87; o merge da #87 deve acontecer primeiro.
+- A PR está empilhada sobre a #87 e a #89; a sincronização definitiva deve
+  acontecer após a integração da #89.
 - Validação visual em dispositivo físico, WebKit, Firefox e leitor de tela
   permanece pendente.
 - A matriz completa da #84 não foi repetida.
