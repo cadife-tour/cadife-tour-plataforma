@@ -16,17 +16,16 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 }
 
 const baseStyles =
-  "inline-flex items-center justify-center font-medium rounded-md transition-colors duration-micro ease-standard motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
+  "inline-flex items-center justify-center font-heading font-semibold rounded-md transition-colors duration-micro ease-standard motion-reduce:transition-none focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer";
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary:
-    "bg-brand-primary text-foreground hover:bg-brand-secondary focus-visible:outline-brand-accent",
+  primary: "bg-brand-primary text-foreground hover:bg-brand-secondary focus-visible:outline-focus",
   secondary:
-    "bg-surface-elevated text-foreground hover:bg-surface-muted focus-visible:outline-brand-accent",
+    "bg-surface-elevated text-foreground hover:bg-surface-muted focus-visible:outline-focus",
   outline:
-    "border border-border text-foreground hover:bg-surface-elevated hover:border-brand-accent focus-visible:outline-brand-accent",
+    "border border-border text-foreground hover:bg-surface-elevated hover:border-brand-accent focus-visible:outline-focus",
   ghost:
-    "text-foreground-muted hover:text-foreground hover:bg-surface-elevated focus-visible:outline-brand-accent",
+    "text-foreground-muted hover:text-foreground hover:bg-surface-elevated focus-visible:outline-focus",
 };
 
 const sizeStyles: Record<ButtonSize, string> = {

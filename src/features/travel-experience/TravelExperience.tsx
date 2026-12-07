@@ -117,7 +117,7 @@ function StaticJourney({
     >
       {!continuation && (
         <>
-          <div className="relative flex min-h-[max(42rem,100svh)] flex-col overflow-hidden bg-[#141312] pb-16 pt-24 md:min-h-screen">
+          <div className="relative flex min-h-[max(42rem,100svh)] flex-col overflow-hidden bg-background pb-16 pt-24 md:min-h-screen">
             <Image
               src={destination.media.posterImage || ASSET_MANIFEST.images.airplanePoster}
               alt=""
@@ -158,7 +158,7 @@ function StaticJourney({
           </div>
         </>
       )}
-      <div className="relative flex min-h-[max(42rem,100svh)] flex-col overflow-hidden bg-[#141312] pb-16 pt-24 md:min-h-screen">
+      <div className="relative flex min-h-[max(42rem,100svh)] flex-col overflow-hidden bg-background pb-16 pt-24 md:min-h-screen">
         <Image src={destinationStill} alt="" fill sizes="100vw" className="object-cover" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/85 via-black/40 to-transparent" />
         <div className="relative flex-1">
@@ -173,7 +173,7 @@ function StaticJourney({
         </div>
       </div>
       {playlist && playlist.length > 1 && onSelectDestination && playlistIndex !== undefined && (
-        <div className="border-t border-white/15 bg-[#141312] pb-20 pt-4 sm:py-4">
+        <div className="border-t border-white/15 bg-background pb-20 pt-4 sm:py-4">
           <Container>
             <nav
               aria-label={navText.navLabel}
@@ -498,8 +498,8 @@ function DestinationExperience({
       <div
         className={
           sharedFrame || autoAdvance
-            ? "relative h-full w-full overflow-hidden bg-[#141312]"
-            : "sticky top-0 h-svh w-full overflow-hidden bg-[#141312] md:h-screen"
+            ? "relative h-full w-full overflow-hidden bg-background"
+            : "sticky top-0 h-svh w-full overflow-hidden bg-background md:h-screen"
         }
       >
         {useStaticFallback ? (
@@ -637,7 +637,7 @@ function FullJourney({ hydrated }: { hydrated: boolean }) {
 
   return (
     <div ref={journeyRef} className="grid" data-testid="full-journey">
-      <div className="sticky top-0 z-10 col-start-1 row-start-1 h-svh self-start overflow-hidden bg-[#141312] md:h-screen">
+      <div className="sticky top-0 z-10 col-start-1 row-start-1 h-svh self-start overflow-hidden bg-background md:h-screen">
         {JOURNEY_SCENES.map(({ destination }, index) => (
           <DestinationExperience
             key={destination}

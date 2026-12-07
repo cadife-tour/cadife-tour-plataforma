@@ -98,10 +98,10 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
       <Container>
         {/* 1. Diferenciais Institucionais */}
         <Reveal variant="editorial" className="mb-16 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-accent">
+          <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
             {t.badge}
           </span>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             {t.title}
           </h2>
           <p className="mt-4 text-base text-foreground-muted sm:text-lg">{t.subtitle}</p>
@@ -170,7 +170,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={t.cadasturVerifyAria(institutionalInfo.cadastur.number)}
-                        className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-accent underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-accent"
+                        className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-accent-text underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
                       >
                         {t.cadasturVerifyLink}
                       </a>

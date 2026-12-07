@@ -4,6 +4,7 @@ import { afterAll, vi } from "vitest";
 // next/font só funciona dentro do compilador do Next; nos testes basta expor a variável.
 vi.mock("next/font/google", () => ({
   Roboto: () => ({ variable: "font-roboto", className: "font-roboto" }),
+  Bai_Jamjuree: () => ({ variable: "font-bai-jamjuree", className: "font-bai-jamjuree" }),
 }));
 
 afterAll(async () => {

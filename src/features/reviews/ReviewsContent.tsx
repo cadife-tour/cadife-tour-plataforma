@@ -197,7 +197,7 @@ export function ReviewsContent({ data }: { data: ReviewsData }) {
       )}
       {average !== null && (
         <p className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span aria-hidden="true" className="text-3xl font-extrabold text-foreground">
+          <span aria-hidden="true" className="text-3xl font-bold text-foreground">
             {average}
           </span>
           <Stars rating={data.averageRating!} label={t.stars(average)} />

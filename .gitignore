@@ -68,6 +68,7 @@ docs/*
 !docs/DIFFERENTIALS_CARDS.md
 !docs/RESPONSIVE_LAYOUT.md
 !docs/GOOGLE_REVIEWS.md
+!docs/DESIGN_SYSTEM.md
 !docs/ai/
 docs/ai/*
 !docs/ai/MOTION_GUIDELINES.md

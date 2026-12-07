@@ -16,30 +16,31 @@
   --color-surface-muted: #242120; /* Superfície secundária */
 
   /* Typography Colors */
-  --color-text: #fdfdfd; /* Branco puro (#FFFFFF) de alto contraste */
+  --color-text: #ffffff; /* Branco oficial da marca, de alto contraste */
   --color-text-muted: #a39e9b; /* Cinza suave para legibilidade */
-  --color-text-subtle: #7a7571; /* Cinza neutro (#7A7A7A do site original) */
+  --color-text-subtle: #948e8a; /* Cinza secundário com contraste AA sobre bg/surface */
 
   /* Brand Accents (CADIFE Tour Original Identity) */
   --color-brand-primary: #dd0b0e; /* Vermelho vibrante oficial Cadife */
   --color-brand-secondary: #b8090b; /* Vermelho mais escuro para hover */
-  --color-brand-accent: #f0282b; /* Vermelho luminoso para highlights */
+  --color-brand-accent: #f0282b; /* Vermelho luminoso para destaques e bordas */
+  --color-brand-accent-text: #ff5c5f; /* Vermelho claro para texto AA em superfícies escuras */
   --color-brand-dark: #393532; /* Grafite clássico da marca Cadife */
   --color-brand-gold: #eab308; /* Dourado quente de viagem / sol */
 
   /* Functional / Borders / States */
   --color-border: rgba(255, 255, 255, 0.12);
   --color-border-hover: rgba(255, 255, 255, 0.25);
-  --color-focus: #dd0b0e;
+  --color-focus: #f0282b;
   --color-success: #10b981;
   --color-warning: #f59e0b;
   --color-error: #dd0b0e;
 
   /* ==========================================================================
-     2. Typography Tokens (Roboto via next/font, fallback sans-serif)
+     2. Typography Tokens (Bai Jamjuree para títulos; Roboto para corpo)
      ========================================================================== */
   --font-sans: var(--font-roboto, Roboto), Arial, Helvetica, sans-serif;
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-bai-jamjuree, "Bai Jamjuree"), var(--font-sans), sans-serif;
 
   /* Font Sizes & Line Heights */
   --text-xs: 0.75rem; /* 12px */

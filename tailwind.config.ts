@@ -34,6 +34,7 @@ const config: Config = {
           primary: withAlpha("--color-brand-primary"),
           secondary: withAlpha("--color-brand-secondary"),
           accent: withAlpha("--color-brand-accent"),
+          "accent-text": withAlpha("--color-brand-accent-text"),
           dark: withAlpha("--color-brand-dark"),
           gold: withAlpha("--color-brand-gold"),
         },
@@ -49,6 +50,7 @@ const config: Config = {
         DEFAULT: "var(--radius-md)",
         md: "var(--radius-md)",
         lg: "var(--radius-lg)",
+        xl: "var(--radius-xl)",
         full: "var(--radius-full)",
       },
       boxShadow: {

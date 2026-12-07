@@ -153,7 +153,7 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
                 <span>{t.airplane.badge}</span>
               </div>
 
-              <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl [@media(max-height:26rem)]:!text-3xl">
+              <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl [@media(max-height:26rem)]:!text-3xl">
                 {introTitle?.[locale] ?? t.airplane.title}
               </h1>
 
@@ -219,11 +219,11 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
               </div>
 
               {showIntro || _mode === "full" ? (
-                <h2 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl">
+                <h2 className="text-4xl font-bold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl">
                   {destContent.title}
                 </h2>
               ) : (
-                <h1 className="text-4xl font-extrabold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl">
+                <h1 className="text-4xl font-bold leading-[1.1] tracking-tight text-white [text-shadow:_0_2px_12px_rgba(0,0,0,0.8)] sm:text-5xl lg:text-6xl">
                   {destContent.title}
                 </h1>
               )}
@@ -249,19 +249,19 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
               {/* Trust Indicators na fase do destino */}
               <div className="flex flex-wrap items-center gap-4 border-t border-white/40 pt-4 text-xs font-medium text-white/90 sm:text-sm">
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-brand-accent" aria-hidden="true">
+                  <span className="font-bold text-brand-accent-text" aria-hidden="true">
                     ✓
                   </span>
                   <span>{t.trustPill1}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-brand-accent" aria-hidden="true">
+                  <span className="font-bold text-brand-accent-text" aria-hidden="true">
                     ✓
                   </span>
                   <span>{t.trustPill2}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="font-bold text-brand-accent" aria-hidden="true">
+                  <span className="font-bold text-brand-accent-text" aria-hidden="true">
                     ✓
                   </span>
                   <span>{t.trustPill3}</span>
