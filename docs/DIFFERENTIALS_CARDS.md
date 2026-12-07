@@ -69,7 +69,8 @@ Manual (Chromium headless, registrada na PR):
 
 - 1440×900 e 1024×768: palco sticky, 70vh por transição, 20vh de hold.
 - 768×1024 e 1440×900 com reduced motion: lista estática.
-- 1356×639: tops 119/191/263 no fim do stack, com 72 px de cada card anterior.
+- 1024×640: tops 119/191/263 no fim do stack, com 72 px de cada card anterior.
+- 1356×639: abaixo de `min-height: 40rem`, lista estática com o palco desligado.
 - Sem overflow horizontal.
 
 ## Limitações
