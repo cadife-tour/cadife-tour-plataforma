@@ -7,6 +7,15 @@ institucional v1.0 enviado pelo proprietário, sem síntese editorial: origem,
 história, nome, missão, visão, valores, diferenciais e forma de trabalhar, em
 PT/EN/ES.
 
+## Fonte
+
+- `docs/INSTITUTIONAL_IDENTITY.txt` — documento institucional v1.0 ("VERSÃO 1.0
+  — PROPOSTA", 06/12/2026) arquivado de forma integral, sem edição de texto. É a
+  fonte única para site, traduções e materiais institucionais.
+- O arquivo preserva a redação original recebida; a versão é a mesma usada em
+  `src/content/aboutInstitutional.ts`.
+- SHA-256 do texto original: `08bd334f3f78da53abb2f9511bdc596e7a2390fc1ff01cd4c6276b18858e676f`.
+
 ## Estrutura
 
 - `src/content/aboutInstitutional.ts` — copy localizada, separada da camada visual.
