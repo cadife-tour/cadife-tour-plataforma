@@ -20,6 +20,63 @@ export interface AgencyValueItem {
   description: Record<Locale, string>;
 }
 
+/**
+ * Copy institucional da seção Sobre Nós (Issue #39).
+ *
+ * Fonte: documento institucional v1.0 enviado pelo proprietário (06/12/2026) e
+ * revisão de 07/12/2026. Registra o início da trajetória no turismo em 2012, a
+ * fundação da agência em 2020, a origem do nome (CA + DI + FE + Tour), os sete
+ * valores institucionais, a atuação B2C/B2B e o modelo multibandeiras.
+ */
+export interface InstitutionalTimelineItem {
+  year?: string;
+  title: string;
+  description: string;
+}
+
+export interface InstitutionalNamePart {
+  token: string;
+  label: string;
+}
+
+export interface InstitutionalValue {
+  title: string;
+  description: string;
+}
+
+export interface InstitutionalCopy {
+  eyebrow: string;
+  title: string;
+  intro: string[];
+  historyTitle: string;
+  history: string[];
+  timeline: InstitutionalTimelineItem[];
+  nameTitle: string;
+  nameIntro: string;
+  nameParts: InstitutionalNamePart[];
+  nameSummary: string;
+  missionLabel: string;
+  mission: string;
+  visionLabel: string;
+  vision: string;
+  valuesTitle: string;
+  valuesIntro: string;
+  values: InstitutionalValue[];
+  differentialsTitle: string;
+  differentialsIntro: string;
+  workingTitle: string;
+  workingIntro: string;
+  b2cTitle: string;
+  b2cDescription: string;
+  b2cItems: string[];
+  b2bTitle: string;
+  b2bDescription: string;
+  b2bItems: string[];
+  independenceTitle: string;
+  independence: string[];
+  closing: string;
+}
+
 export interface HowItWorksStep {
   stepNumber: number;
   title: Record<Locale, string>;

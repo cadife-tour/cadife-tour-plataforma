@@ -26,7 +26,7 @@ describe("Issue #40 — Card CADIFE Tour Oficial e selo Cadastur", () => {
       })
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 3, name: "Quem viaja com a gente, viaja acompanhado." })
+      screen.getByRole("heading", { level: 2, name: "Quem viaja com a gente, viaja acompanhado." })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", {
@@ -36,7 +36,7 @@ describe("Issue #40 — Card CADIFE Tour Oficial e selo Cadastur", () => {
 
     // Card CADIFE Tour Oficial
     expect(
-      screen.getByRole("heading", { level: 4, name: "CADIFE Tour Oficial" })
+      screen.getByRole("heading", { level: 3, name: "CADIFE Tour Oficial" })
     ).toBeInTheDocument();
     expect(
       screen.getByText(/agência de turismo formalmente cadastrada e regularizada/i)
@@ -61,7 +61,7 @@ describe("Issue #40 — Card CADIFE Tour Oficial e selo Cadastur", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 4, name: "CADIFE Tour Official" })
+      screen.getByRole("heading", { level: 3, name: "CADIFE Tour Official" })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("img", {
@@ -77,7 +77,7 @@ describe("Issue #40 — Card CADIFE Tour Oficial e selo Cadastur", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 4, name: "CADIFE Tour Oficial" })
+      screen.getByRole("heading", { level: 3, name: "CADIFE Tour Oficial" })
     ).toBeInTheDocument();
     expect(
       screen.getByRole("img", {

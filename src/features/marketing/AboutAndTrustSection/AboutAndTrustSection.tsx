@@ -4,10 +4,14 @@ import React from "react";
 import Image from "next/image";
 import { Container } from "@/shared/ui/Container/Container";
 import { contactInfo, institutionalInfo } from "@/content/data";
+import { aboutInstitutionalCopy } from "@/content/aboutInstitutional";
 import type { Locale } from "@/content/types";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { Reveal } from "@/shared/motion";
 import { DifferentialCards } from "./DifferentialCards";
+import { InstitutionalIdentity } from "./InstitutionalIdentity";
+import { InstitutionalValues } from "./InstitutionalValues";
+import { WorkingModel } from "./WorkingModel";
 import { ReviewsActions } from "@/features/reviews/ReviewsActions";
 import { ReviewsContent } from "@/features/reviews/ReviewsContent";
 import { reviewsLabels } from "@/features/reviews/labels";
@@ -36,13 +40,10 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
   reviews = <ReviewsContent data={{ status: "unavailable" }} />,
 }) => {
   const { locale } = useLocale();
+  const institutional = aboutInstitutionalCopy[locale];
 
   const labels = {
     pt: {
-      badge: "Autoridade & Confiança",
-      title: "Por que planejar sua viagem com a CADIFE Tour?",
-      subtitle:
-        "Mais do que emitir passagens e reservas, entregamos segurança, curadoria e suporte em tempo real para momentos inesquecíveis.",
       cadasturPendingNotice: "[Registro CADASTUR formal em processo de homologação cadastral]",
       cadasturVerifiedLabel: "Agência regularizada no Cadastur (Ministério do Turismo)",
       cadasturValidity: (from: string, until: string) => `Validade ${from} a ${until}`,
@@ -56,10 +57,6 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
         `Selo oficial Cadastur da CADIFE Tour — registro ${number}`,
     },
     en: {
-      badge: "Authority & Trust",
-      title: "Why Plan Your Journey With CADIFE Tour?",
-      subtitle:
-        "Beyond booking flights and hotels, we provide peace of mind, expert curation, and real-time support for unforgettable moments.",
       cadasturPendingNotice: "[Official regulatory registration under verification]",
       cadasturVerifiedLabel: "Officially registered on Cadastur (Brazilian Ministry of Tourism)",
       cadasturValidity: (from: string, until: string) => `Valid from ${from} to ${until}`,
@@ -73,10 +70,6 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
         `Official Cadastur seal for CADIFE Tour — registration ${number}`,
     },
     es: {
-      badge: "Autoridad y Confianza",
-      title: "¿Por qué planificar su viaje con CADIFE Tour?",
-      subtitle:
-        "Más que emitir pasajes y hoteles, brindamos tranquilidad, curaduría experta y soporte en tiempo real.",
       cadasturPendingNotice: "[Registro regulatorio oficial en proceso de verificación]",
       cadasturVerifiedLabel: "Agencia registrada en Cadastur (Ministerio de Turismo de Brasil)",
       cadasturValidity: (from: string, until: string) => `Vigencia ${from} al ${until}`,
@@ -94,25 +87,44 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
   const t = labels[locale] || labels.pt;
 
   return (
-    <section id="agencia" className="scroll-mt-24 border-b border-border py-20 lg:py-28">
+    <section
+      id="agencia"
+      aria-labelledby="about-institutional-heading"
+      className="scroll-mt-24 border-b border-border py-20 lg:py-28"
+    >
       <Container>
-        {/* 1. Diferenciais Institucionais */}
-        <Reveal variant="editorial" className="mb-16 max-w-3xl">
-          <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
-            {t.badge}
-          </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            {t.title}
-          </h2>
-          <p className="mt-4 text-base text-foreground-muted sm:text-lg">{t.subtitle}</p>
-        </Reveal>
+        <InstitutionalIdentity locale={locale} />
 
-        <DifferentialCards />
+        <InstitutionalValues locale={locale} />
 
-        {/* 2. Prova Social & Avaliações */}
+        <section
+          aria-labelledby="about-differentials-heading"
+          className="mt-20 border-t border-border/60 pt-12"
+        >
+          <Reveal variant="editorial" className="max-w-3xl">
+            <h2
+              id="about-differentials-heading"
+              className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+            >
+              {institutional.differentialsTitle}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-foreground-muted sm:text-base">
+              {institutional.differentialsIntro}
+            </p>
+          </Reveal>
+          <div className="mt-8">
+            <DifferentialCards />
+          </div>
+        </section>
+
+        <WorkingModel locale={locale} />
+
+        {/* Prova Social & Avaliações */}
         <div id="depoimentos" className="mt-20 scroll-mt-24 border-t border-border/60 pt-16">
           <div className="mb-10 max-w-3xl">
-            <h3 className="text-2xl font-bold text-foreground">{reviewsLabels[locale].title}</h3>
+            <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+              {reviewsLabels[locale].title}
+            </h2>
             <p className="mt-2 text-sm text-foreground-muted sm:text-base">
               {reviewsLabels[locale].description}
             </p>
@@ -123,7 +135,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
 
           {/* Registro Oficial & Conformidade CADASTUR */}
           {contactInfo.isCadasturPending ? (
-            <p className="mt-8 text-center text-xs text-foreground-subtle">
+            <p className="mt-8 text-center text-xs text-foreground-muted">
               {t.cadasturPendingNotice}
             </p>
           ) : (
@@ -136,12 +148,12 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
                   <div className="space-y-4 text-center md:col-span-8 md:text-left">
                     <div className="flex items-center justify-center gap-3 md:justify-start">
                       <span className="h-0.5 w-8 bg-brand-primary" aria-hidden="true" />
-                      <h4
+                      <h3
                         id="cadife-official-heading"
                         className="font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl"
                       >
                         {t.officialCardTitle}
-                      </h4>
+                      </h3>
                     </div>
 
                     <p className="max-w-2xl text-sm leading-relaxed text-foreground-muted sm:text-base">
@@ -152,7 +164,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
                       <p className="font-semibold text-foreground">
                         {t.cadasturVerifiedLabel}: {institutionalInfo.cadastur.number}
                       </p>
-                      <p className="text-foreground-subtle">
+                      <p className="text-foreground-muted">
                         {institutionalInfo.cadastur.providerName} •{" "}
                         {institutionalInfo.cadastur.activity[locale] ||
                           institutionalInfo.cadastur.activity.pt}{" "}

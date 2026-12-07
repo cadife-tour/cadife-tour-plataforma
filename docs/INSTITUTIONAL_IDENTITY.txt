@@ -1,0 +1,98 @@
+REFERÊNCIA PARA A EQUIPE  /  VERSÃO 1.0 — PROPOSTA
+Identidade institucional
+e seção Sobre Nós
+PR #88 · Issue #39 · 6 de dezembro de 2026
+Material de apoio ao refinamento da branch feature/issue-39-about-section. Consolida o conteúdo do site atual, as informações fornecidas pelo proprietário e a proposta editorial discutida. A redação final, especialmente missão, visão e valores ampliados, deve ser homologada antes da publicação.
+Sobre a CADIFE Tour
+Uma nova experiência, uma nova memória.
+Mais do que planejar viagens, acreditamos em conectar pessoas a experiências que transformam, inspiram e se tornam memórias para toda a vida.
+Fundada em 2020, a CADIFE Tour nasceu da união de uma paixão em comum e de uma trajetória profissional no turismo iniciada em 2012 por seus fundadores, Diego e Fernanda.
+Com sede em Joinville, Santa Catarina, atendemos pessoas e empresas de todo o Brasil, oferecendo soluções personalizadas em turismo nacional, internacional, receptivo, emissivo e corporativo.
+Nossa essência está na escuta ativa, no atendimento humanizado e no cuidado com cada detalhe. Entendemos que cada pessoa, cada empresa e cada viagem possuem necessidades diferentes. Por isso, buscamos soluções que respeitem seus objetivos, expectativas, preferências e orçamento.
+Nossa história — uma paixão que se transformou em propósito
+Nossa história começou em 2012, quando Diego e Fernanda iniciaram sua formação profissional no setor turístico por meio de um curso de extensão e capacitação realizado na Universidade da Região de Joinville — Univille.
+Os primeiros estágios em hotéis, bares e restaurantes abriram caminho para uma trajetória de experiências nacionais e internacionais, incluindo a atuação profissional a bordo de navios de cruzeiro de duas grandes companhias do setor. Depois, a experiência em hotelaria ampliou essa vivência em hospitalidade, gastronomia, atendimento e turismo.
+Em 2020, essa experiência, somada à paixão por explorar o mundo e proporcionar momentos especiais, deu origem à CADIFE Tour. Desde então, temos ajudado centenas de viajantes a transformar planos em experiências e experiências em memórias inesquecíveis.
+ 
+01  /  ESSÊNCIA DA MARCA
+Origem, missão, visão e valores
+Proposta editorial para homologação institucional.
+A origem do nosso nome
+O nome CADIFE representa a união que deu origem ao nosso propósito:
+CA	DI	FE	Tour
+Casal	Diego	Fernanda	Turismo, descoberta e conexão com o mundo
+CADIFE Tour é a expressão de um casal que transformou sua paixão e experiência profissional no turismo em um propósito: ajudar outras pessoas a conhecer o mundo, realizar sonhos e construir novas memórias.
+Nossa missão
+Transformar sonhos e necessidades de viagem em experiências memoráveis, oferecendo soluções personalizadas com excelência, praticidade, segurança e atendimento humanizado, cuidando de cada detalhe e construindo relações de confiança com pessoas e empresas.
+Nossa visão
+Ser reconhecida como referência em turismo personalizado e soluções de viagens para pessoas e empresas, conectando clientes ao mundo por meio da excelência, da inovação, da ética e do compromisso com experiências que geram valor e memórias duradouras.
+Nossos valores
+Compromisso com o cliente — Colocamos as necessidades, os objetivos e a satisfação de nossos clientes no centro de nossas decisões.
+Ética e transparência — Construímos relações de confiança por meio da honestidade, da responsabilidade e da clareza em todas as etapas.
+Humanização e empatia — Valorizamos a escuta ativa, o respeito às individualidades e a proximidade em cada atendimento.
+Excelência em serviços — Buscamos qualidade, organização e aprimoramento contínuo em cada detalhe da experiência.
+Segurança e responsabilidade — Atuamos com cuidado, planejamento e responsabilidade na seleção de serviços, parceiros e soluções.
+Inovação e evolução contínua — Utilizamos conhecimento, tecnologia e novas possibilidades para simplificar processos e aprimorar a experiência de nossos clientes.
+Paixão por viajar — Acreditamos no poder das viagens de conectar pessoas, ampliar horizontes, transformar perspectivas e criar memórias.
+ 
+02  /  POSICIONAMENTO
+Diferenciais e forma de trabalhar
+Benefícios percebidos pelo cliente, distintos dos princípios institucionais.
+Nossos diferenciais — preservar a copy da Issue #37
+Escuta antes do roteiro
+Sua viagem começa pelo que você deseja sentir, não por uma lista pronta.
+Buscamos compreender suas necessidades, expectativas e objetivos para encontrar soluções verdadeiramente alinhadas ao seu perfil.
+Presença de verdade
+Atendimento próximo antes, durante e depois de embarcar.
+Mais do que intermediar reservas, buscamos construir uma relação de confiança, oferecendo acompanhamento humano ao longo da experiência.
+Detalhes sob controle
+Roteiro, reservas e orientações organizados com clareza.
+Trabalhamos para simplificar o planejamento e proporcionar mais tranquilidade em cada etapa da viagem.
+As frases curtas acima são a copy dos cards da PR #87. Os parágrafos complementares servem como referência editorial, sem obrigar a ampliação dos cards.
+Independência para oferecer melhores possibilidades
+Somos uma agência multimarcas e multiparceiros (multibandeiras), sem vínculo de exclusividade com um único fornecedor. Essa independência nos permite comparar diferentes produtos, serviços, tarifas e condições comerciais, buscando alternativas competitivas e adequadas às necessidades de cada cliente.
+Contamos com uma ampla rede de parceiros nacionais e internacionais, incluindo operadoras, companhias aéreas, redes hoteleiras, companhias de cruzeiros, receptivos e prestadores de serviços especializados. Também contamos com parceiros jurídicos e profissionais especializados que podem auxiliar em processos relacionados a vistos e outras necessidades documentais de viagem, conforme cada situação.
+Nosso objetivo é reunir soluções em uma experiência integrada, simplificando o planejamento e reduzindo a complexidade para nossos clientes.
+Soluções para pessoas e empresas
+Viagens de lazer (B2C) — Experiências personalizadas para viajantes individuais, casais, famílias e grupos, considerando diferentes destinos, estilos e objetivos de viagem.
+Viagens corporativas (B2B) — Soluções para empresas que buscam organização, eficiência, condições comerciais competitivas e atendimento especializado em suas demandas de viagem.
+De Joinville para o mundo. Uma nova experiência, uma nova memória.
+ 
+03  /  DIREÇÃO DE PRODUTO
+Como traduzir a base para o site
+O documento é uma referência ampla, não um roteiro de implementação obrigatório de todos os blocos.
+Estrutura sugerida para a experiência institucional
+Bloco	Direção editorial e visual
+01 · Sobre nós	Headline, slogan e apresentação breve. Agência fundada em 2020; fundadores atuam no turismo desde 2012.
+02 · Nossa história	Linha do tempo compacta: 2012 / formação e estágios / cruzeiros e hotelaria / 2020 / atuação atual.
+03 · Origem do nome	CA + DI + FE + Tour, com composição tipográfica simples e sem alterar o logotipo oficial.
+04 · Missão, visão e valores	Texto sintético; valores institucionais separados dos benefícios comerciais.
+05 · Diferenciais	Reutilizar DifferentialCards da PR #87 com a copy aprovada e o comportamento final validado.
+06 · Forma de trabalhar	Independência multiparceiros, atendimento consultivo, B2C/B2B e apoio especializado.
+07 · Prova social	Preservar Google Reviews da #82, inclusive mock, fallback e controles de produção.
+08 · Conformidade	Preservar CADIFE Tour Oficial e Cadastur.
+09 · Conversão	Conduzir ao atendimento pelo WhatsApp usando os componentes e CTAs existentes.
+Critérios editoriais
+Preservar a autenticidade — Não confundir a fundação da agência com o início da trajetória dos fundadores. Não inventar nomes de companhias, hotéis ou parceiros.
+Evitar redundância — A seção não deve repetir a mesma promessa de atendimento em todos os blocos; priorizar leitura breve, ritmo visual e a essência do slogan.
+Não prometer resultados absolutos — Condições comerciais variam. Apoio de parceiros jurídicos em vistos e documentação não significa garantia de concessão.
+Validação institucional — A história e origem do nome têm base nas informações fornecidas por Diego. Missão, visão e ampliação dos valores são propostas para aprovação final. O número de viajantes é oriundo do texto atual fornecido.
+Linha do tempo, composição do nome e demais recursos são sugestões de UX, não exigências de novas animações. Priorizar microinterações discretas, fallback e reduced motion, sem competir com a Hero.
+ 
+04  /  ENGENHARIA E REVIEW
+Refinamento da PR #88
+Branch: feature/issue-39-about-section → developer | Refs #39
+O que preservar, corrigir e complementar
+Arquitetura — Manter InstitutionalIdentity.tsx, aboutInstitutional.ts, InstitutionalCopy, Container e Reveal. Atualizar a copy centralizada em PT/EN/ES; separar valores institucionais dos diferenciais, evitando duplicação.
+Integração com a #87 — Concluir primeiro a #87. Após o merge autorizado, sincronizar a #88 com a developer, resolver AboutAndTrustSection.tsx preservando InstitutionalIdentity e DifferentialCards, sem reintroduzir a grade antiga. Usar título acessível adequado para cada bloco; não aplicar o grid antigo ao sticky.
+Regressões — Preservar #agencia e #depoimentos, Header, Footer, Contact Section, SocialIcon, Cadastur, links oficiais, Google Reviews e mock/disabled. Manter as exceções de docs/ABOUT_SECTION.md e docs/DIFFERENTIALS_CARDS.md no .gitignore.
+Acessibilidade e motion — Corrigir contraste do eyebrow (4,46:1 reportado; buscar ≥ 4,5:1 para texto normal com tokens existentes). Rever a hierarquia de headings, incluindo Depoimentos/Cadastur. Validar foco, teclado, leitura, reduced motion e fallback sem JS; preservar os padrões da Issue #35.
+Responsividade — Usar a matriz da #84, com desktop, tablet, mobile, landscape, baixa altura e telas amplas; conferir PT/EN/ES, Chromium e WebKit, Firefox se disponível. Validar transição e ritmo dos cards para Reviews, sem recortes ou overflow indevido.
+Quality Gates — Complementar testes de conteúdo, semântica, integração #37/#39/#40 e regressões; rodar format:check, lint, typecheck, test e build. Registrar evidências reais de navegador e limitações; não confundir testes unitários com validação visual.
+Execução e entrega
+Organizar commits atômicos por waves: (1) sincronização e conflitos; (2) conteúdo e estrutura; (3) acessibilidade e responsividade; (4) testes e documentação. Preservar commits existentes, atualizar docs/ABOUT_SECTION.md e a descrição da PR com evidências finais. CI verde no SHA final. Não realizar merge automático nem encerrar a Issue #39 antes da homologação.
+Referências de trabalho
+PR #88: github.com/cadife-tour/cadife-tour-plataforma/pull/88
+Issue #39: github.com/cadife-tour/cadife-tour-plataforma/issues/39
+PR #87: github.com/cadife-tour/cadife-tour-plataforma/pull/87
+Base técnica: auditoria anterior da PR #88 (HEAD bdcf6ba; 346 testes aprovados no CI). Reconfirmar o estado remoto antes de iniciar. Documento de orientação; nenhuma alteração foi realizada no repositório.
