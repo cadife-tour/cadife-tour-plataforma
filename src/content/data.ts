@@ -291,42 +291,44 @@ export const howItWorksSteps: HowItWorksStep[] = [
 
 /**
  * Diferenciais e Valores Institucionais
+ *
+ * Copy aprovada na Issue #37. A ordem também é a ordem de leitura dos cards.
  */
 export const agencyValues: AgencyValueItem[] = [
   {
     title: {
-      pt: "Atendimento Humanizado",
-      en: "Human & Personalized Touch",
-      es: "Atención Humana y Personalizada",
+      pt: "Escuta antes do roteiro",
+      en: "Listening before the itinerary",
+      es: "Escuchar antes del itinerario",
     },
     description: {
-      pt: "Você fala diretamente com especialistas em turismo que conhecem os destinos, sem respostas robóticas.",
-      en: "Connect with real destination specialists who know the ground, without generic chatbot loops.",
-      es: "Comuníquese directamente con especialistas en turismo que conocen el destino real.",
+      pt: "Sua viagem começa pelo que você deseja sentir, não por uma lista pronta.",
+      en: "Your trip starts with what you want to feel, not with a ready-made list.",
+      es: "Tu viaje comienza por lo que deseas sentir, no por una lista prefabricada.",
     },
   },
   {
     title: {
-      pt: "Segurança & Conformidade",
-      en: "Safety & Compliance",
-      es: "Seguridad y Cumplimiento",
+      pt: "Presença de verdade",
+      en: "Truly present",
+      es: "Presencia real",
     },
     description: {
-      pt: "Agência estabelecida com operação formal e parceiros hoteleiros e aéreos homologados internacionalmente.",
-      en: "Legally registered agency partnering exclusively with vetted global airlines and hotel operators.",
-      es: "Agencia registrada que trabaja exclusivamente con aerolíneas y hoteles certificados.",
+      pt: "Atendimento próximo antes, durante e depois de embarcar.",
+      en: "Close support before, during, and after departure.",
+      es: "Acompañamiento cercano antes, durante y después de embarcar.",
     },
   },
   {
     title: {
-      pt: "Roteiros Não Genéricos",
-      en: "Truly Tailored Plans",
-      es: "Itinerarios no Genéricos",
+      pt: "Detalhes sob controle",
+      en: "Details under control",
+      es: "Detalles bajo control",
     },
     description: {
-      pt: "Cada detalhe é ajustado ao seu ritmo — seja uma viagem em família, lua de mel ou expedição de aventura.",
-      en: "Every element is shaped to your pace — whether a family journey, honeymoon, or expedition.",
-      es: "Cada detalle adaptado a su ritmo — viaje familiar, luna de miel o expedición.",
+      pt: "Roteiro, reservas e orientações organizados com clareza.",
+      en: "Itinerary, bookings, and guidance organized with clarity.",
+      es: "Itinerario, reservas y orientaciones organizados con claridad.",
     },
   },
 ];

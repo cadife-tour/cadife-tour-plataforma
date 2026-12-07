@@ -3,10 +3,11 @@
 import React from "react";
 import Image from "next/image";
 import { Container } from "@/shared/ui/Container/Container";
-import { agencyValues, contactInfo, institutionalInfo } from "@/content/data";
+import { contactInfo, institutionalInfo } from "@/content/data";
 import type { Locale } from "@/content/types";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { Reveal } from "@/shared/motion";
+import { DifferentialCards } from "./DifferentialCards";
 import { ReviewsActions } from "@/features/reviews/ReviewsActions";
 import { ReviewsContent } from "@/features/reviews/ReviewsContent";
 import { reviewsLabels } from "@/features/reviews/labels";
@@ -106,24 +107,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
           <p className="mt-4 text-base text-foreground-muted sm:text-lg">{t.subtitle}</p>
         </Reveal>
 
-        <div className="grid gap-8 md:grid-cols-3">
-          {agencyValues.map((val, idx) => {
-            const title = val.title[locale] || val.title.pt;
-            const desc = val.description[locale] || val.description.pt;
-
-            return (
-              <Reveal key={idx} index={idx} className="h-full">
-                <div className="h-full rounded-xl border border-border bg-surface p-7 shadow-sm transition-all duration-micro ease-standard hover:border-brand-accent/40 motion-reduce:transition-none">
-                  <div className="mb-4 flex h-8 w-8 items-center justify-center rounded-full bg-brand-primary/20 text-sm font-bold text-brand-accent-text">
-                    ✓
-                  </div>
-                  <h3 className="text-lg font-bold text-foreground">{title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-foreground-muted">{desc}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
+        <DifferentialCards />
 
         {/* 2. Prova Social & Avaliações */}
         <div id="depoimentos" className="mt-20 scroll-mt-24 border-t border-border/60 pt-16">
