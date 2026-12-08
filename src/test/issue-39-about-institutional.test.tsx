@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, within } from "@testing-library/react";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import { aboutInstitutionalCopy } from "@/content/aboutInstitutional";
@@ -18,6 +18,9 @@ const OFFICIAL_MISSION =
 
 const OFFICIAL_VISION =
   "Ser reconhecida como referência em turismo personalizado e soluções de viagens para pessoas e empresas, conectando clientes ao mundo por meio da excelência, da inovação, da ética e do compromisso com experiências que geram valor e memórias duradouras.";
+
+// O card Cadastur some após o vencimento: fixa uma data dentro da validade.
+vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-08T12:00:00-03:00") });
 
 describe("Issue #39 — Seção Sobre Nós", () => {
   it("apresenta a história desde 2012 e a fundação da agência em 2020", () => {

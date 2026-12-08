@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Container } from "@/shared/ui/Container/Container";
+import { isCadasturValid } from "@/content/cadastur";
 import { contactInfo, institutionalInfo } from "@/content/data";
 import { aboutInstitutionalCopy } from "@/content/aboutInstitutional";
 import type { Locale } from "@/content/types";
@@ -41,6 +42,9 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
 }) => {
   const { locale } = useLocale();
   const institutional = aboutInstitutionalCopy[locale];
+  // Conferido no navegador: a página estática pode seguir no ar depois do vencimento.
+  const [cadasturLapsed, setCadasturLapsed] = useState(false);
+  useEffect(() => setCadasturLapsed(!isCadasturValid(institutionalInfo.cadastur.validUntil)), []);
 
   const labels = {
     pt: {
@@ -148,7 +152,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
             <p className="mt-8 text-center text-xs text-foreground-muted">
               {t.cadasturPendingNotice}
             </p>
-          ) : (
+          ) : cadasturLapsed ? null : (
             <Reveal>
               <article
                 aria-labelledby="cadife-official-heading"

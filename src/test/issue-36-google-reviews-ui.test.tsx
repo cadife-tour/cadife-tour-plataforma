@@ -22,6 +22,9 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+// O card Cadastur some após o vencimento: fixa uma data dentro da validade.
+vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-08T12:00:00-03:00") });
+
 describe("seção de avaliações", () => {
   it.each(["pt", "en", "es"] as const)("%s: fallback com os dois links oficiais", (locale) => {
     const track = vi.spyOn(analytics, "trackEvent");
