@@ -188,8 +188,12 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
       <ul
         ref={list}
         aria-label={t.listLabel}
+        // Região rolável precisa ser alcançável por teclado (Safari não a foca sozinho), e só
+        // quando há o que rolar. A regra de lint não prevê contêiner rolável.
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={edges.overflow ? 0 : undefined}
         // Recolhidos têm a mesma altura; com um expandido, os demais não esticam junto.
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 has-[[aria-expanded=true]]:items-start"
+        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus has-[[aria-expanded=true]]:items-start"
       >
         {reviews.map((review, index) => (
           <li

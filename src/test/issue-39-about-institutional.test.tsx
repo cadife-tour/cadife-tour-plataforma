@@ -246,6 +246,20 @@ describe("Issue #39 — Seção Sobre Nós", () => {
     }
   );
 
+  it.each(["pt", "en", "es"] as const)(
+    "%s: depoimentos é uma região nomeada e o link Cadastur começa pelo texto visível",
+    (locale) => {
+      const { container } = renderSection(locale);
+      const reviews = container.querySelector("#depoimentos")!;
+      expect(reviews.tagName).toBe("SECTION");
+      expect(reviews).toHaveAttribute("aria-labelledby", "reviews-heading");
+
+      const link = container.querySelector<HTMLAnchorElement>('a[href*="cadastur"]')!;
+      const visible = link.firstChild!.textContent!;
+      expect(link.getAttribute("aria-label")!.startsWith(visible)).toBe(true);
+    }
+  );
+
   it.each(["en", "es"] as const)("traduz o conteúdo institucional (%s)", (locale) => {
     const { container } = renderSection(locale);
     const copy = aboutInstitutionalCopy[locale];

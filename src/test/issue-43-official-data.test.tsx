@@ -135,7 +135,7 @@ describe("Issue #43 — Dados oficiais e legais centralizados", () => {
     expect(screen.getByText(/40\.357\.012\/0001-92/)).toBeInTheDocument();
 
     const verifyLink = screen.getByRole("link", {
-      name: /consultar autenticidade do registro cadastur/i,
+      name: /consultar autenticidade no cadastur/i,
     });
     expect(verifyLink).toHaveAttribute("href", "https://cadastur.turismo.gov.br/hotsite/");
     expect(verifyLink).toHaveAttribute("target", "_blank");

@@ -95,6 +95,12 @@ describe("seção de avaliações", () => {
     expect(screen.queryByRole("button", { name: reviewsLabels.pt.next })).toBeNull();
   });
 
+  it("torna a lista focável só quando ela rola", () => {
+    renderIn(<ReviewsContent data={{ status: "ready", source: "demo", ...demoReviews }} />);
+    expect(measureList(300, 300)).not.toHaveAttribute("tabindex");
+    expect(measureList(900, 300)).toHaveAttribute("tabindex", "0");
+  });
+
   it("navega com os botões do carrossel", () => {
     renderIn(<ReviewsContent data={{ status: "ready", source: "demo", ...demoReviews }} />);
     const scrollBy = vi.fn();
