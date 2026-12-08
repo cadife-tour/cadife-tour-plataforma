@@ -83,6 +83,36 @@ function ReviewComment({ comment, author }: { comment: string; author: string })
   );
 }
 
+/** A inicial fica por baixo: sem foto, ou com a foto falhando, é ela que aparece. */
+function ReviewAvatar({ url, initial }: { url: string | null; initial: string }) {
+  // A imagem só entra após a hidratação, para o `onError` nunca ser perdido.
+  const [mounted, setMounted] = useState(false);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  useEffect(() => setMounted(true), []);
+
+  return (
+    <span
+      aria-hidden="true"
+      className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-dark text-sm font-bold text-foreground"
+    >
+      {initial}
+      {mounted && url && url !== failedUrl && (
+        // <img> puro: o otimizador do next/image guardaria uma cópia da foto no servidor.
+        <img
+          src={url}
+          alt=""
+          width={40}
+          height={40}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setFailedUrl(url)}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+    </span>
+  );
+}
+
 function ReviewCard({ review }: { review: Review }) {
   const locale = useHydratedLocale();
   const t = reviewsLabels[locale];
@@ -91,24 +121,7 @@ function ReviewCard({ review }: { review: Review }) {
   return (
     <article className="flex h-full flex-col gap-4 rounded-xl border border-border bg-surface-elevated p-6">
       <div className="flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-dark text-sm font-bold text-foreground"
-        >
-          {author.charAt(0).toUpperCase()}
-          {review.avatarUrl && (
-            // <img> puro: o otimizador do next/image guardaria uma cópia da foto no servidor.
-            <img
-              src={review.avatarUrl}
-              alt=""
-              width={40}
-              height={40}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          )}
-        </span>
+        <ReviewAvatar url={review.avatarUrl} initial={author.charAt(0).toUpperCase()} />
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-foreground">{author}</p>
           {review.date && (

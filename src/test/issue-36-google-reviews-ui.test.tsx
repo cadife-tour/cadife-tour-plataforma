@@ -183,6 +183,30 @@ describe("Issue #12 — sem JavaScript", () => {
   });
 });
 
+describe("Issue #12 — avatar", () => {
+  it("volta à inicial quando a foto falha", () => {
+    const avatarUrl = "https://lh3.googleusercontent.com/a/x";
+    const { container } = renderIn(
+      <ReviewsContent
+        data={{
+          status: "ready",
+          source: "google",
+          averageRating: 5,
+          totalCount: 1,
+          reviews: [{ ...demoReviews.reviews[0]!, avatarUrl }],
+        }}
+      />
+    );
+    const image = container.querySelector("img")!;
+    expect(image).toHaveAttribute("src", avatarUrl);
+    expect(image).toHaveAttribute("referrerpolicy", "no-referrer");
+
+    fireEvent.error(image);
+    expect(container.querySelector("img")).toBeNull();
+    expect(screen.getByRole("listitem")).toHaveTextContent(/^PPessoa Fictícia A/);
+  });
+});
+
 describe("Issue #12 — avaliações seguem o idioma global", () => {
   it("detecta o navegador, acompanha o seletor e não altera o comentário", () => {
     vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["en-GB"]);
