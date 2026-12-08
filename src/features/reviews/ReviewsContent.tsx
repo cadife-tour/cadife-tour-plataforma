@@ -192,7 +192,7 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
         {reviews.map((review, index) => (
           <li
             key={index}
-            className="shrink-0 basis-full snap-start sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]"
+            className="min-w-0 shrink-0 basis-full snap-start sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]"
           >
             <ReviewCard review={review} />
           </li>

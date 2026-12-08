@@ -168,6 +168,12 @@ describe("seção de avaliações", () => {
 describe("Issue #12 — comentários extensos", () => {
   const data: ReviewsData = { status: "ready", source: "demo", ...demoReviews };
 
+  it("palavra ou URL sem espaços não alarga o card", () => {
+    renderIn(<ReviewsContent data={data} />);
+    // jsdom não faz layout: fixa a classe que impede o min-content de alargar o item flex.
+    for (const item of screen.getAllByRole("listitem")) expect(item).toHaveClass("min-w-0");
+  });
+
   const overflowing = (scrollHeight: number) => {
     vi.spyOn(HTMLParagraphElement.prototype, "scrollHeight", "get").mockReturnValue(scrollHeight);
     vi.spyOn(HTMLParagraphElement.prototype, "clientHeight", "get").mockReturnValue(136);
