@@ -165,6 +165,8 @@ describe("Issue #12 — o idioma vale para a página inteira (RF-002)", () => {
     const selectors = screen
       .getAllByRole("button", { name: /selected language/i })
       .filter((button) => button.getAttribute("aria-haspopup") === "listbox");
+    // jsdom não faz hit testing: fixa o empilhamento que mantém as opções tocáveis.
+    expect(selectors.at(-1)!.closest("header > div.z-10")).not.toBeNull();
     fireEvent.click(selectors.at(-1)!);
     fireEvent.click(screen.getByRole("option", { name: /Español/ }));
     expectWholeSiteIn("es");
