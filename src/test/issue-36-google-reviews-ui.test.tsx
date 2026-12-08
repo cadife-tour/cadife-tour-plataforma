@@ -74,10 +74,33 @@ describe("seção de avaliações", () => {
     expect(screen.queryByRole("button", { name: reviewsLabels.en.next })).toBeNull();
   });
 
+  /** jsdom não tem layout: simula a geometria da lista e dispara a medição. */
+  const measureList = (scrollWidth: number, clientWidth: number) => {
+    const list = screen.getByRole("list");
+    Object.defineProperty(list, "scrollWidth", { configurable: true, value: scrollWidth });
+    Object.defineProperty(list, "clientWidth", { configurable: true, value: clientWidth });
+    Object.defineProperty(list, "scrollLeft", { configurable: true, writable: true, value: 0 });
+    fireEvent.scroll(list);
+    return list;
+  };
+
+  it("não mostra setas quando não há o que rolar", () => {
+    renderIn(<ReviewsContent data={{ status: "ready", source: "demo", ...demoReviews }} />);
+    expect(screen.queryByRole("button", { name: reviewsLabels.pt.next })).toBeNull();
+    measureList(900, 900);
+    expect(screen.queryByRole("button", { name: reviewsLabels.pt.next })).toBeNull();
+    measureList(900, 300);
+    expect(screen.getByRole("button", { name: reviewsLabels.pt.next })).toBeEnabled();
+    measureList(300, 300);
+    expect(screen.queryByRole("button", { name: reviewsLabels.pt.next })).toBeNull();
+  });
+
   it("navega com os botões do carrossel", () => {
     renderIn(<ReviewsContent data={{ status: "ready", source: "demo", ...demoReviews }} />);
     const scrollBy = vi.fn();
-    Object.assign(screen.getByRole("list"), { scrollBy });
+    const list = Object.assign(measureList(900, 300), { scrollBy });
+    list.scrollLeft = 300; // no meio da lista, as duas setas ficam habilitadas
+    fireEvent.scroll(list);
     fireEvent.click(screen.getByRole("button", { name: reviewsLabels.pt.next }));
     fireEvent.click(screen.getByRole("button", { name: reviewsLabels.pt.previous }));
     expect(scrollBy).toHaveBeenCalledTimes(2);
@@ -85,15 +108,11 @@ describe("seção de avaliações", () => {
 
   it("desabilita a seta anterior no início e a próxima no fim da lista", () => {
     renderIn(<ReviewsContent data={{ status: "ready", source: "demo", ...demoReviews }} />);
-    const list = screen.getByRole("list");
-    Object.defineProperty(list, "scrollWidth", { configurable: true, value: 900 });
-    Object.defineProperty(list, "clientWidth", { configurable: true, value: 300 });
-    Object.defineProperty(list, "scrollLeft", { configurable: true, writable: true, value: 0 });
+    const list = measureList(900, 300);
 
     const previous = screen.getByRole("button", { name: reviewsLabels.pt.previous });
     const next = screen.getByRole("button", { name: reviewsLabels.pt.next });
 
-    fireEvent.scroll(list);
     expect(previous).toBeDisabled();
     expect(next).toBeEnabled();
 

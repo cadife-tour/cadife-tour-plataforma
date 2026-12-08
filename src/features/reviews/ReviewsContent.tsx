@@ -151,7 +151,7 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
   const locale = useHydratedLocale();
   const t = reviewsLabels[locale];
   const list = useRef<HTMLUListElement>(null);
-  const [edges, setEdges] = useState({ start: false, end: false });
+  const [edges, setEdges] = useState({ overflow: false, start: true, end: false });
 
   useEffect(() => {
     const element = list.current;
@@ -159,12 +159,9 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
 
     const update = () => {
       const maxScroll = element.scrollWidth - element.clientWidth;
-      // Sem overflow (ou sem layout, como no jsdom) não há como decidir: mantém os dois habilitados.
-      if (maxScroll <= 0) {
-        setEdges({ start: false, end: false });
-        return;
-      }
       setEdges({
+        // 1px de folga para arredondamento de subpixel.
+        overflow: maxScroll > 1,
         start: element.scrollLeft <= 1,
         end: element.scrollLeft >= maxScroll - 1,
       });
@@ -178,7 +175,7 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
       element.removeEventListener("scroll", update);
       observer?.disconnect();
     };
-  }, [reviews.length]);
+  }, [reviews.length, locale]);
 
   const scroll = (direction: 1 | -1) =>
     list.current?.scrollBy({
@@ -203,7 +200,7 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
           </li>
         ))}
       </ul>
-      {reviews.length > 1 && (
+      {edges.overflow && (
         <div className="mt-2 flex justify-end gap-2">
           <Button
             variant="outline"
