@@ -15,6 +15,30 @@ interface LocaleProviderProps {
   syncDocumentLanguage?: boolean;
 }
 
+const STORAGE_KEY = "cadife_locale";
+
+const isLocale = (value: unknown): value is Locale =>
+  value === "pt" || value === "en" || value === "es";
+
+/** Primeira preferência suportada do navegador (`es-AR` → `es`); sem nenhuma, português. */
+export function detectBrowserLocale(
+  languages: readonly string[] | undefined = navigator.languages,
+  language: string | undefined = navigator.language
+): Locale {
+  const preferred = languages?.length ? languages : [language ?? ""];
+  return preferred.map((tag) => tag.split("-")[0]!.toLowerCase()).find(isLocale) ?? "pt";
+}
+
+/** Escolha manual salva; storage bloqueado ou valor inválido contam como ausente. */
+function readSavedLocale(): Locale | null {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return isLocale(saved) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+
 const LocaleContext = createContext<LocaleContextValue>({
   locale: "pt",
   setLocale: () => {},
@@ -29,13 +53,11 @@ export const LocaleProvider: React.FC<LocaleProviderProps> = ({
   const [locale, setLocaleState] = useState<Locale>(initialLocale || "pt");
 
   useEffect(() => {
-    // Tenta recuperar preferência salva no browser sem redirecionamento forçado se initialLocale não for fixo
+    // Roda só no cliente, após a hidratação: o HTML estático continua em PT.
+    // Escolha manual vence; a detecção nunca é gravada, para não virar "escolha".
     if (!persistPreference || initialLocale) return;
 
-    const saved = localStorage.getItem("cadife_locale") as Locale | null;
-    if (saved && (saved === "pt" || saved === "en" || saved === "es")) {
-      setLocaleState(saved);
-    }
+    setLocaleState(readSavedLocale() ?? detectBrowserLocale());
   }, [initialLocale, persistPreference]);
 
   useEffect(() => {
@@ -54,8 +76,11 @@ export const LocaleProvider: React.FC<LocaleProviderProps> = ({
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
-    if (persistPreference) {
-      localStorage.setItem("cadife_locale", newLocale);
+    if (!persistPreference) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, newLocale);
+    } catch {
+      // Storage bloqueado: a escolha vale até o fim da visita.
     }
   };
 
