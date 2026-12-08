@@ -20,6 +20,12 @@ export const DestinationsSection: React.FC = () => {
       subtitle:
         "Do charme histórico da Europa à imponência dos glaciares e resorts all-inclusive. Escolha seu estilo e personalizamos cada detalhe.",
       highlightsLabel: "Destaques do Roteiro:",
+      categories: {
+        culture: "Cultura",
+        nature: "Natureza",
+        cruise: "Cruzeiro",
+        custom: "Sob medida",
+      },
       ctaText: "Consultar este Roteiro no WhatsApp",
       ctaAria: (dest: string) => `Consultar este Roteiro no WhatsApp — ${dest} (abre em nova aba)`,
     },
@@ -29,16 +35,23 @@ export const DestinationsSection: React.FC = () => {
       subtitle:
         "From historical European charm to awe-inspiring glaciers and ocean cruises. Choose your style and let us tailor every moment.",
       highlightsLabel: "Experience Highlights:",
+      categories: { culture: "Culture", nature: "Nature", cruise: "Cruise", custom: "Tailor-made" },
       ctaText: "Inquire About This Itinerary",
       ctaAria: (dest: string) =>
         `Inquire About This Itinerary — ${dest} on WhatsApp (opens in new tab)`,
     },
     es: {
       badge: "Curaduría de Viajes",
-      title: "Destinos y Roteiros Personalizados",
+      title: "Destinos e Itinerarios Personalizados",
       subtitle:
         "Desde el encanto europeo hasta glaciares imponentes y cruceros en alta mar. Elija su estilo y personalizamos cada detalle.",
       highlightsLabel: "Puntos Destacados:",
+      categories: {
+        culture: "Cultura",
+        nature: "Naturaleza",
+        cruise: "Crucero",
+        custom: "A medida",
+      },
       ctaText: "Consultar Itinerario en WhatsApp",
       ctaAria: (dest: string) =>
         `Consultar Itinerario en WhatsApp — ${dest} (abre en nueva pestaña)`,
@@ -122,7 +135,7 @@ export const DestinationsSection: React.FC = () => {
 
                     <div className="flex items-center justify-between pt-1">
                       <span className="rounded bg-surface-muted px-2.5 py-1 text-xs font-semibold text-brand-accent-text">
-                        {item.category.toUpperCase()}
+                        {t.categories[item.category].toUpperCase()}
                       </span>
                     </div>
 
