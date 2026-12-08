@@ -137,6 +137,43 @@ describe("seção de avaliações", () => {
   });
 });
 
+describe("Issue #12 — comentários extensos", () => {
+  const data: ReviewsData = { status: "ready", source: "demo", ...demoReviews };
+
+  const overflowing = (scrollHeight: number) => {
+    vi.spyOn(HTMLParagraphElement.prototype, "scrollHeight", "get").mockReturnValue(scrollHeight);
+    vi.spyOn(HTMLParagraphElement.prototype, "clientHeight", "get").mockReturnValue(136);
+  };
+
+  it.each(["pt", "en", "es"] as const)("%s: expande e recolhe só o card escolhido", (locale) => {
+    overflowing(900);
+    renderIn(<ReviewsContent data={data} />, locale);
+    const t = reviewsLabels[locale];
+    const comment = demoReviews.reviews[0]!.comment!;
+    const name = `: ${t.reviewBy(demoReviews.reviews[0]!.author!)}`;
+
+    const button = screen.getByRole("button", { name: t.readMore + name });
+    const text = document.getElementById(button.getAttribute("aria-controls")!)!;
+    expect(text).toHaveTextContent(comment);
+    expect(text).toHaveClass("line-clamp-6");
+
+    fireEvent.click(button);
+    expect(button).toHaveAccessibleName(t.readLess + name);
+    expect(button).toHaveAttribute("aria-expanded", "true");
+    expect(text).not.toHaveClass("line-clamp-6");
+    expect(screen.getAllByRole("button", { expanded: true })).toHaveLength(1);
+
+    fireEvent.click(button);
+    expect(text).toHaveClass("line-clamp-6");
+  });
+
+  it("não oferece expansão quando o texto cabe nem quando não há comentário", () => {
+    overflowing(136);
+    renderIn(<ReviewsContent data={data} />);
+    expect(screen.queryByRole("button", { name: /ler mais/i })).toBeNull();
+  });
+});
+
 describe("Issue #12 — avaliações seguem o idioma global", () => {
   it("detecta o navegador, acompanha o seletor e não altera o comentário", () => {
     vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["en-GB"]);

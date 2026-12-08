@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { Button } from "@/shared/ui/Button/Button";
@@ -26,6 +26,60 @@ function Stars({ rating, label }: { rating: number; label: string }) {
       {"★".repeat(filled)}
       {"☆".repeat(5 - filled)}
     </span>
+  );
+}
+
+/**
+ * Comentário limitado a 6 linhas, com o texto integral sempre no DOM e expansão por card.
+ * O conteúdo recebido do Google não é cortado nem alterado: o limite é só visual.
+ */
+function ReviewComment({ comment, author }: { comment: string; author: string }) {
+  const t = reviewsLabels[useHydratedLocale()];
+  const id = useId();
+  const text = useRef<HTMLParagraphElement>(null);
+  const [clamped, setClamped] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    const element = text.current;
+    // Expandido não há o que medir; o botão permanece para recolher.
+    if (!element || expanded) return;
+    const update = () => setClamped(element.scrollHeight > element.clientHeight + 1);
+    update();
+    // A troca da fonte muda a quebra de linha sem mudar o tamanho da caixa.
+    document.fonts?.ready.then(update);
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(element);
+    return () => observer?.disconnect();
+  }, [expanded]);
+
+  const action = expanded ? t.readLess : t.readMore;
+
+  return (
+    <div>
+      <p
+        id={id}
+        ref={text}
+        className={`min-h-[6lh] whitespace-pre-line break-words text-sm leading-relaxed text-foreground-muted ${expanded ? "" : "line-clamp-6"}`}
+      >
+        {comment}
+      </p>
+      {/* Altura reservada para os cards ficarem iguais com ou sem o botão. */}
+      <div className="min-h-11">
+        {clamped && (
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls={id}
+            aria-label={`${action}: ${t.reviewBy(author)}`}
+            onClick={() => setExpanded((value) => !value)}
+            className="min-h-11 rounded text-sm font-semibold text-brand-accent-text underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
+          >
+            {action}
+          </button>
+        )}
+      </div>
+    </div>
   );
 }
 
@@ -68,9 +122,13 @@ function ReviewCard({ review }: { review: Review }) {
         </div>
       </div>
       <Stars rating={review.rating} label={t.stars(String(review.rating))} />
-      <p className="whitespace-pre-line break-words text-sm leading-relaxed text-foreground-muted">
-        {review.comment ?? <em>{t.noComment}</em>}
-      </p>
+      {review.comment ? (
+        <ReviewComment comment={review.comment} author={author} />
+      ) : (
+        <p className="text-sm leading-relaxed text-foreground-muted">
+          <em>{t.noComment}</em>
+        </p>
+      )}
     </article>
   );
 }
@@ -120,7 +178,8 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
       <ul
         ref={list}
         aria-label={t.listLabel}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
+        // Recolhidos têm a mesma altura; com um expandido, os demais não esticam junto.
+        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 has-[[aria-expanded=true]]:items-start"
       >
         {reviews.map((review, index) => (
           <li
