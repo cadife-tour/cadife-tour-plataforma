@@ -69,17 +69,32 @@ Regras aplicadas:
 4. **Missão e visão** — dois blocos editoriais com a redação oficial.
 5. **Nossos valores** — 7 valores institucionais em lista, separados dos
    diferenciais comerciais.
-6. **Por que planejar sua viagem?** — introdução + `DifferentialCards` da #87.
+6. **Por que planejar sua viagem?** — sobretítulo `Cuidado em cada etapa` (#12; EN `Care at every
+step`, ES `Cuidado en cada etapa`), título, introdução + `DifferentialCards` da #87.
 7. **Como trabalhamos** — B2C, B2B, independência multimarcas/multibandeiras,
    rede de parceiros, apoio documental e soluções integradas.
 8. **Depoimentos** — Google Reviews preservado.
 9. **Conformidade** — card CADIFE Tour Oficial/Cadastur preservado.
 
+## Validade do Cadastur
+
+Os dados ficam em `institutionalInfo.cadastur` (`src/content/data.ts`). O registro atual vale até
+**30/01/2027**, inclusive, no fuso de Brasília (`src/content/cadastur.ts`). Depois disso, o card
+oficial e o selo são retirados **no navegador**, sem novo build. Nenhuma mensagem de renovação é
+exibida. O rodapé continua mostrando apenas o número, com o link de verificação.
+
+Limites: sem JavaScript, e no HTML estático, o card permanece até um novo build ou atualização dos
+dados. A renovação depende do proprietário: com o novo certificado, atualizar `validFrom`,
+`validUntil`, `issuedAt` e o selo, e publicar.
+
 ## Motion e acessibilidade
 
 - Apenas `Reveal` existente; nenhuma animação nova, parallax ou scroll vinculado.
-- `h2` institucional nomeia a seção; `h3` para história, missão, visão, valores,
-  B2C/B2B, independência e depoimentos; `h4` na linha do tempo e no card Cadastur.
+- `h2` para apresentação institucional (nomeia a seção), valores, diferenciais, forma de
+  trabalhar e depoimentos; `h3` para história, origem do nome, missão, visão, cada valor, cada
+  diferencial, B2C/B2B, independência e card Cadastur; `h4` na linha do tempo.
+- `#depoimentos` é uma `section` nomeada pelo próprio título.
+- O sobretítulo dos diferenciais é um parágrafo, não um heading.
 - Linha do tempo e valores usam `ol`/`ul` com `aria-label`.
 - A composição CA/DI/FE/Tour é decorativa para tecnologias assistivas; o texto
   equivalente é renderizado em `sr-only`.
@@ -106,8 +121,7 @@ Regras aplicadas:
 
 ## Limitações
 
-- A PR está empilhada sobre a #87 e a #89; a sincronização definitiva deve
-  acontecer após a integração da #89.
+- Histórico: a PR #88 foi integrada em 07/12/2026, após a #87 e a #89.
 - Validação visual em dispositivo físico, WebKit, Firefox e leitor de tela
   permanece pendente.
 - A matriz completa da #84 não foi repetida.
