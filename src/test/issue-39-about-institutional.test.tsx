@@ -229,6 +229,23 @@ describe("Issue #39 — Seção Sobre Nós", () => {
     ).toBeInTheDocument();
   });
 
+  it.each([
+    ["pt", "Cuidado em cada etapa"],
+    ["en", "Care at every step"],
+    ["es", "Cuidado en cada etapa"],
+  ] as const)(
+    "%s: sobretítulo acima do título dos diferenciais, sem novo heading",
+    (locale, text) => {
+      const { container } = renderSection(locale);
+      const heading = getSection(container).querySelector("#about-differentials-heading")!;
+      const eyebrow = heading.previousElementSibling!;
+
+      expect(eyebrow.tagName).toBe("P");
+      expect(eyebrow).toHaveTextContent(text);
+      expect(heading).toHaveTextContent(aboutInstitutionalCopy[locale].differentialsTitle);
+    }
+  );
+
   it.each(["en", "es"] as const)("traduz o conteúdo institucional (%s)", (locale) => {
     const { container } = renderSection(locale);
     const copy = aboutInstitutionalCopy[locale];

@@ -102,9 +102,12 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
           className="mt-20 border-t border-border/60 pt-12"
         >
           <Reveal variant="editorial" className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
+              {institutional.differentialsEyebrow}
+            </p>
             <h2
               id="about-differentials-heading"
-              className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+              className="mt-3 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
             >
               {institutional.differentialsTitle}
             </h2>
