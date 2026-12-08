@@ -4,6 +4,8 @@ Complementações autorizadas após a auditoria 360° da #12. Data: 08/12/2026.
 
 ## 1. Sumário executivo
 
+> **Atualização pós-homologação (08/12/2026):** a internacionalização global recebeu correções (textos fixos em PT e menu mobile cobrindo o seletor), e um defeito de largura em cards com texto sem espaços foi corrigido. Estado atual: código em `51b89c9`, **431 testes em 39 arquivos**, 21 páginas, CI aprovado. Os números das seções abaixo são da primeira entrega; detalhes em `CORRECTION_PR_91_GLOBAL_I18N.md`.
+
 - O P1 (sobretítulo `Cuidado em cada etapa`) foi concluído nos três idiomas.
 - P2-01 a P2-06, P2-08 e P2-09 foram tratados. P2-07 foi adiado por decisão do proprietário.
 - RF-002 está **parcialmente concluído**: idioma automático e interface localizada prontos; os comentários do Google **não são traduzidos**, porque a API usada não oferece isso.
@@ -91,21 +93,22 @@ Sem alteração em dependências, lockfile, configurações, ambiente ou servido
 
 ## 9. Matriz de requisitos
 
-| Referência                      | Escopo autorizado       | Implementação | Evidência                                                    | Testes                       | Resultado                              | Pendência                    |
-| ------------------------------- | ----------------------- | ------------- | ------------------------------------------------------------ | ---------------------------- | -------------------------------------- | ---------------------------- |
-| P1-01                           | Sobretítulo PT/EN/ES    | Wave 1        | Navegador 390 e 1440                                         | `issue-39`                   | **CONCLUÍDO**                          | —                            |
-| RF-002 idioma                   | Detecção e persistência | Wave 2        | 8 perfis, Chromium e WebKit                                  | `issue-12-locale-detection`  | **CONCLUÍDO**                          | Flash em PT (seção 11)       |
-| RF-002 interface das avaliações | Rótulos, datas, números | Já existia    | Idem                                                         | `issue-36-ui`                | **CONCLUÍDO**                          | —                            |
-| RF-002 tradução de comentários  | Só se a API oferecer    | —             | Documentação oficial                                         | —                            | **DEPENDÊNCIA EXTERNA**                | Seção 12                     |
-| P2-01                           | Comentários longos      | Wave 4        | 347 px recolhido                                             | `issue-36-ui`                | **CONCLUÍDO**                          | Confirmar política do Google |
-| P2-02                           | Sem JavaScript          | Wave 5        | Build de produção                                            | `issue-36-ui`                | **CONCLUÍDO**                          | —                            |
-| P2-03                           | Avatar                  | Wave 6        | Imagem bloqueada                                             | `issue-36-ui`                | **CONCLUÍDO**                          | —                            |
-| P2-04                           | Setas                   | Wave 6        | **Reproduzido antes** (2 avaliações, overflow 0) e corrigido | `issue-36-ui`                | **CONCLUÍDO**                          | —                            |
-| P2-05                           | Acessibilidade          | Wave 7        | axe e teclado                                                | `issue-36-ui`, `issue-39`    | **CONCLUÍDO**                          | Leitor de tela NÃO EXECUTADO |
-| P2-06                           | Validade do Cadastur    | Wave 8        | Relógio simulado no navegador                                | `issue-12-cadastur-validity` | **PARCIALMENTE CONCLUÍDO**             | Sem JS; renovação            |
-| P2-07                           | Nenhum                  | —             | —                                                            | —                            | **ADIADO POR DECISÃO DO PROPRIETÁRIO** | Refinamento editorial        |
-| P2-08                           | Documentação            | Wave 9        | Diff                                                         | `format:check`               | **CONCLUÍDO**                          | —                            |
-| P2-09                           | Investigar chave        | Wave 10       | Histórico Git                                                | —                            | **INVESTIGADO**                        | —                            |
+| Referência                      | Escopo autorizado                | Implementação            | Evidência                                                    | Testes                       | Resultado                              | Pendência                      |
+| ------------------------------- | -------------------------------- | ------------------------ | ------------------------------------------------------------ | ---------------------------- | -------------------------------------- | ------------------------------ |
+| P1-01                           | Sobretítulo PT/EN/ES             | Wave 1                   | Navegador 390 e 1440                                         | `issue-39`                   | **CONCLUÍDO**                          | —                              |
+| RF-002 idioma                   | Detecção e persistência          | Wave 2                   | 8 perfis, Chromium e WebKit                                  | `issue-12-locale-detection`  | **CONCLUÍDO**                          | Flash em PT (seção 11)         |
+| RF-002 página inteira           | Todo texto público e menu mobile | Correção pós-homologação | 108 execuções                                                | `issue-12-global-i18n`       | **CONCLUÍDO**                          | Metadados em PT; flash inicial |
+| RF-002 interface das avaliações | Rótulos, datas, números          | Já existia               | Idem                                                         | `issue-36-ui`                | **CONCLUÍDO**                          | —                              |
+| RF-002 tradução de comentários  | Só se a API oferecer             | —                        | Documentação oficial                                         | —                            | **DEPENDÊNCIA EXTERNA**                | Seção 12                       |
+| P2-01                           | Comentários longos               | Wave 4                   | 347 px recolhido                                             | `issue-36-ui`                | **CONCLUÍDO**                          | Confirmar política do Google   |
+| P2-02                           | Sem JavaScript                   | Wave 5                   | Build de produção                                            | `issue-36-ui`                | **CONCLUÍDO**                          | —                              |
+| P2-03                           | Avatar                           | Wave 6                   | Imagem bloqueada                                             | `issue-36-ui`                | **CONCLUÍDO**                          | —                              |
+| P2-04                           | Setas                            | Wave 6                   | **Reproduzido antes** (2 avaliações, overflow 0) e corrigido | `issue-36-ui`                | **CONCLUÍDO**                          | —                              |
+| P2-05                           | Acessibilidade                   | Wave 7                   | axe e teclado                                                | `issue-36-ui`, `issue-39`    | **CONCLUÍDO**                          | Leitor de tela NÃO EXECUTADO   |
+| P2-06                           | Validade do Cadastur             | Wave 8                   | Relógio simulado no navegador                                | `issue-12-cadastur-validity` | **PARCIALMENTE CONCLUÍDO**             | Sem JS; renovação              |
+| P2-07                           | Nenhum                           | —                        | —                                                            | —                            | **ADIADO POR DECISÃO DO PROPRIETÁRIO** | Refinamento editorial          |
+| P2-08                           | Documentação                     | Wave 9                   | Diff                                                         | `format:check`               | **CONCLUÍDO**                          | —                              |
+| P2-09                           | Investigar chave                 | Wave 10                  | Histórico Git                                                | —                            | **INVESTIGADO**                        | —                              |
 
 ## 10. Resultado de cada apontamento P1/P2
 
