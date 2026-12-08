@@ -216,18 +216,26 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
 
 export function ReviewsSkeleton() {
   const locale = useHydratedLocale();
+  const t = reviewsLabels[locale];
   return (
-    <div role="status">
-      <span className="sr-only">{reviewsLabels[locale].loading}</span>
-      <div aria-hidden="true" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {["", "hidden sm:block", "hidden lg:block"].map((visibility) => (
-          <div
-            key={visibility}
-            className={`h-56 animate-pulse rounded-xl border border-border bg-surface-elevated motion-reduce:animate-none ${visibility}`}
-          />
-        ))}
+    <>
+      {/* Sem JavaScript o conteúdo em streaming nunca substitui o esqueleto. */}
+      <noscript>
+        <style>{"[data-reviews-skeleton]{display:none}"}</style>
+        <p className="text-sm text-foreground-muted">{t.unavailable}</p>
+      </noscript>
+      <div role="status" data-reviews-skeleton>
+        <span className="sr-only">{t.loading}</span>
+        <div aria-hidden="true" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {["", "hidden sm:block", "hidden lg:block"].map((visibility) => (
+            <div
+              key={visibility}
+              className={`h-56 animate-pulse rounded-xl border border-border bg-surface-elevated motion-reduce:animate-none ${visibility}`}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

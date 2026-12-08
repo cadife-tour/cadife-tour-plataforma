@@ -174,6 +174,15 @@ describe("Issue #12 — comentários extensos", () => {
   });
 });
 
+describe("Issue #12 — sem JavaScript", () => {
+  it("o HTML do carregamento traz mensagem útil e esconde o esqueleto", () => {
+    const html = renderToString(<ReviewsSkeleton />);
+    expect(html).toMatch(/<noscript>.*\[data-reviews-skeleton\]\{display:none\}.*<\/noscript>/);
+    expect(html).toContain(reviewsLabels.pt.unavailable);
+    expect(html).toContain("data-reviews-skeleton");
+  });
+});
+
 describe("Issue #12 — avaliações seguem o idioma global", () => {
   it("detecta o navegador, acompanha o seletor e não altera o comentário", () => {
     vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["en-GB"]);
