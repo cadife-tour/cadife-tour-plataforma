@@ -33,7 +33,7 @@ function Stars({ rating, label }: { rating: number; label: string }) {
  * Comentário limitado a 6 linhas, com o texto integral sempre no DOM e expansão por card.
  * O conteúdo recebido do Google não é cortado nem alterado: o limite é só visual.
  */
-function ReviewComment({ comment, author }: { comment: string; author: string }) {
+function ReviewComment({ comment, author }: { comment: string | null; author: string }) {
   const t = reviewsLabels[useHydratedLocale()];
   const id = useId();
   const text = useRef<HTMLParagraphElement>(null);
@@ -62,7 +62,7 @@ function ReviewComment({ comment, author }: { comment: string; author: string })
         ref={text}
         className={`min-h-[6lh] whitespace-pre-line break-words text-sm leading-relaxed text-foreground-muted ${expanded ? "" : "line-clamp-6"}`}
       >
-        {comment}
+        {comment ?? <em>{t.noComment}</em>}
       </p>
       {/* Altura reservada para os cards ficarem iguais com ou sem o botão. */}
       <div className="min-h-11">
@@ -135,13 +135,7 @@ function ReviewCard({ review }: { review: Review }) {
         </div>
       </div>
       <Stars rating={review.rating} label={t.stars(String(review.rating))} />
-      {review.comment ? (
-        <ReviewComment comment={review.comment} author={author} />
-      ) : (
-        <p className="text-sm leading-relaxed text-foreground-muted">
-          <em>{t.noComment}</em>
-        </p>
-      )}
+      <ReviewComment comment={review.comment} author={author} />
     </article>
   );
 }
