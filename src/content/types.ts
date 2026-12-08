@@ -62,6 +62,7 @@ export interface InstitutionalCopy {
   valuesTitle: string;
   valuesIntro: string;
   values: InstitutionalValue[];
+  differentialsEyebrow: string;
   differentialsTitle: string;
   differentialsIntro: string;
   workingTitle: string;

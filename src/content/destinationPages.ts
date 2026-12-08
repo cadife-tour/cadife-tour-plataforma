@@ -1,3 +1,45 @@
+import type { Locale } from "./types";
+
+/** Nome exibido de cada cena de destino, por idioma. */
+export const destinationLabels: Record<Locale, Record<string, string>> = {
+  pt: {
+    chile: "Chile",
+    argentina: "Argentina",
+    peru: "Peru",
+    cruzeiros: "Cruzeiros",
+    portugal: "Portugal",
+    espanha: "Espanha",
+    franca: "França",
+    italia: "Itália",
+    brasil: "Brasil",
+    resorts: "Resorts",
+  },
+  en: {
+    chile: "Chile",
+    argentina: "Argentina",
+    peru: "Peru",
+    cruzeiros: "Cruises",
+    portugal: "Portugal",
+    espanha: "Spain",
+    franca: "France",
+    italia: "Italy",
+    brasil: "Brazil",
+    resorts: "Resorts",
+  },
+  es: {
+    chile: "Chile",
+    argentina: "Argentina",
+    peru: "Perú",
+    cruzeiros: "Cruceros",
+    portugal: "Portugal",
+    espanha: "España",
+    franca: "Francia",
+    italia: "Italia",
+    brasil: "Brasil",
+    resorts: "Resorts",
+  },
+};
+
 export const destinationPages = [
   {
     slug: "chile",

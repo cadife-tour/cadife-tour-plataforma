@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { Button } from "@/shared/ui/Button/Button";
@@ -29,6 +29,90 @@ function Stars({ rating, label }: { rating: number; label: string }) {
   );
 }
 
+/**
+ * Comentário limitado a 6 linhas, com o texto integral sempre no DOM e expansão por card.
+ * O conteúdo recebido do Google não é cortado nem alterado: o limite é só visual.
+ */
+function ReviewComment({ comment, author }: { comment: string | null; author: string }) {
+  const t = reviewsLabels[useHydratedLocale()];
+  const id = useId();
+  const text = useRef<HTMLParagraphElement>(null);
+  const [clamped, setClamped] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+
+  useEffect(() => {
+    const element = text.current;
+    // Expandido não há o que medir; o botão permanece para recolher.
+    if (!element || expanded) return;
+    const update = () => setClamped(element.scrollHeight > element.clientHeight + 1);
+    update();
+    // A troca da fonte muda a quebra de linha sem mudar o tamanho da caixa.
+    document.fonts?.ready.then(update);
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(element);
+    return () => observer?.disconnect();
+  }, [expanded]);
+
+  const action = expanded ? t.readLess : t.readMore;
+
+  return (
+    <div>
+      <p
+        id={id}
+        ref={text}
+        className={`min-h-[6lh] whitespace-pre-line break-words text-sm leading-relaxed text-foreground-muted ${expanded ? "" : "line-clamp-6"}`}
+      >
+        {comment ?? <em>{t.noComment}</em>}
+      </p>
+      {/* Altura reservada para os cards ficarem iguais com ou sem o botão. */}
+      <div className="min-h-11">
+        {clamped && (
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls={id}
+            aria-label={`${action}: ${t.reviewBy(author)}`}
+            onClick={() => setExpanded((value) => !value)}
+            className="min-h-11 rounded text-sm font-semibold text-brand-accent-text underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
+          >
+            {action}
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
+/** A inicial fica por baixo: sem foto, ou com a foto falhando, é ela que aparece. */
+function ReviewAvatar({ url, initial }: { url: string | null; initial: string }) {
+  // A imagem só entra após a hidratação, para o `onError` nunca ser perdido.
+  const [mounted, setMounted] = useState(false);
+  const [failedUrl, setFailedUrl] = useState<string | null>(null);
+  useEffect(() => setMounted(true), []);
+
+  return (
+    <span
+      aria-hidden="true"
+      className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-dark text-sm font-bold text-foreground"
+    >
+      {initial}
+      {mounted && url && url !== failedUrl && (
+        // <img> puro: o otimizador do next/image guardaria uma cópia da foto no servidor.
+        <img
+          src={url}
+          alt=""
+          width={40}
+          height={40}
+          loading="lazy"
+          referrerPolicy="no-referrer"
+          onError={() => setFailedUrl(url)}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+    </span>
+  );
+}
+
 function ReviewCard({ review }: { review: Review }) {
   const locale = useHydratedLocale();
   const t = reviewsLabels[locale];
@@ -37,24 +121,7 @@ function ReviewCard({ review }: { review: Review }) {
   return (
     <article className="flex h-full flex-col gap-4 rounded-xl border border-border bg-surface-elevated p-6">
       <div className="flex items-center gap-3">
-        <span
-          aria-hidden="true"
-          className="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-dark text-sm font-bold text-foreground"
-        >
-          {author.charAt(0).toUpperCase()}
-          {review.avatarUrl && (
-            // <img> puro: o otimizador do next/image guardaria uma cópia da foto no servidor.
-            <img
-              src={review.avatarUrl}
-              alt=""
-              width={40}
-              height={40}
-              loading="lazy"
-              referrerPolicy="no-referrer"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-          )}
-        </span>
+        <ReviewAvatar url={review.avatarUrl} initial={author.charAt(0).toUpperCase()} />
         <div className="min-w-0">
           <p className="break-words text-sm font-semibold text-foreground">{author}</p>
           {review.date && (
@@ -68,9 +135,7 @@ function ReviewCard({ review }: { review: Review }) {
         </div>
       </div>
       <Stars rating={review.rating} label={t.stars(String(review.rating))} />
-      <p className="whitespace-pre-line break-words text-sm leading-relaxed text-foreground-muted">
-        {review.comment ?? <em>{t.noComment}</em>}
-      </p>
+      <ReviewComment comment={review.comment} author={author} />
     </article>
   );
 }
@@ -80,7 +145,7 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
   const locale = useHydratedLocale();
   const t = reviewsLabels[locale];
   const list = useRef<HTMLUListElement>(null);
-  const [edges, setEdges] = useState({ start: false, end: false });
+  const [edges, setEdges] = useState({ overflow: false, start: true, end: false });
 
   useEffect(() => {
     const element = list.current;
@@ -88,12 +153,9 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
 
     const update = () => {
       const maxScroll = element.scrollWidth - element.clientWidth;
-      // Sem overflow (ou sem layout, como no jsdom) não há como decidir: mantém os dois habilitados.
-      if (maxScroll <= 0) {
-        setEdges({ start: false, end: false });
-        return;
-      }
       setEdges({
+        // 1px de folga para arredondamento de subpixel.
+        overflow: maxScroll > 1,
         start: element.scrollLeft <= 1,
         end: element.scrollLeft >= maxScroll - 1,
       });
@@ -107,7 +169,7 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
       element.removeEventListener("scroll", update);
       observer?.disconnect();
     };
-  }, [reviews.length]);
+  }, [reviews.length, locale]);
 
   const scroll = (direction: 1 | -1) =>
     list.current?.scrollBy({
@@ -120,18 +182,23 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
       <ul
         ref={list}
         aria-label={t.listLabel}
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4"
+        // Região rolável precisa ser alcançável por teclado (Safari não a foca sozinho), e só
+        // quando há o que rolar. A regra de lint não prevê contêiner rolável.
+        // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
+        tabIndex={edges.overflow ? 0 : undefined}
+        // Recolhidos têm a mesma altura; com um expandido, os demais não esticam junto.
+        className="flex snap-x snap-mandatory gap-6 overflow-x-auto pb-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus has-[[aria-expanded=true]]:items-start"
       >
         {reviews.map((review, index) => (
           <li
             key={index}
-            className="shrink-0 basis-full snap-start sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]"
+            className="min-w-0 shrink-0 basis-full snap-start sm:basis-[calc((100%-1.5rem)/2)] lg:basis-[calc((100%-3rem)/3)]"
           >
             <ReviewCard review={review} />
           </li>
         ))}
       </ul>
-      {reviews.length > 1 && (
+      {edges.overflow && (
         <div className="mt-2 flex justify-end gap-2">
           <Button
             variant="outline"
@@ -157,18 +224,26 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
 
 export function ReviewsSkeleton() {
   const locale = useHydratedLocale();
+  const t = reviewsLabels[locale];
   return (
-    <div role="status">
-      <span className="sr-only">{reviewsLabels[locale].loading}</span>
-      <div aria-hidden="true" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {["", "hidden sm:block", "hidden lg:block"].map((visibility) => (
-          <div
-            key={visibility}
-            className={`h-56 animate-pulse rounded-xl border border-border bg-surface-elevated motion-reduce:animate-none ${visibility}`}
-          />
-        ))}
+    <>
+      {/* Sem JavaScript o conteúdo em streaming nunca substitui o esqueleto. */}
+      <noscript>
+        <style>{"[data-reviews-skeleton]{display:none}"}</style>
+        <p className="text-sm text-foreground-muted">{t.unavailable}</p>
+      </noscript>
+      <div role="status" data-reviews-skeleton>
+        <span className="sr-only">{t.loading}</span>
+        <div aria-hidden="true" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {["", "hidden sm:block", "hidden lg:block"].map((visibility) => (
+            <div
+              key={visibility}
+              className={`h-56 animate-pulse rounded-xl border border-border bg-surface-elevated motion-reduce:animate-none ${visibility}`}
+            />
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

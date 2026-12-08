@@ -322,6 +322,9 @@ Headline:
 
 `Cuidado em cada etapa.`
 
+Implementada na #12 como sobretítulo dos diferenciais; o título `Por que planejar sua viagem…`
+foi preservado por decisão do proprietário.
+
 Subheadline:
 
 `Quem viaja com a gente viaja acompanhado.`

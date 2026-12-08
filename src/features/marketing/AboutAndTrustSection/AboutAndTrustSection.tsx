@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { Container } from "@/shared/ui/Container/Container";
+import { isCadasturValid } from "@/content/cadastur";
 import { contactInfo, institutionalInfo } from "@/content/data";
 import { aboutInstitutionalCopy } from "@/content/aboutInstitutional";
 import type { Locale } from "@/content/types";
@@ -41,15 +42,18 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
 }) => {
   const { locale } = useLocale();
   const institutional = aboutInstitutionalCopy[locale];
+  // Conferido no navegador: a página estática pode seguir no ar depois do vencimento.
+  const [cadasturLapsed, setCadasturLapsed] = useState(false);
+  useEffect(() => setCadasturLapsed(!isCadasturValid(institutionalInfo.cadastur.validUntil)), []);
 
   const labels = {
     pt: {
       cadasturPendingNotice: "[Registro CADASTUR formal em processo de homologação cadastral]",
       cadasturVerifiedLabel: "Agência regularizada no Cadastur (Ministério do Turismo)",
       cadasturValidity: (from: string, until: string) => `Validade ${from} a ${until}`,
-      cadasturVerifyLink: "Consultar autenticidade no Cadastur →",
+      cadasturVerifyLink: "Consultar autenticidade no Cadastur",
       cadasturVerifyAria: (number: string) =>
-        `Consultar autenticidade do registro Cadastur ${number} no site oficial (abre em nova aba)`,
+        `Consultar autenticidade no Cadastur: registro ${number} no site oficial (abre em nova aba)`,
       officialCardTitle: "CADIFE Tour Oficial",
       officialCardDescription:
         "Atuamos como agência de turismo formalmente cadastrada e regularizada junto ao Ministério do Turismo, seguindo as normas oficiais do setor.",
@@ -60,9 +64,9 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
       cadasturPendingNotice: "[Official regulatory registration under verification]",
       cadasturVerifiedLabel: "Officially registered on Cadastur (Brazilian Ministry of Tourism)",
       cadasturValidity: (from: string, until: string) => `Valid from ${from} to ${until}`,
-      cadasturVerifyLink: "Verify on Cadastur →",
+      cadasturVerifyLink: "Verify on Cadastur",
       cadasturVerifyAria: (number: string) =>
-        `Verify Cadastur registration ${number} on the official portal (opens in new tab)`,
+        `Verify on Cadastur: registration ${number} on the official portal (opens in new tab)`,
       officialCardTitle: "CADIFE Tour Official",
       officialCardDescription:
         "We operate as a travel agency formally registered with the Brazilian Ministry of Tourism, following official industry regulations.",
@@ -73,9 +77,9 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
       cadasturPendingNotice: "[Registro regulatorio oficial en proceso de verificación]",
       cadasturVerifiedLabel: "Agencia registrada en Cadastur (Ministerio de Turismo de Brasil)",
       cadasturValidity: (from: string, until: string) => `Vigencia ${from} al ${until}`,
-      cadasturVerifyLink: "Verificar en Cadastur →",
+      cadasturVerifyLink: "Verificar en Cadastur",
       cadasturVerifyAria: (number: string) =>
-        `Verificar el registro Cadastur ${number} en el sitio oficial (abre en nueva pestaña)`,
+        `Verificar en Cadastur: registro ${number} en el sitio oficial (abre en nueva pestaña)`,
       officialCardTitle: "CADIFE Tour Oficial",
       officialCardDescription:
         "Operamos como agencia de turismo formalmente registrada ante el Ministerio de Turismo de Brasil, cumpliendo las normas oficiales del sector.",
@@ -102,9 +106,12 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
           className="mt-20 border-t border-border/60 pt-12"
         >
           <Reveal variant="editorial" className="max-w-3xl">
+            <p className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
+              {institutional.differentialsEyebrow}
+            </p>
             <h2
               id="about-differentials-heading"
-              className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+              className="mt-3 font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
             >
               {institutional.differentialsTitle}
             </h2>
@@ -120,9 +127,16 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
         <WorkingModel locale={locale} />
 
         {/* Prova Social & Avaliações */}
-        <div id="depoimentos" className="mt-20 scroll-mt-24 border-t border-border/60 pt-16">
+        <section
+          id="depoimentos"
+          aria-labelledby="reviews-heading"
+          className="mt-20 scroll-mt-24 border-t border-border/60 pt-16"
+        >
           <div className="mb-10 max-w-3xl">
-            <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2
+              id="reviews-heading"
+              className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+            >
               {reviewsLabels[locale].title}
             </h2>
             <p className="mt-2 text-sm text-foreground-muted sm:text-base">
@@ -138,7 +152,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
             <p className="mt-8 text-center text-xs text-foreground-muted">
               {t.cadasturPendingNotice}
             </p>
-          ) : (
+          ) : cadasturLapsed ? null : (
             <Reveal>
               <article
                 aria-labelledby="cadife-official-heading"
@@ -185,6 +199,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
                         className="inline-flex items-center rounded py-1 text-sm font-semibold text-brand-accent-text underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus"
                       >
                         {t.cadasturVerifyLink}
+                        <span aria-hidden="true">&nbsp;→</span>
                       </a>
                     </div>
                   </div>
@@ -205,7 +220,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
               </article>
             </Reveal>
           )}
-        </div>
+        </section>
       </Container>
     </section>
   );

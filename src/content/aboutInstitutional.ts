@@ -107,6 +107,7 @@ export const aboutInstitutionalCopy: Record<Locale, InstitutionalCopy> = {
           "Acreditamos no poder das viagens de conectar pessoas, ampliar horizontes, transformar perspectivas e criar memórias.",
       },
     ],
+    differentialsEyebrow: "Cuidado em cada etapa",
     differentialsTitle: "Por que planejar sua viagem com a CADIFE Tour?",
     differentialsIntro:
       "Mais do que emitir passagens e reservas, entregamos segurança, curadoria e suporte em tempo real para momentos inesquecíveis.",
@@ -231,6 +232,7 @@ export const aboutInstitutionalCopy: Record<Locale, InstitutionalCopy> = {
           "We believe in the power of travel to connect people, broaden horizons, transform perspectives, and create memories.",
       },
     ],
+    differentialsEyebrow: "Care at every step",
     differentialsTitle: "Why plan your trip with CADIFE Tour?",
     differentialsIntro:
       "Beyond booking flights and hotels, we provide peace of mind, expert curation, and real-time support for unforgettable moments.",
@@ -355,6 +357,7 @@ export const aboutInstitutionalCopy: Record<Locale, InstitutionalCopy> = {
           "Creemos en el poder de los viajes para conectar personas, ampliar horizontes, transformar perspectivas y crear recuerdos.",
       },
     ],
+    differentialsEyebrow: "Cuidado en cada etapa",
     differentialsTitle: "¿Por qué planificar su viaje con CADIFE Tour?",
     differentialsIntro:
       "Más que emitir pasajes y hoteles, brindamos tranquilidad, curaduría experta y soporte en tiempo real.",

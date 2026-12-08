@@ -22,6 +22,9 @@ export const reviewsLabels = {
     next: "Próximas avaliações",
     anonymous: "Autor não identificado",
     noComment: "Avaliação sem comentário.",
+    readMore: "Ler mais",
+    readLess: "Ler menos",
+    reviewBy: (author: string) => `avaliação de ${author}`,
   },
   en: {
     title: "When you travel with us, you never travel alone.",
@@ -42,6 +45,9 @@ export const reviewsLabels = {
     next: "Next reviews",
     anonymous: "Unnamed author",
     noComment: "Rating without a comment.",
+    readMore: "Read more",
+    readLess: "Read less",
+    reviewBy: (author: string) => `review by ${author}`,
   },
   es: {
     title: "Quien viaja con nosotros, viaja acompañado.",
@@ -62,5 +68,8 @@ export const reviewsLabels = {
     next: "Reseñas siguientes",
     anonymous: "Autor no identificado",
     noComment: "Valoración sin comentario.",
+    readMore: "Leer más",
+    readLess: "Leer menos",
+    reviewBy: (author: string) => `reseña de ${author}`,
   },
 };

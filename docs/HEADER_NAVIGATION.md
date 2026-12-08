@@ -50,3 +50,23 @@ A varredura de geometria foi feita com Playwright (Chromium headless, script loc
 - Validado só em Chromium headless. Firefox, WebKit/Safari real, dispositivos físicos, zoom real (200–400%), DPR e leitores de tela **não foram testados**.
 - Contraste sobre os frames reais da Hero não foi medido.
 - Dobráveis: apenas viewport simulado.
+
+## Idioma inicial e persistência (RF-002, antecipado na #12)
+
+Fonte única: `LocaleProvider` (`src/core/i18n/LocaleContext.tsx`). Ordem de prioridade:
+
+1. escolha manual salva em `localStorage` (`cadife_locale`), se for `pt`, `en` ou `es`;
+2. primeira preferência suportada de `navigator.languages` (`es-AR` → `es`);
+3. `navigator.language`, se a lista estiver vazia;
+4. português.
+
+- Só a escolha feita no seletor é gravada, inclusive ao confirmar o idioma já ativo. A detecção
+  não é gravada e não dispara `language_change`.
+- Storage bloqueado: a detecção funciona e a escolha vale até o fim da visita.
+- O HTML do servidor continua em português (páginas estáticas, sem rotas por idioma). A troca
+  acontece após a hidratação; o bloco dinâmico de avaliações pode trocar até ~1,5 s depois.
+- Fora desta etapa: rotas por idioma, `hreflang`, metadados traduzidos (título da aba, descrição,
+  Open Graph), página 404 e rotas internas de demonstração.
+- Todo texto público deve vir do idioma ativo, inclusive rótulos acessíveis. O teste
+  `issue-12-global-i18n` verifica a página inteira.
+- A barra do Header tem `z-10` para o menu de idiomas abrir sobre o painel móvel.

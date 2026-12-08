@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, within } from "@testing-library/react";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import { aboutInstitutionalCopy } from "@/content/aboutInstitutional";
@@ -18,6 +18,9 @@ const OFFICIAL_MISSION =
 
 const OFFICIAL_VISION =
   "Ser reconhecida como referência em turismo personalizado e soluções de viagens para pessoas e empresas, conectando clientes ao mundo por meio da excelência, da inovação, da ética e do compromisso com experiências que geram valor e memórias duradouras.";
+
+// O card Cadastur some após o vencimento: fixa uma data dentro da validade.
+vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-08T12:00:00-03:00") });
 
 describe("Issue #39 — Seção Sobre Nós", () => {
   it("apresenta a história desde 2012 e a fundação da agência em 2020", () => {
@@ -228,6 +231,37 @@ describe("Issue #39 — Seção Sobre Nós", () => {
       within(section).getByRole("heading", { level: 3, name: "CADIFE Tour Oficial" })
     ).toBeInTheDocument();
   });
+
+  it.each([
+    ["pt", "Cuidado em cada etapa"],
+    ["en", "Care at every step"],
+    ["es", "Cuidado en cada etapa"],
+  ] as const)(
+    "%s: sobretítulo acima do título dos diferenciais, sem novo heading",
+    (locale, text) => {
+      const { container } = renderSection(locale);
+      const heading = getSection(container).querySelector("#about-differentials-heading")!;
+      const eyebrow = heading.previousElementSibling!;
+
+      expect(eyebrow.tagName).toBe("P");
+      expect(eyebrow).toHaveTextContent(text);
+      expect(heading).toHaveTextContent(aboutInstitutionalCopy[locale].differentialsTitle);
+    }
+  );
+
+  it.each(["pt", "en", "es"] as const)(
+    "%s: depoimentos é uma região nomeada e o link Cadastur começa pelo texto visível",
+    (locale) => {
+      const { container } = renderSection(locale);
+      const reviews = container.querySelector("#depoimentos")!;
+      expect(reviews.tagName).toBe("SECTION");
+      expect(reviews).toHaveAttribute("aria-labelledby", "reviews-heading");
+
+      const link = container.querySelector<HTMLAnchorElement>('a[href*="cadastur"]')!;
+      const visible = link.firstChild!.textContent!;
+      expect(link.getAttribute("aria-label")!.startsWith(visible)).toBe(true);
+    }
+  );
 
   it.each(["en", "es"] as const)("traduz o conteúdo institucional (%s)", (locale) => {
     const { container } = renderSection(locale);

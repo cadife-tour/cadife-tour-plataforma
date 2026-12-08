@@ -1,10 +1,13 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import { contactInfo, institutionalInfo } from "@/content/data";
 import { Footer } from "@/features/marketing/Footer/Footer";
 import { AboutAndTrustSection } from "@/features/marketing/AboutAndTrustSection/AboutAndTrustSection";
 import { CookiesPreferencesView } from "@/features/marketing/CookiesPreferences/CookiesPreferencesView";
+
+// O card Cadastur some após o vencimento: fixa uma data dentro da validade.
+vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-08T12:00:00-03:00") });
 
 describe("Issue #43 — Dados oficiais e legais centralizados", () => {
   it("centraliza os dados fiscais, contatos, Cadastur, redes e links legais em institutionalInfo e contactInfo", () => {
@@ -135,7 +138,7 @@ describe("Issue #43 — Dados oficiais e legais centralizados", () => {
     expect(screen.getByText(/40\.357\.012\/0001-92/)).toBeInTheDocument();
 
     const verifyLink = screen.getByRole("link", {
-      name: /consultar autenticidade do registro cadastur/i,
+      name: /consultar autenticidade no cadastur/i,
     });
     expect(verifyLink).toHaveAttribute("href", "https://cadastur.turismo.gov.br/hotsite/");
     expect(verifyLink).toHaveAttribute("target", "_blank");
