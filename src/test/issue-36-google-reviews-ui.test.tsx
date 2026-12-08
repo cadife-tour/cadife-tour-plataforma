@@ -8,6 +8,7 @@ import { AboutAndTrustSection } from "@/features/marketing/AboutAndTrustSection/
 import { reviewsLabels } from "@/features/reviews/labels";
 import { demoReviews } from "@/features/reviews/mock";
 import { ReviewsContent, ReviewsSkeleton } from "@/features/reviews/ReviewsContent";
+import { LanguageSelector } from "@/shared/ui/LanguageSelector/LanguageSelector";
 import type { ReviewsData } from "@/features/reviews/types";
 
 const SEE_ALL = "https://maps.google.com/maps?cid=13963826498376935666";
@@ -133,5 +134,32 @@ describe("seção de avaliações", () => {
     );
     expect(screen.getByText(reviewsLabels.pt.empty)).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent(reviewsLabels.pt.loading);
+  });
+});
+
+describe("Issue #12 — avaliações seguem o idioma global", () => {
+  it("detecta o navegador, acompanha o seletor e não altera o comentário", () => {
+    vi.spyOn(window.navigator, "languages", "get").mockReturnValue(["en-GB"]);
+    const comment = demoReviews.reviews[0]!.comment!;
+    render(
+      <LocaleProvider>
+        <LanguageSelector />
+        <ReviewsContent data={{ status: "ready", source: "demo", ...demoReviews }} />
+      </LocaleProvider>
+    );
+
+    expect(screen.getByRole("list", { name: reviewsLabels.en.listLabel })).toBeInTheDocument();
+    expect(screen.getByText("27 reviews")).toBeInTheDocument();
+    expect(screen.getByText("Mar 10, 2026")).toBeInTheDocument();
+    expect(screen.getByText(comment)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /selected language/i }));
+    fireEvent.click(screen.getByRole("option", { name: /Español/ }));
+
+    expect(screen.getByRole("list", { name: reviewsLabels.es.listLabel })).toBeInTheDocument();
+    expect(screen.getByText("27 reseñas")).toBeInTheDocument();
+    expect(screen.getByRole("img", { name: "Puntuación 4,3 de 5" })).toBeInTheDocument();
+    expect(screen.getByText(comment)).toBeInTheDocument();
+    localStorage.clear();
   });
 });
