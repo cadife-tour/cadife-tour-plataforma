@@ -31,7 +31,7 @@ export const cruzeiros: DestinationLandingContent = {
               "Cabines com varanda fazem diferença em travessias longas; categorias internas rendem mais em roteiros curtos com muitas escalas.",
           },
           {
-            title: "Época e clima",
+            title: "Janela de navegação",
             description:
               "Mar calmo, chuva e temperatura mudam bastante entre regiões. O período escolhido define conforto a bordo e opções de passeio.",
           },
@@ -107,7 +107,7 @@ export const cruzeiros: DestinationLandingContent = {
               "Balcony cabins make a difference on long crossings; interior categories pay off on short itineraries with many stops.",
           },
           {
-            title: "Season and weather",
+            title: "Sailing window",
             description:
               "Calm seas, rain and temperature vary widely between regions. The chosen period defines comfort on board and shore options.",
           },
@@ -183,7 +183,7 @@ export const cruzeiros: DestinationLandingContent = {
               "Los camarotes con balcón marcan diferencia en travesías largas; las categorías internas rinden más en rutas cortas con muchas escalas.",
           },
           {
-            title: "Época y clima",
+            title: "Ventana de navegación",
             description:
               "Mar calmo, lluvia y temperatura cambian mucho entre regiones. El período elegido define el confort a bordo y las opciones en tierra.",
           },

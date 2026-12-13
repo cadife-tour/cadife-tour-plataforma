@@ -86,6 +86,34 @@ describe("Landings de destino — cobertura de conteúdo (#48 / #53)", () => {
     }
   });
 
+  it("não repete títulos de experiência nem perguntas de FAQ entre destinos", () => {
+    for (const locale of locales) {
+      const highlights = new Map<string, string>();
+      const questions = new Map<string, string>();
+
+      for (const landing of destinationLandings) {
+        const copy = landing.copy[locale];
+
+        for (const item of copy.experiences.items) {
+          const previous = highlights.get(item.title);
+          expect(
+            previous,
+            `${locale}: "${item.title}" em ${landing.slug} e ${previous}`
+          ).toBeUndefined();
+          highlights.set(item.title, landing.slug);
+        }
+        for (const item of copy.faq.items) {
+          const previous = questions.get(item.question);
+          expect(
+            previous,
+            `${locale}: "${item.question}" em ${landing.slug} e ${previous}`
+          ).toBeUndefined();
+          questions.set(item.question, landing.slug);
+        }
+      }
+    }
+  });
+
   it("relaciona destinos existentes sem autoreferência", () => {
     const slugs = new Set(destinationPages.map((page) => page.slug));
 

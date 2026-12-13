@@ -63,9 +63,9 @@ export const italia: DestinationLandingContent = {
               "Sim. Em 8 a 10 dias as três cidades cabem com trem de alta velocidade, reservando ao menos três noites em Roma.",
           },
           {
-            question: "É preciso reservar ingressos com antecedência?",
+            question: "Vale reservar os Uffizi com antecedência?",
             answer:
-              "Para o Coliseu, os Uffizi e a Basílica de São Pedro, sim. A reserva antecipada evita filas e horários esgotados.",
+              "Sim. Uffizi, Coliseu e Basílica de São Pedro esgotam horários na alta temporada. Organizamos essas reservas junto com o roteiro.",
           },
           {
             question: "Vale a pena alugar carro na Toscana?",
@@ -139,9 +139,9 @@ export const italia: DestinationLandingContent = {
               "Yes. In eight to ten days the three cities fit with high-speed rail, keeping at least three nights in Rome.",
           },
           {
-            question: "Should tickets be booked ahead?",
+            question: "Is it worth booking the Uffizi in advance?",
             answer:
-              "For the Colosseum, the Uffizi and St Peter's Basilica, yes. Advance booking avoids queues and sold-out slots.",
+              "Yes. The Uffizi, the Colosseum and St Peter's Basilica run out of slots in high season. We handle those bookings with the itinerary.",
           },
           {
             question: "Is renting a car in Tuscany worth it?",
@@ -215,9 +215,9 @@ export const italia: DestinationLandingContent = {
               "Sí. En 8 a 10 días las tres ciudades caben con tren de alta velocidad, reservando al menos tres noches en Roma.",
           },
           {
-            question: "¿Hay que reservar entradas con antelación?",
+            question: "¿Conviene reservar los Uffizi con antelación?",
             answer:
-              "Para el Coliseo, los Uffizi y la Basílica de San Pedro, sí. La reserva anticipada evita filas y horarios agotados.",
+              "Sí. Los Uffizi, el Coliseo y la Basílica de San Pedro agotan horarios en temporada alta. Gestionamos esas reservas con el itinerario.",
           },
           {
             question: "¿Vale la pena alquilar auto en la Toscana?",
