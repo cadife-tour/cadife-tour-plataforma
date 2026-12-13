@@ -78,8 +78,9 @@ step`, ES `Cuidado en cada etapa`), título, introdução + `DifferentialCards` 
 
 ## Validade do Cadastur
 
-Os dados ficam em `institutionalInfo.cadastur` (`src/content/data.ts`). O registro atual vale até
-**30/01/2027**, inclusive, no fuso de Brasília (`src/content/cadastur.ts`). Depois disso, o card
+Os dados ficam em `institutionalInfo.cadastur` (`src/content/data.ts`). O registro vale de
+**30/01/2025** a **30/01/2027**, ambos inclusive, no fuso de Brasília (`src/content/cadastur.ts`;
+datas inexistentes ou intervalo invertido não comprovam validade). Fora dessa vigência, o card
 oficial e o selo são retirados **no navegador**, sem novo build. Nenhuma mensagem de renovação é
 exibida. O rodapé continua mostrando apenas o número, com o link de verificação.
 

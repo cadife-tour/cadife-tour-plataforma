@@ -44,7 +44,16 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
   const institutional = aboutInstitutionalCopy[locale];
   // Conferido no navegador: a página estática pode seguir no ar depois do vencimento.
   const [cadasturLapsed, setCadasturLapsed] = useState(false);
-  useEffect(() => setCadasturLapsed(!isCadasturValid(institutionalInfo.cadastur.validUntil)), []);
+  useEffect(
+    () =>
+      setCadasturLapsed(
+        !isCadasturValid(
+          institutionalInfo.cadastur.validFrom,
+          institutionalInfo.cadastur.validUntil
+        )
+      ),
+    []
+  );
 
   const labels = {
     pt: {
