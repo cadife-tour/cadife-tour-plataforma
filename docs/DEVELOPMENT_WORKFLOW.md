@@ -28,10 +28,14 @@ git checkout -b feature/issue-XX-descricao
 Depois de implementar:
 
 ```bash
-git add .
+git add <caminho/do/arquivo>   # um caminho por vez
 git commit
 git push -u origin feature/issue-XX-descricao
 ```
+
+Estágio é sempre explícito: não usar `git add .`, `git add -A` nem
+`git commit -a`. Commitar tudo de uma vez arrasta arquivo local, credencial ou
+rascunho para o histórico público.
 
 Abra uma Pull Request com `base: developer`.
 
