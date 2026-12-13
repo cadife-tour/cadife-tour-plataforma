@@ -90,4 +90,40 @@ describe("Idioma da landing é o da rota (#48)", () => {
 
     await waitFor(() => expect(screen.getByText("locale:en")).toBeInTheDocument());
   });
+
+  it("grava o idioma prefixado para a volta à home continuar nesse idioma", async () => {
+    pathname.mockReturnValue("/es/destinos/chile");
+
+    const first = render(
+      <LocaleProvider initialLocale="es" syncDocumentLanguage={false}>
+        <LocaleProbe />
+      </LocaleProvider>
+    );
+
+    await waitFor(() => expect(localStorage.getItem("cadife_locale")).toBe("es"));
+    first.unmount();
+
+    // Home não tem URL por idioma: a preferência gravada é o que mantém o ES.
+    pathname.mockReturnValue("/");
+    render(
+      <LocaleProvider>
+        <LocaleProbe />
+      </LocaleProvider>
+    );
+    await waitFor(() => expect(screen.getByText("locale:es")).toBeInTheDocument());
+  });
+
+  it("landing PT não sobrescreve a preferência salva do visitante", async () => {
+    pathname.mockReturnValue("/destinos/chile");
+    localStorage.setItem("cadife_locale", "en");
+
+    render(
+      <LocaleProvider>
+        <LocaleProbe />
+      </LocaleProvider>
+    );
+
+    expect(screen.getByText("locale:pt")).toBeInTheDocument();
+    expect(localStorage.getItem("cadife_locale")).toBe("en");
+  });
 });

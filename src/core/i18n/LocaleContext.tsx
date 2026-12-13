@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import type { Locale } from "@/content/types";
-import { destinationLocaleFromPath } from "@/core/routing/destinations";
+import { destinationLocaleFromPath, isPrefixedLocale } from "@/core/routing/destinations";
 
 interface LocaleContextValue {
   locale: Locale;
@@ -69,6 +69,17 @@ export const LocaleProvider: React.FC<LocaleProviderProps> = ({
 
     setLocaleState(readSavedLocale() ?? detectBrowserLocale());
   }, [initialLocale, persistPreference, routeLocale]);
+
+  // Quem chega por `/en` ou `/es` continua nesse idioma ao voltar para a home.
+  // Landing PT não grava nada: a preferência salva do visitante é preservada.
+  useEffect(() => {
+    if (!routeLocale || !persistPreference || !isPrefixedLocale(routeLocale)) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, routeLocale);
+    } catch {
+      // Storage bloqueado: o idioma da rota vale só para esta visita.
+    }
+  }, [routeLocale, persistPreference]);
 
   useEffect(() => {
     if (!syncDocumentLanguage) return;

@@ -4,6 +4,7 @@ import HomePage from "@/app/(site)/page";
 import type { Locale } from "@/content/types";
 import * as analytics from "@/core/analytics";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
+import { destinationPath } from "@/core/routing/destinations";
 import { Footer } from "@/features/marketing/Footer/Footer";
 import { Header } from "@/features/marketing/Header/Header";
 import { SkipToContent } from "@/shared/ui/SkipToContent/SkipToContent";
@@ -84,7 +85,7 @@ function expectWholeSiteIn(locale: Locale) {
   const links = screen.getByRole("navigation", { name: /^Destinos$|^Destinations$/ });
   expect(within(links).getByRole("link", { name: t.country })).toHaveAttribute(
     "href",
-    "/destinos/franca"
+    destinationPath("franca", locale)
   );
   expect(document.querySelector("#destinos")!.textContent).toContain(t.category);
 }
