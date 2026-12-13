@@ -28,12 +28,15 @@ troca de idioma no cliente.
    idioma criaria três páginas concorrentes pelo mesmo lugar e exigiria
    redirecionamento a cada publicação.
 7. **Aliases de raiz redirecionam 308** para a convenção: `/chile` →
-   `/destinos/chile`, e assim por diante. `brasil` não é alias porque a landing
-   publicada é a do Rio de Janeiro (`/destinos/rio-de-janeiro`).
-8. **Breadcrumb:** Início → Destinos → destino, com `BreadcrumbList` JSON-LD.
-9. **Sitemap:** toda variante de idioma publicada entra como `<url>` própria,
-   com o conjunto completo de `alternates`.
-10. **Página inexistente:** destino sem conteúdo nos três idiomas não é gerado
+   `/destinos/chile`, e assim por diante. `/brasil` é alias de país e leva à
+   landing publicada do Rio de Janeiro (`/destinos/rio-de-janeiro`).
+8. **Idioma da URL é autoridade.** Em qualquer landing, o idioma exibido e o
+   `lang` do documento seguem a rota, mesmo que exista preferência salva em
+   `localStorage`. A preferência só volta a valer fora das landings.
+9. **Breadcrumb:** Início → Destinos → destino, com `BreadcrumbList` JSON-LD.
+10. **Sitemap:** toda variante de idioma publicada entra como `<url>` própria,
+    com o conjunto completo de `alternates`.
+11. **Página inexistente:** destino sem conteúdo nos três idiomas não é gerado
     e responde 404; idioma fora de EN/ES também.
 
 ## Slugs oficiais
@@ -58,10 +61,17 @@ troca de idioma no cliente.
   superfície de SEO em expansão.
 - Traduzir segmentos de rota (`/es/destinos` permanece `destinos`).
 
+## Limitações conhecidas
+
+- O `BreadcrumbList` das landings EN/ES aponta o item pai para `/#destinos` e
+  para `/`, que são a home em português. É consequência de a home não ter URL
+  por idioma; quando a home for localizada, os pais do breadcrumb acompanham.
+- O segmento `destinos` não é traduzido.
+
 ## Consequências
 
 - `html lang` correto no servidor por rota (dois root layouts).
-- Troca de idioma em landing navega para a variante equivalente, em vez de só
-  trocar o texto mantendo a URL.
+- Preferência de idioma salva não sobrescreve o conteúdo de uma landing: a URL
+  decide o idioma, e a troca de idioma navega para a variante equivalente.
 - Novos destinos exigem slug estável antes da publicação; renomear depois exige
   redirecionamento permanente.

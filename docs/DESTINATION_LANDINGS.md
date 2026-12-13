@@ -62,7 +62,10 @@ o que sustenta a indexação; a prova social continua na home.
 - `hreflang` PT/EN/ES com `x-default` em PT;
 - sitemap com uma entrada por variante e `alternates` absolutos;
 - `html lang` definido no servidor (dois root layouts);
-- redirects 308 dos aliases antigos de raiz para `/destinos/<slug>`.
+- redirects 308 dos aliases antigos de raiz para `/destinos/<slug>`
+  (incluindo `/brasil` → `/destinos/rio-de-janeiro`);
+- idioma da rota é autoridade: preferência salva em `localStorage` não troca o
+  corpo da landing.
 
 ## Publicar um destino novo
 
@@ -79,5 +82,7 @@ o que sustenta a indexação; a prova social continua na home.
 
 - A homepage continua com troca de idioma no cliente; só as landings têm URL por
   idioma (ADR 0003).
+- O item pai do `BreadcrumbList` das landings EN/ES aponta para `/#destinos`, que
+  é a home em português.
 - O segmento `destinos` não é traduzido.
 - Novos destinos dependem de cena e mídia existentes na Hero configurável.
