@@ -9,6 +9,7 @@ import {
 } from "@/core/routing/destinations";
 import type { Locale } from "@/content/types";
 import { DestinationLanding } from "@/features/destinations/DestinationLanding/DestinationLanding";
+import { destinationStillImage } from "@/features/destinations/DestinationLanding/destinationMedia";
 
 interface PageProps {
   params: Promise<{ locale: string; destination: string }>;
@@ -36,8 +37,9 @@ function resolveDestination(destination: string, locale: string) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { destination, locale: rawLocale } = await params;
-  const { copy, locale } = resolveDestination(destination, rawLocale);
+  const { page, copy, locale } = resolveDestination(destination, rawLocale);
   const url = destinationPath(destination, locale);
+  const image = destinationStillImage(page.scene);
 
   return {
     title: copy.meta.title,
@@ -53,6 +55,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       siteName: "CADIFE Tour",
       locale: openGraphLocale[locale],
       type: "website",
+      images: [{ url: image, alt: copy.meta.title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: copy.meta.title,
+      description: copy.meta.description,
+      images: [image],
     },
   };
 }

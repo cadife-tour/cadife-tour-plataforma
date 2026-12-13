@@ -57,6 +57,16 @@ export function destinationSlugFromPath(pathname: string): string | null {
 }
 
 /**
+ * Idioma fixado pela rota de destino, ou `null` quando a rota não é landing.
+ *
+ * Numa landing o idioma do HTML é o da URL: preferência salva não pode trocar o
+ * corpo da página sem trocar o endereço.
+ */
+export function destinationLocaleFromPath(pathname: string): Locale | null {
+  return destinationSlugFromPath(pathname) ? localeFromPathname(pathname) : null;
+}
+
+/**
  * Base do breadcrumb. A homepage ainda é uma URL única com troca de idioma no
  * cliente, então não existe `/en` ou `/es`: localizar a home por rota é
  * follow-up registrado no ADR 0003.

@@ -126,12 +126,14 @@ describe("Landings de destino — rotas e idiomas (#49)", () => {
 
   it("redireciona aliases de raiz para a convenção /destinos", async () => {
     const redirects = (await nextConfig.redirects?.()) ?? [];
-    const sources = redirects.map((rule) => rule.source);
+    const bySource = new Map(redirects.map((rule) => [rule.source, rule.destination]));
 
-    expect(sources).toContain("/chile");
-    expect(sources).toContain("/resorts");
-    expect(sources).not.toContain("/rio-de-janeiro");
-    expect(redirects.find((rule) => rule.source === "/chile")?.destination).toBe("/destinos/chile");
+    expect(bySource.get("/chile")).toBe("/destinos/chile");
+    expect(bySource.get("/resorts")).toBe("/destinos/resorts");
+    expect(bySource.get("/rio-de-janeiro")).toBe("/destinos/rio-de-janeiro");
+    // `brasil` é alias de país e leva à landing publicada.
+    expect(bySource.get("/brasil")).toBe("/destinos/rio-de-janeiro");
+    expect(redirects).toHaveLength(destinationPages.length + 1);
     for (const rule of redirects) expect(rule.permanent).toBe(true);
   });
 });
@@ -159,6 +161,37 @@ describe("Landings de destino — metadata e SEO técnico (#52)", () => {
     expect(es.alternates?.canonical).toBe("/es/destinos/chile");
     expect(es.title).toBe(getDestinationLanding("chile")?.copy.es.meta.title);
     expect(en.title).not.toBe(es.title);
+  });
+
+  it("completa Open Graph e Twitter por destino e idioma", async () => {
+    const pt = await ptMetadata({ params: Promise.resolve({ destination: "peru" }) });
+    const en = await intlMetadata({
+      params: Promise.resolve({ locale: "en", destination: "peru" }),
+    });
+    const es = await intlMetadata({
+      params: Promise.resolve({ locale: "es", destination: "peru" }),
+    });
+    const copy = getDestinationLanding("peru")?.copy;
+    const still = "/assets/hero/destinations/peru-still.webp";
+
+    expect(pt.openGraph?.images).toEqual([{ url: still, alt: copy?.pt.meta.title }]);
+    expect(en.openGraph?.images).toEqual([{ url: still, alt: copy?.en.meta.title }]);
+    expect(es.openGraph?.images).toEqual([{ url: still, alt: copy?.es.meta.title }]);
+
+    for (const [metadata, locale] of [
+      [pt, "pt"],
+      [en, "en"],
+      [es, "es"],
+    ] as const) {
+      expect(metadata.twitter).toMatchObject({
+        card: "summary_large_image",
+        title: copy?.[locale].meta.title,
+        description: copy?.[locale].meta.description,
+        images: [still],
+      });
+    }
+
+    expect(en.twitter?.title).not.toBe(es.twitter?.title);
   });
 
   it("inclui as três variantes de idioma no sitemap", () => {

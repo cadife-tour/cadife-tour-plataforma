@@ -2,22 +2,28 @@ import type { NextConfig } from "next";
 import { destinationPages } from "./src/content/destinationPages";
 
 /**
- * Aliases de raiz que já circularam na proposta original (`/chile` em vez de
+ * Aliases de raiz que circularam na proposta original (`/chile` em vez de
  * `/destinos/chile`) redirecionam para a convenção aprovada no ADR 0003, para
  * que nenhuma URL duplicada concorra pelo mesmo conteúdo.
  *
- * `brasil` não entra: a landing publicada é a do Rio de Janeiro.
+ * `brasil` é alias de país: a landing publicada é a do Rio de Janeiro, com slug
+ * próprio (`/destinos/rio-de-janeiro`).
  */
-const destinationAliases = destinationPages
-  .map(({ slug }) => slug)
-  .filter((slug) => slug !== "rio-de-janeiro");
+const legacyCountryAliases: Record<string, string> = {
+  brasil: "rio-de-janeiro",
+};
+
+const aliasSources = [
+  ...destinationPages.map(({ slug }) => slug),
+  ...Object.keys(legacyCountryAliases),
+];
 
 const nextConfig: NextConfig = {
   devIndicators: false,
   async redirects() {
-    return destinationAliases.map((slug) => ({
-      source: `/${slug}`,
-      destination: `/destinos/${slug}`,
+    return aliasSources.map((alias) => ({
+      source: `/${alias}`,
+      destination: `/destinos/${legacyCountryAliases[alias] ?? alias}`,
       permanent: true,
     }));
   },
