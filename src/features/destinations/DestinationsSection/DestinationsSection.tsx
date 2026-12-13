@@ -42,7 +42,7 @@ export const DestinationsSection: React.FC = () => {
     },
     es: {
       badge: "Curaduría de Viajes",
-      title: "Destinos e Itinerarios Personalizados",
+      title: "Destinos y Itinerarios Personalizados",
       subtitle:
         "Desde el encanto europeo hasta glaciares imponentes y cruceros en alta mar. Elija su estilo y personalizamos cada detalle.",
       highlightsLabel: "Puntos Destacados:",
