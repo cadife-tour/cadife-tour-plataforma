@@ -81,3 +81,9 @@ Manual (Chromium headless, registrada na PR):
   verifica o contrato do CSS e a troca de modo.
 - O percurso de 260vh para três cards é uma decisão editorial; pode ser reduzido
   se a leitura em campo indicar navegação longa.
+
+## Atualização (#12)
+
+A seção ganhou o sobretítulo `Cuidado em cada etapa` acima do título. Copy dos cards e interação
+da PR #87 não mudaram. A interação foi revalidada em Chromium e WebKit, de 280×653 a 5120×2880.
+Firefox, dispositivo físico e leitor de tela seguem pendentes.

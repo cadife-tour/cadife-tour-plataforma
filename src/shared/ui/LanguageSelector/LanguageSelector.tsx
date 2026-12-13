@@ -95,15 +95,14 @@ export const LanguageSelector: React.FC<{
   const currentLanguage = languages.find((lang) => lang.code === locale) ?? languages[0]!;
 
   const handleSelect = (newLocale: Locale) => {
-    if (newLocale !== locale) {
-      if (trackChanges) {
-        trackEvent("language_change", {
-          from_locale: locale,
-          to_locale: newLocale,
-        });
-      }
-      setLocale(newLocale);
+    if (newLocale !== locale && trackChanges) {
+      trackEvent("language_change", {
+        from_locale: locale,
+        to_locale: newLocale,
+      });
     }
+    // Confirmar o idioma detectado também é escolha manual: precisa ser salvo.
+    setLocale(newLocale);
     setIsOpen(false);
     triggerRef.current?.focus();
   };

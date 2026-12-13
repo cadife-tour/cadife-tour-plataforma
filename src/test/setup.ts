@@ -18,6 +18,13 @@ afterAll(async () => {
 
 // Mock padrão seguro de matchMedia para ambiente jsdom de testes
 if (typeof window !== "undefined") {
+  // O LocaleProvider detecta o idioma do navegador e o jsdom anuncia en-US.
+  // A suíte simula um visitante brasileiro; testes de detecção sobrescrevem isto.
+  Object.defineProperty(window.navigator, "languages", {
+    configurable: true,
+    get: () => ["pt-BR"],
+  });
+
   if (!window.matchMedia) {
     Object.defineProperty(window, "matchMedia", {
       writable: true,

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import type { Locale } from "@/content/types";
+import { destinationLabels } from "@/content/destinationPages";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { Container } from "@/shared/ui/Container/Container";
 import gsap from "gsap";
@@ -45,42 +46,40 @@ const STATIC_NAV_LABELS: Record<
   },
 };
 
-const STATIC_DESTINATION_LABELS: Record<Locale, Record<string, string>> = {
+const EXPERIENCE_LABELS: Record<
+  Locale,
+  {
+    section: string;
+    track: string;
+    videoNav: string;
+    prevVideo: string;
+    nextVideo: string;
+    viewVideo: (name: string) => string;
+  }
+> = {
   pt: {
-    chile: "Chile",
-    argentina: "Argentina",
-    peru: "Peru",
-    cruzeiros: "Cruzeiros",
-    portugal: "Portugal",
-    espanha: "Espanha",
-    franca: "França",
-    italia: "Itália",
-    brasil: "Brasil",
-    resorts: "Resorts",
+    section: "Experiência de Viagem CADIFE Tour",
+    track: "Experiência de Viagem CADIFE Tour — Trilha Interativa",
+    videoNav: "Navegação da jornada de vídeos",
+    prevVideo: "Vídeo anterior",
+    nextVideo: "Próximo vídeo",
+    viewVideo: (name) => `Ver vídeo de ${name}`,
   },
   en: {
-    chile: "Chile",
-    argentina: "Argentina",
-    peru: "Peru",
-    cruzeiros: "Cruises",
-    portugal: "Portugal",
-    espanha: "Spain",
-    franca: "France",
-    italia: "Italy",
-    brasil: "Brazil",
-    resorts: "Resorts",
+    section: "CADIFE Tour travel experience",
+    track: "CADIFE Tour travel experience — interactive journey",
+    videoNav: "Video journey navigation",
+    prevVideo: "Previous video",
+    nextVideo: "Next video",
+    viewVideo: (name) => `Watch the ${name} video`,
   },
   es: {
-    chile: "Chile",
-    argentina: "Argentina",
-    peru: "Perú",
-    cruzeiros: "Cruceros",
-    portugal: "Portugal",
-    espanha: "España",
-    franca: "Francia",
-    italia: "Italia",
-    brasil: "Brasil",
-    resorts: "Resorts",
+    section: "Experiencia de viaje CADIFE Tour",
+    track: "Experiencia de viaje CADIFE Tour — recorrido interactivo",
+    videoNav: "Navegación del recorrido en video",
+    prevVideo: "Video anterior",
+    nextVideo: "Siguiente video",
+    viewVideo: (name) => `Ver video de ${name}`,
   },
 };
 
@@ -105,14 +104,14 @@ function StaticJourney({
 }: StaticJourneyProps) {
   const { locale } = useLocale();
   const navText = STATIC_NAV_LABELS[locale] ?? STATIC_NAV_LABELS.pt;
-  const destLabels = STATIC_DESTINATION_LABELS[locale] ?? STATIC_DESTINATION_LABELS.pt;
+  const destLabels = destinationLabels[locale];
   const destination = getDestinationConfig(targetDestination);
   const destinationStill = destination.media.stillImage || ASSET_MANIFEST.images.chileAndes;
 
   return (
     <section
       className="w-full border-b border-border"
-      aria-label="Experiência de Viagem CADIFE Tour"
+      aria-label={EXPERIENCE_LABELS[locale].section}
       data-testid="travel-experience-fallback"
     >
       {!continuation && (
@@ -267,6 +266,7 @@ function DestinationExperience({
   playlist?: readonly string[];
   playlistIndex?: number;
 }) {
+  const { locale } = useLocale();
   const destination = getDestinationConfig(targetDestination);
   const timing = getSceneTiming(destination.id);
   const [nearby, setNearby] = useState(!continuation);
@@ -492,7 +492,7 @@ function DestinationExperience({
             : "relative h-[var(--scene-mobile)] w-full border-b border-border md:h-[var(--scene-desktop)]"
       }
       style={sharedFrame || autoAdvance ? undefined : sceneHeight(destination.id, false, false)}
-      aria-label="Experiência de Viagem CADIFE Tour — Trilha Interativa"
+      aria-label={EXPERIENCE_LABELS[locale].track}
       data-testid="travel-experience-hero"
     >
       <div
@@ -551,7 +551,7 @@ function DestinationExperience({
 
         {autoAdvance && playlist && playlist.length > 1 && (
           <nav
-            aria-label="Navegação da jornada de vídeos"
+            aria-label={EXPERIENCE_LABELS[locale].videoNav}
             className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/20 bg-black/60 px-3.5 py-1.5 backdrop-blur-md sm:px-4 sm:py-2"
           >
             <button
@@ -559,7 +559,7 @@ function DestinationExperience({
               onClick={() =>
                 onSelectDestination?.((playlistIndex! - 1 + playlist.length) % playlist.length)
               }
-              aria-label="Vídeo anterior"
+              aria-label={EXPERIENCE_LABELS[locale].prevVideo}
               className="flex h-6 w-6 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/20 hover:text-white"
             >
               ‹
@@ -573,7 +573,9 @@ function DestinationExperience({
                     key={destId}
                     type="button"
                     onClick={() => onSelectDestination?.(idx)}
-                    aria-label={`Ver vídeo de ${destConf.country}`}
+                    aria-label={EXPERIENCE_LABELS[locale].viewVideo(
+                      destinationLabels[locale][destId] ?? destConf.country
+                    )}
                     aria-current={isActive ? "true" : undefined}
                     className={`rounded-full transition-all duration-reveal ease-standard motion-reduce:transition-none ${
                       isActive
@@ -587,7 +589,7 @@ function DestinationExperience({
             <button
               type="button"
               onClick={() => onSelectDestination?.((playlistIndex! + 1) % playlist.length)}
-              aria-label="Próximo vídeo"
+              aria-label={EXPERIENCE_LABELS[locale].nextVideo}
               className="flex h-6 w-6 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/20 hover:text-white"
             >
               ›

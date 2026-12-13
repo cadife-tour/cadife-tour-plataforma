@@ -5,6 +5,7 @@ import React from "react";
 import type { Locale } from "@/content/types";
 import { Container } from "@/shared/ui/Container/Container";
 import { Button } from "@/shared/ui/Button/Button";
+import { destinationLabels } from "@/content/destinationPages";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { WhatsAppCta } from "@/shared/ui/WhatsAppCta";
 import { getPhaseFromProgress } from "../timeline/timelineUtils";
@@ -127,7 +128,7 @@ export const TravelOverlay: React.FC<TravelOverlayProps> = ({
 
   const destinationAriaLabel =
     destinationConfig.id === "chile"
-      ? `${destContent.primaryCta}: ${destinationConfig.country} — WhatsApp (${t.newTab})`
+      ? `${destContent.primaryCta}: ${destinationLabels[locale][destinationConfig.id] ?? destinationConfig.country} — WhatsApp (${t.newTab})`
       : `${destContent.primaryCta} — WhatsApp (${t.newTab})`;
 
   return (

@@ -1,10 +1,13 @@
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import { institutionalInfo } from "@/content/data";
 import { AboutAndTrustSection } from "@/features/marketing/AboutAndTrustSection/AboutAndTrustSection";
+
+// O card Cadastur some após o vencimento: fixa uma data dentro da validade.
+vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-08T12:00:00-03:00") });
 
 describe("Issue #40 — Card CADIFE Tour Oficial e selo Cadastur", () => {
   it("mantém o asset oficial do selo Cadastur em public/assets/brand/selo-cadastur.webp", () => {

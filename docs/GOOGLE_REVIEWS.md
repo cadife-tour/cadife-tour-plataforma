@@ -74,7 +74,7 @@ apenas `GOOGLE_REVIEWS_MODE=mock` e `GOOGLE_REVIEWS_PUBLIC_DISPLAY_ENABLED=false
 
 ```bash
 git fetch origin
-git switch feature/issue-36-google-reviews   # ou: git switch -c feature/issue-36-google-reviews --track origin/feature/issue-36-google-reviews
+git switch developer && git pull --ff-only   # a #36 foi integrada pela PR #82
 npm ci
 npm run dev:mock
 ```
@@ -103,6 +103,29 @@ próprias. Também não use `live` com a exibição pública ligada.
 
 Ordenação: a requisição envia `orderBy=updateTime desc` (explícito, não depende do padrão da API).
 Sem filtro por nota; a média e o total vêm da API.
+
+## Interface (complementos da #12)
+
+- **Comentários longos:** 6 linhas, com "Ler mais"/"Ler menos" por card. O texto integral está
+  sempre no DOM; expandir um card não estica os demais. Nada é cortado nos dados.
+- **Avatar:** a inicial fica por baixo; se a foto falhar, a imagem é removida.
+- **Carrossel:** setas e parada de foco só existem quando há conteúdo para rolar.
+- **Sem JavaScript:** nas rotas dinâmicas, o esqueleto é ocultado e aparece o texto de fallback,
+  com os dois links oficiais.
+
+## Idioma das avaliações
+
+Rótulos, datas, números e acessibilidade seguem o idioma global do Header. **Os comentários não
+são traduzidos**: `reviews.list` (v4) não tem parâmetro de idioma, e o recurso `Review` não tem
+campo de idioma, original ou tradução
+([list](https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews/list),
+[Review](https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews)).
+O texto aparece como o Google o envia, inclusive quando já traz tradução embutida; esse formato não
+é documentado e não é interpretado pelo código.
+
+Alternativas, todas dependentes de decisão do proprietário (custo, termos e privacidade): Places
+API, que expõe `text` e `originalText` com `languageCode`, mas retorna no máximo 5 avaliações;
+ou um serviço de tradução, que exigiria avaliar a regra abaixo.
 
 ## Resultados observados (execução de preparação do review)
 
@@ -136,7 +159,9 @@ vez. Falha em uma página seguinte preserva as anteriores.
 ## Limitações e pendências para produção
 
 1. Confirmar com o Google as regras de republicação, atribuição, fotos e cache
-   ([políticas](https://developers.google.com/my-business/content/policies)).
+   ([políticas](https://developers.google.com/my-business/content/policies)). A política diz que o
+   conteúdo não pode ser armazenado além do permitido nem "manipulado ou agregado": confirmar que o
+   limite visual de 6 linhas, com texto integral acessível, é aceitável.
 2. Publicar o app OAuth em produção e definir credencial de longa duração.
 3. **Rotacionar as credenciais**: há uma exposição anterior de chave conhecida pelo proprietário.
 4. Definir cache permitido, limite de consultas e monitoramento. Hoje cada visita com exibição
@@ -156,4 +181,6 @@ vez. Falha em uma página seguinte preserva as anteriores.
 | Exibição pública de avaliações reais                             | Pendente de autorização do proprietário            |
 | Cache e quota definitivos                                        | Pendentes                                          |
 
-A Issue #36 permanece aberta até esses critérios de produção serem atendidos.
+A Issue #36 foi fechada no GitHub em 07/12/2026, com a infraestrutura integrada pela PR #82. **Os
+itens pendentes acima continuam válidos**: o fechamento não homologa nem autoriza a exibição
+pública de avaliações reais.

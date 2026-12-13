@@ -185,7 +185,8 @@ export const Header: React.FC = () => {
           isScrolled ? "opacity-100" : "opacity-0"
         }`}
       />
-      <div className="mx-auto w-full lg:w-[var(--header-desktop-width)]">
+      {/* z-10: o menu de idiomas abre sobre o painel móvel, que vem depois no DOM. */}
+      <div className="relative z-10 mx-auto w-full lg:w-[var(--header-desktop-width)]">
         <LiquidGlassSurface
           look={isScrolled ? glassPresets.navScrolled : glassPresets.nav}
           data-elevated={isScrolled}
