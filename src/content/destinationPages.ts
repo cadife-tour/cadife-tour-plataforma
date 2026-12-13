@@ -92,3 +92,13 @@ export const destinationPages = [
     name: "Resorts",
   },
 ];
+
+/** Rótulo do destino: idioma atual → português → nome canônico. Vazio/ausente aciona o próximo. */
+export function destinationLabel(
+  locale: Locale,
+  scene: string,
+  name: string,
+  labels: Record<Locale, Record<string, string | undefined>> = destinationLabels
+): string {
+  return [labels[locale]?.[scene], labels.pt?.[scene]].find((v) => v?.trim()) ?? name;
+}

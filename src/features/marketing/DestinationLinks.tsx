@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { destinationLabels, destinationPages } from "@/content/destinationPages";
+import { destinationLabel, destinationPages } from "@/content/destinationPages";
 import { useLocale } from "@/core/i18n/LocaleContext";
 
 const navLabels = { pt: "Destinos", en: "Destinations", es: "Destinos" };
@@ -15,7 +15,7 @@ export function DestinationLinks() {
       {destinationPages.map(({ slug, scene, name }) => (
         <Link key={slug} href={`/destinos/${slug}`} className="underline">
           {/* A página do Rio usa a cena "brasil", mas o link leva o nome da cidade. */}
-          {slug === "rio-de-janeiro" ? name : destinationLabels[locale][scene]}
+          {slug === "rio-de-janeiro" ? name : destinationLabel(locale, scene, name)}
         </Link>
       ))}
     </nav>
