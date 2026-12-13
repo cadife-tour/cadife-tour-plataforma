@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { destinationPages } from "@/content/destinationPages";
-import { LandingSections } from "@/features/marketing/LandingSections";
-import { GoogleReviewsSlot } from "@/features/reviews/GoogleReviewsSlot";
-import { TravelExperience } from "@/features/travel-experience/TravelExperience";
-import { getDestinationConfig } from "@/features/travel-experience/config/travelExperienceConfig";
+import { getDestinationCopy } from "@/content/destinations";
+import { destinationAlternates, destinationPath } from "@/core/routing/destinations";
+import { DestinationLanding } from "@/features/destinations/DestinationLanding/DestinationLanding";
 
 interface PageProps {
   params: Promise<{ destination: string }>;
@@ -14,44 +13,39 @@ export function generateStaticParams() {
   return destinationPages.map(({ slug }) => ({ destination: slug }));
 }
 
-async function resolveDestination({ params }: PageProps) {
-  const { destination } = await params;
-  const page = destinationPages.find(({ slug }) => slug === destination);
-  if (!page) notFound();
-  return { ...page, content: getDestinationConfig(page.scene).content };
+function resolveDestination(slug: string) {
+  const page = destinationPages.find((candidate) => candidate.slug === slug);
+  const copy = getDestinationCopy(slug, "pt");
+  if (!page || !copy) notFound();
+  return { page, copy };
 }
 
-export async function generateMetadata(props: PageProps): Promise<Metadata> {
-  const { slug, content } = await resolveDestination(props);
-  const title = slug === "rio-de-janeiro" ? "Viagem para o Rio de Janeiro" : content.pt.title;
-  const url = `/destinos/${slug}`;
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { destination } = await params;
+  const { copy } = resolveDestination(destination);
+  const url = destinationPath(destination, "pt");
+
   return {
-    title,
-    description: content.pt.subtitle,
-    alternates: { canonical: url },
-    openGraph: { title, description: content.pt.subtitle, url, siteName: "CADIFE Tour" },
+    title: copy.meta.title,
+    description: copy.meta.description,
+    alternates: {
+      canonical: url,
+      languages: destinationAlternates(destination),
+    },
+    openGraph: {
+      title: copy.meta.title,
+      description: copy.meta.description,
+      url,
+      siteName: "CADIFE Tour",
+      locale: "pt_BR",
+      type: "website",
+    },
   };
 }
 
-export default async function DestinationPage(props: PageProps) {
-  const { slug, scene, content } = await resolveDestination(props);
-  const isRio = slug === "rio-de-janeiro";
-  return (
-    <div className="flex flex-col">
-      <TravelExperience
-        mode="single"
-        targetDestination={scene}
-        introTitle={
-          isRio
-            ? {
-                pt: "Viagem para o Rio de Janeiro",
-                en: "Travel to Rio de Janeiro",
-                es: "Viaje a Río de Janeiro",
-              }
-            : { pt: content.pt.title, en: content.en.title, es: content.es.title }
-        }
-      />
-      <LandingSections reviews={<GoogleReviewsSlot />} />
-    </div>
-  );
+export default async function DestinationPage({ params }: PageProps) {
+  const { destination } = await params;
+  const { page } = resolveDestination(destination);
+
+  return <DestinationLanding slug={page.slug} locale="pt" />;
 }

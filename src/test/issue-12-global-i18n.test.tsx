@@ -1,6 +1,6 @@
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import HomePage from "@/app/page";
+import HomePage from "@/app/(site)/page";
 import type { Locale } from "@/content/types";
 import * as analytics from "@/core/analytics";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
