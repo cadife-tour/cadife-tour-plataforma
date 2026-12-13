@@ -65,7 +65,19 @@ o que sustenta a indexação; a prova social continua na home.
 - redirects 308 dos aliases antigos de raiz para `/destinos/<slug>`
   (incluindo `/brasil` → `/destinos/rio-de-janeiro`);
 - idioma da rota é autoridade: preferência salva em `localStorage` não troca o
-  corpo da landing.
+  corpo da landing;
+- abrir `/en` ou `/es` grava o idioma, para home, logo e breadcrumb continuarem
+  nesse idioma ao voltar;
+- links da home usam `destinationPath(slug, locale)`, então um visitante EN/ES
+  não cai em landing portuguesa.
+
+## Decisão de escopo — Brasil
+
+O card "Brasil" do épico #48 é publicado como a landing do Rio de Janeiro
+(`/destinos/rio-de-janeiro`). Não existe `/destinos/brasil` para não criar duas
+páginas concorrendo pela mesma intenção; `/brasil` redireciona 308 para o Rio.
+Se o produto pedir uma página de país no futuro, ela entra como novo slug, sem
+migração da URL atual.
 
 ## Publicar um destino novo
 
@@ -80,9 +92,9 @@ o que sustenta a indexação; a prova social continua na home.
 
 ## Limitações conhecidas
 
-- A homepage continua com troca de idioma no cliente; só as landings têm URL por
-  idioma (ADR 0003).
-- O item pai do `BreadcrumbList` das landings EN/ES aponta para `/#destinos`, que
-  é a home em português.
+- A homepage continua com troca de idioma no cliente e URL única; a volta para
+  ela respeita o idioma gravado ao abrir uma landing prefixada, mas a URL não
+  carrega o idioma.
+- O item pai do `BreadcrumbList` das landings EN/ES aponta para `/#destinos`.
 - O segmento `destinos` não é traduzido.
 - Novos destinos dependem de cena e mídia existentes na Hero configurável.

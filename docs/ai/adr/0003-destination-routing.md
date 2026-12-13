@@ -29,10 +29,14 @@ troca de idioma no cliente.
    redirecionamento a cada publicação.
 7. **Aliases de raiz redirecionam 308** para a convenção: `/chile` →
    `/destinos/chile`, e assim por diante. `/brasil` é alias de país e leva à
-   landing publicada do Rio de Janeiro (`/destinos/rio-de-janeiro`).
+   landing publicada do Rio de Janeiro (`/destinos/rio-de-janeiro`). Não existe
+   `/destinos/brasil`: a intenção "Brasil" é atendida pela página do Rio, e
+   duplicar as duas criaria páginas concorrentes pela mesma busca.
 8. **Idioma da URL é autoridade.** Em qualquer landing, o idioma exibido e o
    `lang` do documento seguem a rota, mesmo que exista preferência salva em
-   `localStorage`. A preferência só volta a valer fora das landings.
+   `localStorage`. Ao abrir uma landing prefixada (`/en`, `/es`), o idioma é
+   gravado como preferência, para que a volta à home continue nesse idioma;
+   landing PT não grava nada e preserva a escolha do visitante.
 9. **Breadcrumb:** Início → Destinos → destino, com `BreadcrumbList` JSON-LD.
 10. **Sitemap:** toda variante de idioma publicada entra como `<url>` própria,
     com o conjunto completo de `alternates`.
@@ -64,8 +68,8 @@ troca de idioma no cliente.
 ## Limitações conhecidas
 
 - O `BreadcrumbList` das landings EN/ES aponta o item pai para `/#destinos` e
-  para `/`, que são a home em português. É consequência de a home não ter URL
-  por idioma; quando a home for localizada, os pais do breadcrumb acompanham.
+  para `/`, que não carregam o idioma na URL. O conteúdo da home respeita a
+  preferência gravada ao abrir a landing prefixada, mas a URL continua única.
 - O segmento `destinos` não é traduzido.
 
 ## Consequências
