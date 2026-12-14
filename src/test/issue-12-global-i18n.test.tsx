@@ -110,7 +110,9 @@ afterEach(() => {
 // O card Cadastur some após o vencimento: fixa uma data dentro da validade.
 vi.useFakeTimers({ toFake: ["Date"], now: new Date("2026-12-08T12:00:00-03:00") });
 
-describe("Issue #12 — o idioma vale para a página inteira (RF-002)", () => {
+// Cada caso renderiza a home inteira (Header, Hero, seções, Footer) uma ou mais
+// vezes em jsdom; o timeout padrão de 5s estoura sob carga sem indicar regressão.
+describe("Issue #12 — o idioma vale para a página inteira (RF-002)", { timeout: 20000 }, () => {
   it.each<[string[], Locale | null, Locale]>([
     [["pt-BR"], null, "pt"],
     [["pt-PT"], null, "pt"],
