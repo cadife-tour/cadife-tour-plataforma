@@ -7,7 +7,7 @@ import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import { TravelExperience } from "@/features/travel-experience/TravelExperience";
 import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
 import { ASSET_MANIFEST } from "@/features/travel-experience/assets/assetManifest";
-import { generateMetadata, generateStaticParams } from "@/app/destinos/[destination]/page";
+import { generateMetadata, generateStaticParams } from "@/app/(site)/destinos/[destination]/page";
 
 vi.mock("@/features/visual-journey/hooks/useGpuCapability", () => ({ useGpuCapability: vi.fn() }));
 const capability = vi.mocked(useGpuCapability);

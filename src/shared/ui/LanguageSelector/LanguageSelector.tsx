@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from "react";
 import { useLocale } from "@/core/i18n/LocaleContext";
+import { destinationPath, destinationSlugFromPath } from "@/core/routing/destinations";
 import type { Locale } from "@/content/types";
 import { trackEvent } from "@/core/analytics";
 import { LiquidGlassSurface, glassPresets } from "@/shared/ui/LiquidGlass/LiquidGlassSurface";
@@ -105,6 +106,14 @@ export const LanguageSelector: React.FC<{
     setLocale(newLocale);
     setIsOpen(false);
     triggerRef.current?.focus();
+
+    // Landing de destino tem URL por idioma: trocar o idioma precisa levar à
+    // variante correta para não servir conteúdo EN numa rota declarada PT.
+    const slug = destinationSlugFromPath(window.location.pathname);
+    if (slug) {
+      const target = destinationPath(slug, newLocale);
+      if (target !== window.location.pathname) window.location.assign(target);
+    }
   };
 
   // Fecha o dropdown ao clicar fora, com Escape ou se a instância ficar oculta (troca de breakpoint)

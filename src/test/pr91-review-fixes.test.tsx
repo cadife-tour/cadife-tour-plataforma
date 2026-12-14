@@ -1,6 +1,7 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { destinationLabel, destinationPages } from "@/content/destinationPages";
+import { destinationPath } from "@/core/routing/destinations";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import { DestinationLinks } from "@/features/marketing/DestinationLinks";
 import { DestinationsSection } from "@/features/destinations/DestinationsSection/DestinationsSection";
@@ -36,17 +37,18 @@ describe("CR-04 — fallback dos rótulos de destinos", () => {
     expect(destinationLabel("en", "italia", "Itália", labels)).toBe("Itália");
     expect(destinationLabel("es", "naoexiste", "Canônico", labels)).toBe("Canônico");
   });
-  it("todos os links reais têm texto e o Rio mantém o nome da cidade", () => {
+  it("todos os links reais têm texto, respeitam o idioma e o Rio mantém o nome da cidade", () => {
     for (const locale of ["pt", "en", "es"] as const) {
       const { container } = inLocale(locale, <DestinationLinks />);
       const links = [...container.querySelectorAll("a")];
       expect(links.map((a) => a.getAttribute("href"))).toEqual(
-        destinationPages.map((p) => `/destinos/${p.slug}`)
+        destinationPages.map((p) => destinationPath(p.slug, locale))
       );
       links.forEach((a) => expect(a.textContent?.trim()).toBeTruthy());
-      expect(container.querySelector('a[href="/destinos/rio-de-janeiro"]')?.textContent).toBe(
-        "Rio de Janeiro"
-      );
+      expect(
+        container.querySelector(`a[href="${destinationPath("rio-de-janeiro", locale)}"]`)
+          ?.textContent
+      ).toBe("Rio de Janeiro");
       cleanup();
     }
   });

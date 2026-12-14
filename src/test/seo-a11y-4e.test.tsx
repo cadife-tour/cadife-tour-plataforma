@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { LocaleProvider, useLocale } from "@/core/i18n/LocaleContext";
-import { metadata } from "@/app/layout";
+import { metadata } from "@/app/(site)/layout";
 
 const LocaleConsumer = () => {
   const { locale, setLocale } = useLocale();
