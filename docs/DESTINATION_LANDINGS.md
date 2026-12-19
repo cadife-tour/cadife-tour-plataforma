@@ -6,20 +6,25 @@ publicar um destino novo.
 
 ## Estrutura publicada
 
-| Camada                     | Caminho                                                                     |
-| :------------------------- | :-------------------------------------------------------------------------- |
-| Rotas PT                   | `src/app/(site)/destinos/[destination]/page.tsx`                            |
-| Rotas EN/ES                | `src/app/(intl)/[locale]/destinos/[destination]/page`                       |
-| Template                   | `src/features/destinations/DestinationLanding/`                             |
-| Confiança                  | `src/features/destinations/DestinationLanding/DestinationTrustSection.tsx`  |
-| Apresentação institucional | `src/features/marketing/AboutAndTrustSection/InstitutionalPresentation.tsx` |
-| Diferenciais               | `src/features/marketing/AboutAndTrustSection/DifferentialCards.tsx`         |
-| Card Cadastur              | `src/features/marketing/AboutAndTrustSection/CadasturOfficialCard.tsx`      |
-| Conteúdo                   | `src/content/destinations/<slug>.ts`                                        |
-| Registro                   | `src/content/destinations/index.ts`                                         |
-| Schema                     | `src/content/destinations/types.ts`                                         |
-| Rótulos de UI              | `src/content/destinations/labels.ts`                                        |
-| Helpers                    | `src/core/routing/destinations.ts`                                          |
+| Camada              | Caminho                                                                  |
+| :------------------ | :----------------------------------------------------------------------- |
+| Rotas PT            | `src/app/(site)/destinos/[destination]/page.tsx`                         |
+| Rotas EN/ES         | `src/app/(intl)/[locale]/destinos/[destination]/page`                    |
+| Template            | `src/features/destinations/DestinationLanding/DestinationLanding.tsx`    |
+| Breadcrumb          | `src/features/destinations/DestinationLanding/DestinationBreadcrumb.tsx` |
+| Blocos exclusivos   | `src/features/destinations/DestinationLanding/DestinationSections.tsx`   |
+| Sobre Nós/confiança | `src/features/marketing/AboutAndTrustSection/AboutAndTrustSection.tsx`   |
+| Diferenciais        | `src/features/marketing/AboutAndTrustSection/DifferentialCards.tsx`      |
+| Card Cadastur       | `src/features/marketing/AboutAndTrustSection/CadasturOfficialCard.tsx`   |
+| FAQ + Contato       | `src/features/marketing/FaqAndCtaSection/FaqAndCtaSection.tsx`           |
+| Contato             | `src/features/marketing/ContactSection/ContactSection.tsx`               |
+| Links de destino    | `src/features/destinations/DestinationLink.tsx`                          |
+| Metadata            | `src/features/destinations/destinationMetadata.ts`                       |
+| Conteúdo            | `src/content/destinations/<slug>.ts`                                     |
+| Registro            | `src/content/destinations/index.ts`                                      |
+| Schema              | `src/content/destinations/types.ts`                                      |
+| Rótulos de UI       | `src/content/destinations/labels.ts`                                     |
+| Helpers             | `src/core/routing/destinations.ts`                                       |
 
 ## Modelo de conteúdo
 
@@ -52,22 +57,30 @@ A landing renderiza, nesta ordem:
 3. introdução exclusiva;
 4. experiências;
 5. informações práticas (melhor época e perfil);
-6. bloco de confiança comercial (`#agencia`), antes do FAQ:
-   - apresentação institucional compacta;
-   - cards de diferenciais em modo compacto e estático;
+6. módulo Sobre Nós/confiança completo (`#agencia`), exatamente o mesmo
+   `AboutAndTrustSection` da home:
+   - apresentação institucional, história, linha do tempo e origem do nome;
+   - missão, visão, valores e modelo de trabalho;
+   - cards de diferenciais completos, com o mesmo palco sticky da home;
    - avaliações do Google com os dois CTAs oficiais;
    - card CADIFE Tour Oficial e selo Cadastur;
-7. perguntas frequentes em `<details>` (funciona sem JavaScript);
-8. CTA contextual de WhatsApp;
-9. destinos relacionados.
+7. módulo FAQ + Contato completo (`#faq` e `#contato`), exatamente o mesmo
+   `FaqAndCtaSection`/`ContactSection` da home, com as perguntas e o CTA do
+   destino injetados via props;
+8. destinos relacionados com o link compartilhado de destinos.
 
-O bloco de confiança reutiliza os componentes da home sem replicar história,
-linha do tempo, origem do nome, valores institucionais, modelo de trabalho, FAQ
-ou CTA da homepage. A apresentação institucional usa a copy aprovada (#39), os
-cards usam a copy aprovada (#37) e o card Cadastur preserva as regras de
-validade e o selo oficial (#40), agora extraído para `CadasturOfficialCard`.
-No caso dos diferenciais, o modo compacto dispensa o palco sticky de 260vh e
-mantém a lista estática em grade, sem depender de JavaScript.
+A landing não reimplementa nenhum módulo institucional da home: ela importa
+`AboutAndTrustSection` e `FaqAndCtaSection` (que por sua vez compõem
+`InstitutionalIdentity`, `InstitutionalValues`, `WorkingModel`,
+`DifferentialCards`, `GoogleReviewsSlot`, `ReviewsActions`,
+`CadasturOfficialCard` e `ContactSection`). Alterar qualquer um desses
+componentes no marketing se reflete nas 30 variantes de destino. Somente o
+conteúdo exclusivo (introdução, experiências, práticas, FAQ, CTA e destinos
+relacionados) entra por props e permanece em `DestinationSections.tsx`.
+
+Os IDs de âncora (`#agencia`, `#depoimentos`, `#faq`, `#contato`) são os mesmos
+da home, então Header, Footer e analytics (`faq_toggle`, `whatsapp_conversion`)
+seguem o mesmo contrato nas duas superfícies.
 
 As avaliações recebem o `locale` da rota, inclusive no HTML do servidor de
 `/en` e `/es`, e os CTAs oficiais vêm de `ReviewsActions`. Com a configuração

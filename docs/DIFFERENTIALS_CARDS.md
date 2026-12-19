@@ -15,12 +15,11 @@ PT/EN/ES ficam em `agencyValues` (`src/content/data.ts`).
 
 ## Uso nas landings de destino
 
-O componente aceita `locale` explícito e `compact`. As landings de destino usam
-`<DifferentialCards locale={locale} compact />`: o modo compacto não ativa o
-palco sticky, dispensa `data-enhanced` e mantém a lista estática em grade
-(`grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr))`), sem
-os 260vh de rolagem da home. A home continua usando o componente sem props, com
-o comportamento e a validação da #37 preservados.
+As landings de destino usam o mesmo `DifferentialCards` da home, sem variante
+compacta e com o mesmo palco sticky/progressive enhancement. A única prop
+adicional é `locale`, quando o componente é renderizado com o idioma explícito
+da rota. Assim qualquer ajuste nos cards ou na interação altera home e landings
+no mesmo lugar.
 
 ## Progressive enhancement
 
@@ -73,8 +72,8 @@ Automatizada (`src/test/issue-37-differentials.test.tsx`):
 - ativação do palco somente com o media query completo;
 - remoção do palco e limpeza dos offsets na mudança de viewport;
 - contrato do CSS (media query, seletor `data-enhanced`, alturas e transforms);
-- modo compacto das landings: `data-compact="true"` sem ativar `data-enhanced`
-  mesmo com o media query correspondente (`destination-trust-50`).
+- landings de destino usando o mesmo modo completo (`data-enhanced="true"` com
+  o media query correspondente, sem variante compacta) em `destination-trust-50`.
 
 Manual (Chromium headless, registrada na PR):
 

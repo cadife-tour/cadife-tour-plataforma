@@ -15,8 +15,6 @@ const listLabels = {
 export interface DifferentialCardsProps {
   /** Idioma da rota, quando o componente é usado fora do provider da home. */
   locale?: Locale;
-  /** Dispensa o palco sticky e mantém a leitura estática em grade compacta. */
-  compact?: boolean;
 }
 
 /**
@@ -27,10 +25,7 @@ export interface DifferentialCardsProps {
  * `prefers-reduced-motion`. O JS apenas calcula o progresso do scroll e atualiza
  * `--offset`; não há GSAP, pin de ScrollTrigger ou sequestro de scroll.
  */
-export const DifferentialCards: React.FC<DifferentialCardsProps> = ({
-  locale: explicitLocale,
-  compact = false,
-}) => {
+export const DifferentialCards: React.FC<DifferentialCardsProps> = ({ locale: explicitLocale }) => {
   const { locale: contextLocale } = useLocale();
   const locale = explicitLocale ?? contextLocale;
   const listLabel = listLabels[locale] || listLabels.pt;
@@ -40,7 +35,7 @@ export const DifferentialCards: React.FC<DifferentialCardsProps> = ({
   useEffect(() => {
     const track = trackRef.current;
     const stage = stageRef.current;
-    if (!track || !stage || compact) return;
+    if (!track || !stage) return;
 
     const media = window.matchMedia(
       "(min-width: 1024px) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)"
@@ -115,13 +110,12 @@ export const DifferentialCards: React.FC<DifferentialCardsProps> = ({
       delete track.dataset.enhanced;
       clearOffsets();
     };
-  }, [compact]);
+  }, []);
 
   return (
     <div
       ref={trackRef}
       className={styles.track}
-      data-compact={compact ? "true" : undefined}
       style={{ "--cards": agencyValues.length } as React.CSSProperties}
     >
       <ul ref={stageRef} aria-label={listLabel} className={styles.stage}>

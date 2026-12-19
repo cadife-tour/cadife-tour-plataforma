@@ -36,13 +36,16 @@ segue priorizando a subseção menor.
 
 ## Uso nas landings de destino
 
-As landings `/destinos/<slug>` (PT/EN/ES) usam `DestinationTrustSection` para
-um bloco compacto de confiança, sem replicar a seção completa nem a FAQ/CTA da
-home. A composição reutiliza `InstitutionalPresentation`, `DifferentialCards`
-(modo `compact`), `GoogleReviewsSlot` + `ReviewsActions` e
-`CadasturOfficialCard`, sempre com o `locale` da rota (inclusive no HTML do
-servidor). O idioma da rota é autoridade; a preferência salva no navegador não
-troca o conteúdo do bloco.
+As landings `/destinos/<slug>` (PT/EN/ES) renderizam a mesma seção completa
+`AboutAndTrustSection` da home, apenas com `locale` explícito da rota e o
+`GoogleReviewsSlot` recebendo esse mesmo locale. Isso inclui apresentação,
+história, linha do tempo, origem do nome, missão, visão, valores, diferenciais
+com o palco sticky da home, modelo de trabalho, avaliações e card Cadastur, sem
+uma composição compacta paralela. Alterações em qualquer subcomponente
+(`InstitutionalPresentation`, `InstitutionalIdentity`, `InstitutionalValues`,
+`WorkingModel`, `DifferentialCards`, `CadasturOfficialCard`) propagam para a
+home e para as landings. O idioma da rota é autoridade; a preferência salva no
+navegador não troca o conteúdo do bloco.
 
 ## Conteúdo e status de validação
 
@@ -136,8 +139,9 @@ das landings de destino, que usa o mesmo `CadasturOfficialCard` extraído.
 - redação oficial de missão e visão;
 - depoimentos e card CADIFE Tour Oficial;
 - versões EN/ES de história, missão, visão, valores e forma de trabalhar;
-- bloco compacto das landings com apresentação, diferenciais, avaliações/CTAs
-  e card Cadastur nos três idiomas, sem repetir o H1.
+- landings reutilizando a seção completa compartilhada (apresentação, história,
+  valores, diferenciais, modelo de trabalho, avaliações/CTAs e card Cadastur)
+  nos três idiomas, com locale explícito e sem repetir o H1.
 
 ## Limitações
 

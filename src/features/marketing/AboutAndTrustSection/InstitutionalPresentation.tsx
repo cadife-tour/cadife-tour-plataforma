@@ -11,9 +11,8 @@ export interface InstitutionalPresentationProps {
 /**
  * Apresentação institucional (Issue #39) reutilizável.
  *
- * Na home faz parte de `InstitutionalIdentity`; nas landings de destino entra na
- * composição compacta de confiança, sem história, linha do tempo, valores ou
- * modelo de trabalho completos.
+ * Faz parte de `InstitutionalIdentity`, usado tanto na home quanto nas landings
+ * de destino pela mesma composição completa de `AboutAndTrustSection`.
  */
 export function InstitutionalPresentation({
   locale,

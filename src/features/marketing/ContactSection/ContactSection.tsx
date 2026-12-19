@@ -3,13 +3,14 @@
 import React from "react";
 import Image from "next/image";
 import { Container } from "@/shared/ui/Container/Container";
-import { WhatsAppCta } from "@/shared/ui/WhatsAppCta";
+import { WhatsAppCta, type WhatsAppCtaProps } from "@/shared/ui/WhatsAppCta";
 import { contactInfo, institutionalInfo } from "@/content/data";
+import type { Locale } from "@/content/types";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { isWhatsAppConfigured } from "@/shared/utils/whatsapp";
 import { Reveal } from "@/shared/motion";
 import { SocialIcon } from "@/shared/ui/SocialIcon";
-import { contactCopy } from "./content";
+import { contactCopy, type ContactCopy } from "./content";
 
 /**
  * Background: still oficial já usado pela Hero (public/assets/hero/andes-still.webp), reutilizado
@@ -18,16 +19,58 @@ import { contactCopy } from "./content";
  */
 export const CONTACT_BACKGROUND_SRC = "/assets/hero/andes-still.webp";
 
+/** Textos sobrescrevíveis sem alterar a estrutura nem os canais oficiais da seção. */
+export type ContactCopyOverride = Partial<
+  Pick<
+    ContactCopy,
+    | "eyebrow"
+    | "title"
+    | "subtitle"
+    | "subtitleFallback"
+    | "cta"
+    | "ctaAria"
+    | "humanMessage"
+    | "channelsTitle"
+    | "emailLabel"
+    | "emailCta"
+    | "emailSubject"
+    | "socialTitle"
+  >
+>;
+
+/** Contexto opcional do CTA principal (ex.: landing de destino com mensagem contextual). */
+export interface ContactSectionCtaOverride {
+  source?: string;
+  destination?: string;
+  destinationTitle?: string;
+  context?: WhatsAppCtaProps["context"];
+  /** Quando omitido com override ativo, o WhatsAppCta gera o rótulo acessível contextual. */
+  ariaLabel?: string;
+}
+
 export interface ContactSectionProps {
   /** Número customizado para teste ou sobrescrita do canal de atendimento */
   phoneNumber?: string | null;
+  /** Idioma explícito da rota; sem ele, segue o seletor global. */
+  locale?: Locale;
+  /** Textos específicos da página (ex.: CTA do destino); o restante segue a copy oficial. */
+  content?: ContactCopyOverride;
+  /** CTA contextual; por padrão mantém `source="faq_banner"` da home. */
+  cta?: ContactSectionCtaOverride;
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = ({ phoneNumber }) => {
-  const { locale } = useLocale();
-  const t = contactCopy[locale] || contactCopy.pt;
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  phoneNumber,
+  locale: explicitLocale,
+  content,
+  cta,
+}) => {
+  const { locale: contextLocale } = useLocale();
+  const locale = explicitLocale ?? contextLocale;
+  const t = { ...(contactCopy[locale] || contactCopy.pt), ...content };
   const isAvailable = isWhatsAppConfigured(phoneNumber);
   const email = contactInfo.email;
+  const ctaAria = cta ? cta.ariaLabel : t.ctaAria;
   const focus =
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
@@ -69,11 +112,15 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ phoneNumber }) =
           <div className="mt-10 flex flex-col items-center gap-4">
             {isAvailable ? (
               <WhatsAppCta
-                source="faq_banner"
+                source={cta?.source ?? "faq_banner"}
+                destination={cta?.destination}
+                destinationTitle={cta?.destinationTitle}
+                context={cta?.context}
+                locale={explicitLocale}
                 size="lg"
                 variant="primary"
                 phoneNumber={phoneNumber}
-                aria-label={t.ctaAria}
+                aria-label={ctaAria}
               >
                 {t.cta}
               </WhatsAppCta>

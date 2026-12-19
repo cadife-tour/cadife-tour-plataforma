@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import type { Locale } from "@/content/types";
 import { Container } from "@/shared/ui/Container/Container";
 import { aboutInstitutionalCopy } from "@/content/aboutInstitutional";
 import { useLocale } from "@/core/i18n/LocaleContext";
@@ -17,12 +18,16 @@ import { reviewsLabels } from "@/features/reviews/labels";
 interface AboutAndTrustSectionProps {
   /** Conteúdo das avaliações resolvido no servidor; sem ele, exibe o fallback. */
   reviews?: React.ReactNode;
+  /** Idioma explícito da rota (landings); na home, segue o seletor global. */
+  locale?: Locale;
 }
 
 export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
-  reviews = <ReviewsContent data={{ status: "unavailable" }} />,
+  reviews,
+  locale: explicitLocale,
 }) => {
-  const { locale } = useLocale();
+  const { locale: contextLocale } = useLocale();
+  const locale = explicitLocale ?? contextLocale;
   const institutional = aboutInstitutionalCopy[locale];
 
   return (
@@ -55,7 +60,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
             </p>
           </Reveal>
           <div className="mt-8">
-            <DifferentialCards />
+            <DifferentialCards locale={locale} />
           </div>
         </section>
 
@@ -79,7 +84,7 @@ export const AboutAndTrustSection: React.FC<AboutAndTrustSectionProps> = ({
             </p>
           </div>
 
-          {reviews}
+          {reviews ?? <ReviewsContent data={{ status: "unavailable" }} locale={explicitLocale} />}
           <ReviewsActions locale={locale} />
 
           {/* Registro Oficial & Conformidade CADASTUR */}

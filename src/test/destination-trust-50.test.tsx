@@ -1,16 +1,19 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import type { Locale } from "@/content/types";
 import { aboutInstitutionalCopy } from "@/content/aboutInstitutional";
 import { institutionalInfo } from "@/content/data";
+import { getDestinationLanding } from "@/content/destinations";
+import { destinationUiLabels } from "@/content/destinations/labels";
 import { reviewsLabels } from "@/features/reviews/labels";
 import { demoReviews } from "@/features/reviews/mock";
 import { ReviewsContent } from "@/features/reviews/ReviewsContent";
 import type { ReviewsData } from "@/features/reviews/types";
-import { DestinationTrustSection } from "@/features/destinations/DestinationLanding/DestinationTrustSection";
+import { AboutAndTrustSection } from "@/features/marketing/AboutAndTrustSection/AboutAndTrustSection";
 import { DestinationLanding } from "@/features/destinations/DestinationLanding/DestinationLanding";
+import * as analytics from "@/core/analytics";
 import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
 
 vi.mock("@/features/visual-journey/hooks/useGpuCapability", () => ({
@@ -45,34 +48,52 @@ beforeEach(() => {
   });
 });
 
-describe("Bloco de confiança das landings de destino (#48 / #50)", () => {
+afterEach(() => vi.restoreAllMocks());
+
+function renderLanding(locale: Locale) {
+  return render(
+    <LocaleProvider initialLocale={locale}>
+      <DestinationLanding slug="chile" locale={locale} />
+    </LocaleProvider>
+  );
+}
+
+describe("Módulos compartilhados das landings de destino (#48 / #50)", () => {
   it.each(["pt", "en", "es"] as const)(
-    "%s: reutiliza apresentação institucional, diferenciais, avaliações/CTAs e card Cadastur",
+    "%s: usa a seção Sobre Nós/confiança completa e idêntica à da home",
     (locale) => {
-      const { container } = render(
-        <LocaleProvider initialLocale={locale}>
-          <DestinationTrustSection locale={locale} />
-        </LocaleProvider>
-      );
+      const { container } = renderLanding(locale);
       const institutional = aboutInstitutionalCopy[locale];
       const section = container.querySelector("#agencia") as HTMLElement;
 
       expect(section).toBeInTheDocument();
-      expect(section).toHaveAttribute("aria-labelledby", "destination-institutional-heading");
+      expect(section).toHaveAttribute("aria-labelledby", "about-institutional-heading");
       expect(
         within(section).getByRole("heading", { level: 2, name: institutional.title })
       ).toBeInTheDocument();
+
       for (const paragraph of institutional.intro) {
         expect(section.textContent).toContain(paragraph);
       }
-
+      for (const paragraph of institutional.history) {
+        expect(section.textContent).toContain(paragraph);
+      }
+      for (const paragraph of institutional.independence) {
+        expect(section.textContent).toContain(paragraph);
+      }
+      expect(section.textContent).toContain(institutional.mission);
+      expect(section.textContent).toContain(institutional.vision);
       expect(
-        within(section).getByRole("heading", {
-          level: 2,
-          name: institutional.differentialsTitle,
-        })
+        within(section).getByRole("heading", { level: 2, name: institutional.valuesTitle })
+      ).toBeInTheDocument();
+      expect(
+        within(section).getByRole("heading", { level: 2, name: institutional.workingTitle })
+      ).toBeInTheDocument();
+      expect(
+        within(section).getByRole("heading", { level: 2, name: institutional.differentialsTitle })
       ).toBeInTheDocument();
       expect(section.textContent).toContain(institutional.differentialsIntro);
+
       const differentials = within(section).getByRole("list", {
         name: differentialsLabel[locale],
       });
@@ -106,7 +127,22 @@ describe("Bloco de confiança das landings de destino (#48 / #50)", () => {
     }
   );
 
-  it("mantém a lista de diferenciais estática no modo compacto", () => {
+  it("mantém o locale explícito na seção compartilhada, mesmo sob provider em PT", () => {
+    const { container } = render(
+      <LocaleProvider initialLocale="pt">
+        <AboutAndTrustSection locale="en" />
+      </LocaleProvider>
+    );
+
+    expect(container.querySelector("#agencia")?.textContent).toContain(
+      aboutInstitutionalCopy.en.title
+    );
+    expect(container.querySelector("#agencia")?.textContent).not.toContain(
+      aboutInstitutionalCopy.pt.title
+    );
+  });
+
+  it("mantém a lista de diferenciais no comportamento completo da home (palco sticky)", () => {
     vi.spyOn(window, "matchMedia").mockReturnValue({
       matches: true,
       media: "",
@@ -118,38 +154,73 @@ describe("Bloco de confiança das landings de destino (#48 / #50)", () => {
       dispatchEvent: vi.fn(),
     } as unknown as MediaQueryList);
 
-    render(
-      <LocaleProvider initialLocale="pt">
-        <DestinationTrustSection locale="pt" />
-      </LocaleProvider>
-    );
+    renderLanding("pt");
 
     const list = screen.getByRole("list", { name: differentialsLabel.pt });
     const track = list.parentElement as HTMLElement;
-    expect(track).toHaveAttribute("data-compact", "true");
-    expect(track).not.toHaveAttribute("data-enhanced");
+    expect(track).toHaveAttribute("data-enhanced", "true");
+    expect(track).not.toHaveAttribute("data-compact");
   });
 
-  it("integra o bloco na landing antes do FAQ, com um único H1", () => {
-    const { container } = render(
-      <LocaleProvider initialLocale="pt">
-        <DestinationLanding slug="chile" locale="pt" />
-      </LocaleProvider>
-    );
+  it("integra Sobre Nós, FAQ e Contato compartilhados na ordem da home", () => {
+    const copy = getDestinationLanding("chile")?.copy.pt;
+    const labels = destinationUiLabels.pt;
+    const { container } = renderLanding("pt");
 
     expect(container.querySelectorAll("h1")).toHaveLength(1);
     expect(container.querySelectorAll("#agencia")).toHaveLength(1);
     expect(container.querySelectorAll("#depoimentos")).toHaveLength(1);
+    expect(container.querySelectorAll("#faq")).toHaveLength(1);
+    expect(container.querySelectorAll("#contato")).toHaveLength(1);
+    expect(container.querySelector("#duvidas")).toBeNull();
 
     const trust = container.querySelector("#agencia") as HTMLElement;
-    const faq = container.querySelector("#duvidas") as HTMLElement;
+    const faq = container.querySelector("#faq") as HTMLElement;
+    const contact = container.querySelector("#contato") as HTMLElement;
     expect(trust.compareDocumentPosition(faq) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(faq.compareDocumentPosition(contact) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
     expect(
       within(trust).getByRole("heading", { level: 2, name: aboutInstitutionalCopy.pt.title })
     ).toBeInTheDocument();
     expect(
       within(trust).getByRole("heading", { level: 2, name: reviewsLabels.pt.title })
     ).toBeInTheDocument();
+
+    expect(within(faq).getByText(labels.faqEyebrow)).toBeInTheDocument();
+    expect(
+      within(faq).getByRole("heading", { level: 2, name: copy?.faq.title })
+    ).toBeInTheDocument();
+    expect(within(faq).getByText(labels.faqSubtitle)).toBeInTheDocument();
+    for (const item of copy?.faq.items ?? []) {
+      expect(within(faq).getByText(item.question)).toBeInTheDocument();
+    }
+
+    expect(
+      within(contact).getByRole("heading", { level: 2, name: copy?.cta.title })
+    ).toBeInTheDocument();
+    expect(within(contact).getByText(copy?.cta.description ?? "")).toBeInTheDocument();
+    expect(within(contact).getByText(labels.contactNote)).toBeInTheDocument();
+    expect(within(contact).getByText(copy?.cta.label ?? "")).toBeInTheDocument();
+    expect(
+      within(contact).getByRole("link", { name: /Conversar sobre Chile no WhatsApp/i })
+    ).toBeInTheDocument();
+    expect(
+      Array.from(container.querySelectorAll("section[id]")).map((section) => section.id)
+    ).toEqual(expect.arrayContaining(["experiencias", "agencia", "faq", "contato"]));
+  });
+
+  it("mantém o evento faq_toggle no FAQ compartilhado da landing", () => {
+    const track = vi.spyOn(analytics, "trackEvent");
+    const { container } = renderLanding("pt");
+
+    const details = container.querySelector("#faq details") as HTMLDetailsElement;
+    expect(details).toBeInTheDocument();
+    fireEvent(details, new Event("toggle"));
+    expect(track).toHaveBeenCalledWith(
+      "faq_toggle",
+      expect.objectContaining({ locale: "pt", question_id: "faq_1" })
+    );
   });
 
   it("renderiza o bloco de avaliações no idioma da rota desde o HTML do servidor", () => {

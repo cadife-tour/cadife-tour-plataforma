@@ -12,6 +12,7 @@ export interface DestinationUiLabels {
   destinations: string;
   practicalEyebrow: string;
   faqEyebrow: string;
+  faqSubtitle: string;
   relatedEyebrow: string;
   relatedTitle: string;
   relatedDescription: string;
@@ -27,6 +28,7 @@ export const destinationUiLabels: Record<Locale, DestinationUiLabels> = {
     destinations: "Destinos",
     practicalEyebrow: "Antes de embarcar",
     faqEyebrow: "Dúvidas sobre o destino",
+    faqSubtitle: "Respostas diretas para as dúvidas mais comuns sobre este destino.",
     relatedEyebrow: "Continue pelo mundo",
     relatedTitle: "Destinos relacionados",
     relatedDescription:
@@ -41,6 +43,7 @@ export const destinationUiLabels: Record<Locale, DestinationUiLabels> = {
     destinations: "Destinations",
     practicalEyebrow: "Before you go",
     faqEyebrow: "Destination questions",
+    faqSubtitle: "Straight answers to the most common questions about this destination.",
     relatedEyebrow: "Keep exploring",
     relatedTitle: "Related destinations",
     relatedDescription:
@@ -55,6 +58,7 @@ export const destinationUiLabels: Record<Locale, DestinationUiLabels> = {
     destinations: "Destinos",
     practicalEyebrow: "Antes de viajar",
     faqEyebrow: "Dudas sobre el destino",
+    faqSubtitle: "Respuestas directas a las dudas más frecuentes sobre este destino.",
     relatedEyebrow: "Siga recorriendo el mundo",
     relatedTitle: "Destinos relacionados",
     relatedDescription:
