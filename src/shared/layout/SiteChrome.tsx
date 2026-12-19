@@ -3,6 +3,8 @@ import { SkipToContent } from "@/shared/ui/SkipToContent/SkipToContent";
 import { Header } from "@/features/marketing/Header/Header";
 import { Footer } from "@/features/marketing/Footer/Footer";
 import { VisualJourney } from "@/features/visual-journey/VisualJourney";
+import { ConsentBanner } from "@/features/marketing/CookiesPreferences/ConsentBanner";
+import { AnalyticsScript } from "@/core/analytics/AnalyticsScript";
 
 /**
  * Estrutura comum a todos os root layouts: fica dentro do `LocaleProvider` de
@@ -18,6 +20,8 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <Footer />
+      <ConsentBanner />
+      <AnalyticsScript />
     </>
   );
 }

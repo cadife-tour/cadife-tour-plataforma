@@ -73,12 +73,15 @@ docs/*
 !docs/INSTITUTIONAL_IDENTITY.txt
 !docs/DESIGN_SYSTEM.md
 !docs/DESTINATION_LANDINGS.md
+!docs/ANALYTICS_AND_COOKIES.md
+!docs/PRIVACY_POLICY_DRAFT.md
 !docs/ai/
 docs/ai/*
 !docs/ai/MOTION_GUIDELINES.md
 !docs/ai/adr/
 docs/ai/adr/*
 !docs/ai/adr/0003-destination-routing.md
+!docs/ai/adr/0005-analytics-consent.md
 ARCHITECTURE.md
 CONTRIBUTING.md
 

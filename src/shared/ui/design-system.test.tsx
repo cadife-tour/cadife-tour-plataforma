@@ -7,6 +7,7 @@ import { sharedUiComponents } from "@/shared/ui";
 import { sharedUiCatalog } from "@/shared/ui/catalog";
 import { DesignSystemLibrary } from "@/shared/ui/DesignSystemLibrary";
 import { LanguageSelector } from "@/shared/ui/LanguageSelector/LanguageSelector";
+import { saveConsent } from "@/core/consent";
 
 describe("Design system library", () => {
   let originalLocalePreference: string | null;
@@ -31,6 +32,8 @@ describe("Design system library", () => {
     } else {
       localStorage.setItem("cadife_locale", originalLocalePreference);
     }
+    localStorage.removeItem("cadife_consent");
+    vi.unstubAllEnvs();
     document.documentElement.lang = originalDocumentLanguage;
   });
 
@@ -161,9 +164,12 @@ describe("Design system library", () => {
     ).toHaveClass("w-fit");
   });
 
-  it("keeps language change analytics enabled by default", () => {
-    const gtag = vi.fn();
-    Object.defineProperty(window, "gtag", { configurable: true, value: gtag });
+  it("mantém language_change bloqueado até o consentimento de analytics", () => {
+    const track = vi.fn();
+    vi.stubGlobal("umami", { track });
+    vi.stubEnv("NEXT_PUBLIC_ANALYTICS_PROVIDER", "umami");
+    vi.stubEnv("NEXT_PUBLIC_UMAMI_WEBSITE_ID", "site-test");
+    localStorage.removeItem("cadife_consent");
 
     render(
       <LocaleProvider>
@@ -173,11 +179,16 @@ describe("Design system library", () => {
 
     fireEvent.click(screen.getByRole("button", { name: /idioma selecionado/i }));
     fireEvent.click(screen.getByRole("option", { name: /english/i }));
+    expect(track).not.toHaveBeenCalled();
 
-    expect(gtag).toHaveBeenCalledOnce();
-    expect(gtag).toHaveBeenCalledWith("event", "language_change", {
-      from_locale: "pt",
-      to_locale: "en",
+    saveConsent({ analytics: true });
+    fireEvent.click(screen.getByRole("button", { name: /selected language/i }));
+    fireEvent.click(screen.getByRole("option", { name: /espa/i }));
+
+    expect(track).toHaveBeenCalledOnce();
+    expect(track).toHaveBeenCalledWith("language_change", {
+      from_locale: "en",
+      to_locale: "es",
     });
   });
 
