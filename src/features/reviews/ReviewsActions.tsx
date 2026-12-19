@@ -2,14 +2,21 @@
 
 import React from "react";
 import { contactInfo } from "@/content/data";
+import type { Locale } from "@/content/types";
 import { trackEvent } from "@/core/analytics";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { Button } from "@/shared/ui/Button/Button";
 import { reviewsLabels } from "./labels";
 
+export interface ReviewsActionsProps {
+  /** Idioma explícito da rota; sem ele, usa o idioma global. */
+  locale?: Locale;
+}
+
 /** Links reais (funcionam sem JavaScript e sem a API); o clique só registra telemetria. */
-export function ReviewsActions() {
-  const { locale } = useLocale();
+export function ReviewsActions({ locale: explicitLocale }: ReviewsActionsProps = {}) {
+  const { locale: contextLocale } = useLocale();
+  const locale = explicitLocale ?? contextLocale;
   const t = reviewsLabels[locale];
   const actions = [
     {

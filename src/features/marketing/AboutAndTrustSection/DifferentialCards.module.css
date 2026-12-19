@@ -23,6 +23,11 @@
   position: static;
 }
 
+.track[data-compact="true"] .stage {
+  max-width: none;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+}
+
 @media (min-width: 1024px) and (min-height: 40rem) and (prefers-reduced-motion: no-preference) {
   .track[data-enhanced="true"] {
     height: calc(100svh + (var(--cards) - 1) * 70vh + 20vh);

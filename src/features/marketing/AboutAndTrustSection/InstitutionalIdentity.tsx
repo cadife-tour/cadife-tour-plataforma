@@ -1,6 +1,7 @@
 import type { Locale } from "@/content/types";
 import { aboutInstitutionalCopy } from "@/content/aboutInstitutional";
 import { Reveal } from "@/shared/motion";
+import { InstitutionalPresentation } from "./InstitutionalPresentation";
 
 export interface InstitutionalIdentityProps {
   locale: Locale;
@@ -17,24 +18,7 @@ export function InstitutionalIdentity({ locale }: InstitutionalIdentityProps) {
 
   return (
     <div>
-      <Reveal variant="editorial" className="max-w-3xl">
-        <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
-          {t.eyebrow}
-        </span>
-        <h2
-          id="about-institutional-heading"
-          className="mt-3 font-heading text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
-        >
-          {t.title}
-        </h2>
-        <div className="mt-5 space-y-4">
-          {t.intro.map((paragraph, index) => (
-            <p key={index} className="text-base leading-relaxed text-foreground-muted sm:text-lg">
-              {paragraph}
-            </p>
-          ))}
-        </div>
-      </Reveal>
+      <InstitutionalPresentation locale={locale} />
 
       <div className="mt-14">
         <Reveal variant="editorial" className="max-w-3xl">

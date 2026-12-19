@@ -6,16 +6,20 @@ publicar um destino novo.
 
 ## Estrutura publicada
 
-| Camada        | Caminho                                               |
-| :------------ | :---------------------------------------------------- |
-| Rotas PT      | `src/app/(site)/destinos/[destination]/page.tsx`      |
-| Rotas EN/ES   | `src/app/(intl)/[locale]/destinos/[destination]/page` |
-| Template      | `src/features/destinations/DestinationLanding/`       |
-| Conteúdo      | `src/content/destinations/<slug>.ts`                  |
-| Registro      | `src/content/destinations/index.ts`                   |
-| Schema        | `src/content/destinations/types.ts`                   |
-| Rótulos de UI | `src/content/destinations/labels.ts`                  |
-| Helpers       | `src/core/routing/destinations.ts`                    |
+| Camada                     | Caminho                                                                     |
+| :------------------------- | :-------------------------------------------------------------------------- |
+| Rotas PT                   | `src/app/(site)/destinos/[destination]/page.tsx`                            |
+| Rotas EN/ES                | `src/app/(intl)/[locale]/destinos/[destination]/page`                       |
+| Template                   | `src/features/destinations/DestinationLanding/`                             |
+| Confiança                  | `src/features/destinations/DestinationLanding/DestinationTrustSection.tsx`  |
+| Apresentação institucional | `src/features/marketing/AboutAndTrustSection/InstitutionalPresentation.tsx` |
+| Diferenciais               | `src/features/marketing/AboutAndTrustSection/DifferentialCards.tsx`         |
+| Card Cadastur              | `src/features/marketing/AboutAndTrustSection/CadasturOfficialCard.tsx`      |
+| Conteúdo                   | `src/content/destinations/<slug>.ts`                                        |
+| Registro                   | `src/content/destinations/index.ts`                                         |
+| Schema                     | `src/content/destinations/types.ts`                                         |
+| Rótulos de UI              | `src/content/destinations/labels.ts`                                        |
+| Helpers                    | `src/core/routing/destinations.ts`                                          |
 
 ## Modelo de conteúdo
 
@@ -48,13 +52,31 @@ A landing renderiza, nesta ordem:
 3. introdução exclusiva;
 4. experiências;
 5. informações práticas (melhor época e perfil);
-6. perguntas frequentes em `<details>` (funciona sem JavaScript);
-7. CTA contextual de WhatsApp;
-8. destinos relacionados.
+6. bloco de confiança comercial (`#agencia`), antes do FAQ:
+   - apresentação institucional compacta;
+   - cards de diferenciais em modo compacto e estático;
+   - avaliações do Google com os dois CTAs oficiais;
+   - card CADIFE Tour Oficial e selo Cadastur;
+7. perguntas frequentes em `<details>` (funciona sem JavaScript);
+8. CTA contextual de WhatsApp;
+9. destinos relacionados.
 
-Diferenciais institucionais e avaliações do Google ficaram fora das landings
-para não repetir o mesmo bloco em dez páginas. O conteúdo editorial exclusivo é
-o que sustenta a indexação; a prova social continua na home.
+O bloco de confiança reutiliza os componentes da home sem replicar história,
+linha do tempo, origem do nome, valores institucionais, modelo de trabalho, FAQ
+ou CTA da homepage. A apresentação institucional usa a copy aprovada (#39), os
+cards usam a copy aprovada (#37) e o card Cadastur preserva as regras de
+validade e o selo oficial (#40), agora extraído para `CadasturOfficialCard`.
+No caso dos diferenciais, o modo compacto dispensa o palco sticky de 260vh e
+mantém a lista estática em grade, sem depender de JavaScript.
+
+As avaliações recebem o `locale` da rota, inclusive no HTML do servidor de
+`/en` e `/es`, e os CTAs oficiais vêm de `ReviewsActions`. Com a configuração
+atual de publicação (`GOOGLE_REVIEWS_MODE` disabled, ou `live` sem a flag
+pública `true`), o `GoogleReviewsSlot` devolve o fallback de forma síncrona e as
+30 variantes continuam SSG. Se a exibição pública real for autorizada no futuro
+(`live` + `GOOGLE_REVIEWS_PUBLIC_DISPLAY_ENABLED=true` + credenciais),
+`connection()` torna dinâmicas as rotas que renderizam o slot — incluindo as
+landings —, conforme `docs/GOOGLE_REVIEWS.md`.
 
 ## SEO técnico
 
@@ -87,7 +109,8 @@ migração da URL atual.
 4. Declarar `related` com slugs já publicados.
 5. Rodar `npm run test` — o teste `destination-landings-48` falha se faltar
    idioma, se houver título/descrição/H1 repetido ou se um link relacionado
-   apontar para destino inexistente.
+   apontar para destino inexistente; `destination-trust-50` cobre o bloco de
+   confiança compartilhado em PT/EN/ES.
 6. Conferir `npm run build`: cada variante precisa aparecer como SSG.
 
 ## Limitações conhecidas
@@ -97,4 +120,10 @@ migração da URL atual.
   carrega o idioma.
 - O item pai do `BreadcrumbList` das landings EN/ES aponta para `/#destinos`.
 - O segmento `destinos` não é traduzido.
-- Novos destinos dependem de cena e mídia existentes na Hero configurável.
+- Novos destinos dependem de cena e mídia existentes na Hero configurável;
+- o bloco de confiança compartilha a mesma copy institucional, diferenciais,
+  avaliações e card Cadastur entre as variantes de destino; o conteúdo
+  exclusivo do destino continua sendo a parte principal da página;
+- sem JavaScript, o card Cadastur presente no HTML estático não é removido após
+  o vencimento do registro; a verificação de validade roda no cliente até novo
+  build, como na home.

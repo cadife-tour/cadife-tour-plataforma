@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { agencyValues } from "@/content/data";
+import type { Locale } from "@/content/types";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import styles from "./DifferentialCards.module.css";
 
@@ -11,6 +12,13 @@ const listLabels = {
   es: "Ventajas de CADIFE Tour",
 };
 
+export interface DifferentialCardsProps {
+  /** Idioma da rota, quando o componente é usado fora do provider da home. */
+  locale?: Locale;
+  /** Dispensa o palco sticky e mantém a leitura estática em grade compacta. */
+  compact?: boolean;
+}
+
 /**
  * Cards de diferenciais da CADIFE Tour (Issue #37).
  *
@@ -19,8 +27,12 @@ const listLabels = {
  * `prefers-reduced-motion`. O JS apenas calcula o progresso do scroll e atualiza
  * `--offset`; não há GSAP, pin de ScrollTrigger ou sequestro de scroll.
  */
-export const DifferentialCards: React.FC = () => {
-  const { locale } = useLocale();
+export const DifferentialCards: React.FC<DifferentialCardsProps> = ({
+  locale: explicitLocale,
+  compact = false,
+}) => {
+  const { locale: contextLocale } = useLocale();
+  const locale = explicitLocale ?? contextLocale;
   const listLabel = listLabels[locale] || listLabels.pt;
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLUListElement>(null);
@@ -28,7 +40,7 @@ export const DifferentialCards: React.FC = () => {
   useEffect(() => {
     const track = trackRef.current;
     const stage = stageRef.current;
-    if (!track || !stage) return;
+    if (!track || !stage || compact) return;
 
     const media = window.matchMedia(
       "(min-width: 1024px) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)"
@@ -103,12 +115,13 @@ export const DifferentialCards: React.FC = () => {
       delete track.dataset.enhanced;
       clearOffsets();
     };
-  }, []);
+  }, [compact]);
 
   return (
     <div
       ref={trackRef}
       className={styles.track}
+      data-compact={compact ? "true" : undefined}
       style={{ "--cards": agencyValues.length } as React.CSSProperties}
     >
       <ul ref={stageRef} aria-label={listLabel} className={styles.stage}>

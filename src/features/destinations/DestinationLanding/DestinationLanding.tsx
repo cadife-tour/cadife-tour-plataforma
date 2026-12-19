@@ -9,6 +9,7 @@ import { SITE_URL } from "@/shared/layout/rootMetadata";
 import { Container } from "@/shared/ui/Container/Container";
 import { WhatsAppCta } from "@/shared/ui/WhatsAppCta";
 import { TravelExperience } from "@/features/travel-experience/TravelExperience";
+import { DestinationTrustSection } from "./DestinationTrustSection";
 
 interface DestinationLandingProps {
   slug: string;
@@ -178,6 +179,8 @@ export function DestinationLanding({ slug, locale }: DestinationLandingProps) {
           </div>
         </Container>
       </section>
+
+      <DestinationTrustSection locale={locale} />
 
       <section
         id="duvidas"
