@@ -285,16 +285,18 @@ describe("Landings de destino — HTML indexável (#50)", () => {
   });
 
   it("usa CTA contextual de WhatsApp por destino", () => {
+    const chileCopy = getDestinationLanding("chile")?.copy.pt;
     const chile = renderLanding("chile", "pt");
     const chileCta = screen.getByRole("link", {
-      name: /Conversar sobre Chile no WhatsApp/i,
+      name: `${chileCopy?.cta.label} no WhatsApp (abre em nova aba)`,
     });
     expect(chileCta.getAttribute("href")).toMatch(/^https:\/\/wa\.me\/5547996714510/);
     chile.unmount();
 
+    const peruCopy = getDestinationLanding("peru")?.copy.pt;
     renderLanding("peru", "pt");
     const peruCta = screen.getByRole("link", {
-      name: /Conversar sobre Peru no WhatsApp/i,
+      name: `${peruCopy?.cta.label} no WhatsApp (abre em nova aba)`,
     });
     expect(peruCta.getAttribute("href")).not.toBe(chileCta.getAttribute("href"));
   });

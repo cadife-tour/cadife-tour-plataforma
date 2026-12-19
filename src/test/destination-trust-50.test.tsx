@@ -203,12 +203,33 @@ describe("Módulos compartilhados das landings de destino (#48 / #50)", () => {
     expect(within(contact).getByText(labels.contactNote)).toBeInTheDocument();
     expect(within(contact).getByText(copy?.cta.label ?? "")).toBeInTheDocument();
     expect(
-      within(contact).getByRole("link", { name: /Conversar sobre Chile no WhatsApp/i })
+      within(contact).getByRole("link", {
+        name: `${copy?.cta.label} no WhatsApp (abre em nova aba)`,
+      })
     ).toBeInTheDocument();
     expect(
       Array.from(container.querySelectorAll("section[id]")).map((section) => section.id)
     ).toEqual(expect.arrayContaining(["experiencias", "agencia", "faq", "contato"]));
   });
+
+  it.each([
+    ["pt", " no WhatsApp (abre em nova aba)"],
+    ["en", " on WhatsApp (opens in new tab)"],
+    ["es", " por WhatsApp (abre en nueva pestaña)"],
+  ] as const)(
+    "CTA de contato em %s contém o texto visível no nome acessível (WCAG 2.5.3)",
+    (locale, suffix) => {
+      const copy = getDestinationLanding("chile")?.copy[locale];
+      const { container } = renderLanding(locale);
+      const contact = container.querySelector("#contato") as HTMLElement;
+      const expectedName = `${copy?.cta.label}${suffix}`;
+
+      expect(within(contact).getByText(copy?.cta.label ?? "")).toBeInTheDocument();
+      const cta = within(contact).getByRole("link", { name: expectedName });
+      expect(cta).toHaveAttribute("aria-label", expectedName);
+      expect(cta.getAttribute("aria-label")).toContain(copy?.cta.label ?? "");
+    }
+  );
 
   it("mantém o evento faq_toggle no FAQ compartilhado da landing", () => {
     const track = vi.spyOn(analytics, "trackEvent");

@@ -44,9 +44,21 @@ export interface ContactSectionCtaOverride {
   destination?: string;
   destinationTitle?: string;
   context?: WhatsAppCtaProps["context"];
-  /** Quando omitido com override ativo, o WhatsAppCta gera o rótulo acessível contextual. */
+  /** Quando omitido com override ativo, compõe o nome acessível a partir do texto visível do CTA. */
   ariaLabel?: string;
 }
+
+/**
+ * Complemento localizado do nome acessível do CTA contextual.
+ *
+ * Sempre parte do texto visível (`t.cta`) para cumprir WCAG 2.5.3 (Label in
+ * Name): quem aciona o controle por voz fala exatamente o rótulo exibido.
+ */
+const ctaAriaSuffix: Record<Locale, (label: string) => string> = {
+  pt: (label) => `${label} no WhatsApp (abre em nova aba)`,
+  en: (label) => `${label} on WhatsApp (opens in new tab)`,
+  es: (label) => `${label} por WhatsApp (abre en nueva pestaña)`,
+};
 
 export interface ContactSectionProps {
   /** Número customizado para teste ou sobrescrita do canal de atendimento */
@@ -70,7 +82,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   const t = { ...(contactCopy[locale] || contactCopy.pt), ...content };
   const isAvailable = isWhatsAppConfigured(phoneNumber);
   const email = contactInfo.email;
-  const ctaAria = cta ? cta.ariaLabel : t.ctaAria;
+  const ctaAria = cta ? (cta.ariaLabel ?? ctaAriaSuffix[locale](t.cta)) : t.ctaAria;
   const focus =
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white";
 
