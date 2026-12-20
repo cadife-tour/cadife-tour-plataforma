@@ -4,7 +4,8 @@
 
 - `src/features/marketing/ContactSection/ContactSection.tsx` — seção `#contato` (única âncora), `<section aria-labelledby>` com `h2`.
 - `src/features/marketing/ContactSection/content.ts` — textos PT/EN/ES.
-- `FaqAndCtaSection` mantém sua API pública (`phoneNumber`), o FAQ e o evento `faq_toggle`; passou a renderizar `<ContactSection>` após o FAQ. `LandingSections.tsx` não foi alterado.
+- `FaqAndCtaSection` mantém sua API pública (`phoneNumber`, agora com `locale`, `faq` e `contact` opcionais), o FAQ e o evento `faq_toggle`; renderiza `<ContactSection>` após o FAQ. A home usa os padrões sem props; as landings de destino injetam o FAQ e o CTA do destino pelo mesmo componente, sem duplicar markup.
+- `ContactSection` aceita `locale`, `content` (sobretítulo, título, subtítulo e rótulo do CTA) e `cta` (`source`, `destination`, `destinationTitle`, `context`, `ariaLabel`); sem eles mantém a copy oficial e `source="faq_banner"` da home. Com override de `cta` e sem `ariaLabel` explícito, o nome acessível é composto pelo texto visível do CTA + aviso localizado de WhatsApp/nova aba, preservando WCAG 2.5.3 (Label in Name). O fallback por e-mail e os canais oficiais permanecem compartilhados.
 - Ícones sociais: `SocialIcon` compartilhado em `src/shared/ui/SocialIcon` (extraído do Footer após o review da PR #85 para eliminar o acoplamento entre features; `SocialNetworkId` segue em `src/content/types.ts`). O Footer não foi alterado além do import.
 
 ## Dados e canais

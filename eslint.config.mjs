@@ -21,6 +21,7 @@ export default tseslint.config(
       "agent/**",
       "next-env.d.ts",
       "scratch/**",
+      ".tmp/**",
       "scripts/**",
     ],
   },

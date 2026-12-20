@@ -1,17 +1,16 @@
 import type { Metadata } from "next";
-import "@/core/theme/globals.css";
-import { baiJamjuree, roboto } from "@/core/theme/fonts";
-import { LocaleProvider } from "@/core/i18n/LocaleContext";
-import { SkipToContent } from "@/shared/ui/SkipToContent/SkipToContent";
-import { Header } from "@/features/marketing/Header/Header";
-import { Footer } from "@/features/marketing/Footer/Footer";
-import { VisualJourney } from "@/features/visual-journey/VisualJourney";
 
-export const metadata: Metadata = {
+export const SITE_URL = new URL(process.env.NEXT_PUBLIC_APP_URL || "https://cadifetour.com.br");
+
+/**
+ * Metadata base compartilhada pelos dois root layouts (PT na raiz e idiomas
+ * prefixados). Metadados de página sobrescrevem título e canonical.
+ */
+export const rootMetadata: Metadata = {
   title: "CADIFE Tour — Consultoria e Experiências de Viagem Sob Medida",
   description:
     "Consultoria especializada em viagens internacionais, nacionais, ecoturismo e cruzeiros. Atendimento humano, seguro e personalizado com suporte do embarque ao retorno.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || "https://cadifetour.com.br"),
+  metadataBase: SITE_URL,
   alternates: {
     canonical: "/",
   },
@@ -52,21 +51,3 @@ export const metadata: Metadata = {
     follow: true,
   },
 };
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="pt-BR" className={`${roboto.variable} ${baiJamjuree.variable}`}>
-      <body className="flex min-h-screen flex-col bg-background text-foreground antialiased selection:bg-brand-primary selection:text-white">
-        <LocaleProvider>
-          <SkipToContent />
-          <VisualJourney />
-          <Header />
-          <main id="main-content" className="flex-1">
-            {children}
-          </main>
-          <Footer />
-        </LocaleProvider>
-      </body>
-    </html>
-  );
-}

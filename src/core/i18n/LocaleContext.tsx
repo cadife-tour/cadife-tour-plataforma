@@ -1,7 +1,9 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
+import { usePathname } from "next/navigation";
 import type { Locale } from "@/content/types";
+import { destinationLocaleFromPath, isPrefixedLocale } from "@/core/routing/destinations";
 
 interface LocaleContextValue {
   locale: Locale;
@@ -51,14 +53,33 @@ export const LocaleProvider: React.FC<LocaleProviderProps> = ({
   syncDocumentLanguage = true,
 }) => {
   const [locale, setLocaleState] = useState<Locale>(initialLocale || "pt");
+  const pathname = usePathname();
+
+  // Em landing de destino o idioma é o da URL. Sem isso, uma preferência EN
+  // salva trocaria hero/header de `/destinos/<slug>` enquanto o corpo (servido
+  // no idioma da rota) continuaria em português.
+  const routeLocale = destinationLocaleFromPath(pathname ?? "");
+  const effectiveLocale = routeLocale ?? locale;
 
   useEffect(() => {
+    if (routeLocale) return;
     // Roda só no cliente, após a hidratação: o HTML estático continua em PT.
     // Escolha manual vence; a detecção nunca é gravada, para não virar "escolha".
     if (!persistPreference || initialLocale) return;
 
     setLocaleState(readSavedLocale() ?? detectBrowserLocale());
-  }, [initialLocale, persistPreference]);
+  }, [initialLocale, persistPreference, routeLocale]);
+
+  // Quem chega por `/en` ou `/es` continua nesse idioma ao voltar para a home.
+  // Landing PT não grava nada: a preferência salva do visitante é preservada.
+  useEffect(() => {
+    if (!routeLocale || !persistPreference || !isPrefixedLocale(routeLocale)) return;
+    try {
+      localStorage.setItem(STORAGE_KEY, routeLocale);
+    } catch {
+      // Storage bloqueado: o idioma da rota vale só para esta visita.
+    }
+  }, [routeLocale, persistPreference]);
 
   useEffect(() => {
     if (!syncDocumentLanguage) return;
@@ -70,9 +91,9 @@ export const LocaleProvider: React.FC<LocaleProviderProps> = ({
         en: "en",
         es: "es",
       };
-      document.documentElement.lang = htmlLangMap[locale] ?? "pt-BR";
+      document.documentElement.lang = htmlLangMap[effectiveLocale] ?? "pt-BR";
     }
-  }, [locale, syncDocumentLanguage]);
+  }, [effectiveLocale, syncDocumentLanguage]);
 
   const setLocale = (newLocale: Locale) => {
     setLocaleState(newLocale);
@@ -84,7 +105,11 @@ export const LocaleProvider: React.FC<LocaleProviderProps> = ({
     }
   };
 
-  return <LocaleContext.Provider value={{ locale, setLocale }}>{children}</LocaleContext.Provider>;
+  return (
+    <LocaleContext.Provider value={{ locale: effectiveLocale, setLocale }}>
+      {children}
+    </LocaleContext.Provider>
+  );
 };
 
 export const useLocale = (): LocaleContextValue => useContext(LocaleContext);

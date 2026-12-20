@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef } from "react";
 import { agencyValues } from "@/content/data";
+import type { Locale } from "@/content/types";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import styles from "./DifferentialCards.module.css";
 
@@ -11,6 +12,11 @@ const listLabels = {
   es: "Ventajas de CADIFE Tour",
 };
 
+export interface DifferentialCardsProps {
+  /** Idioma da rota, quando o componente é usado fora do provider da home. */
+  locale?: Locale;
+}
+
 /**
  * Cards de diferenciais da CADIFE Tour (Issue #37).
  *
@@ -19,8 +25,9 @@ const listLabels = {
  * `prefers-reduced-motion`. O JS apenas calcula o progresso do scroll e atualiza
  * `--offset`; não há GSAP, pin de ScrollTrigger ou sequestro de scroll.
  */
-export const DifferentialCards: React.FC = () => {
-  const { locale } = useLocale();
+export const DifferentialCards: React.FC<DifferentialCardsProps> = ({ locale: explicitLocale }) => {
+  const { locale: contextLocale } = useLocale();
+  const locale = explicitLocale ?? contextLocale;
   const listLabel = listLabels[locale] || listLabels.pt;
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLUListElement>(null);

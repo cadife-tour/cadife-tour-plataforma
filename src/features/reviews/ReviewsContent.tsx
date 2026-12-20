@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useId, useRef, useState } from "react";
+import React, { createContext, useContext, useEffect, useId, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import type { Locale } from "@/content/types";
 import { useLocale } from "@/core/i18n/LocaleContext";
 import { Button } from "@/shared/ui/Button/Button";
 import { prefersReducedMotion } from "@/shared/motion";
@@ -19,6 +20,19 @@ function useHydratedLocale() {
   return hydrated ? locale : "pt";
 }
 
+/**
+ * Em rotas com idioma explícito (landings `/en` e `/es`), o idioma da rota é
+ * autoridade também no HTML do servidor. Na home, sem locale explícito, mantém
+ * a proteção de hidratação acima.
+ */
+const ReviewsLocaleContext = createContext<Locale | null>(null);
+
+function useReviewsLocale(): Locale {
+  const fixedLocale = useContext(ReviewsLocaleContext);
+  const hydratedLocale = useHydratedLocale();
+  return fixedLocale ?? hydratedLocale;
+}
+
 function Stars({ rating, label }: { rating: number; label: string }) {
   const filled = Math.round(rating);
   return (
@@ -34,7 +48,7 @@ function Stars({ rating, label }: { rating: number; label: string }) {
  * O conteúdo recebido do Google não é cortado nem alterado: o limite é só visual.
  */
 function ReviewComment({ comment, author }: { comment: string | null; author: string }) {
-  const t = reviewsLabels[useHydratedLocale()];
+  const t = reviewsLabels[useReviewsLocale()];
   const id = useId();
   const text = useRef<HTMLParagraphElement>(null);
   const [clamped, setClamped] = useState(false);
@@ -114,7 +128,7 @@ function ReviewAvatar({ url, initial }: { url: string | null; initial: string })
 }
 
 function ReviewCard({ review }: { review: Review }) {
-  const locale = useHydratedLocale();
+  const locale = useReviewsLocale();
   const t = reviewsLabels[locale];
   const author = review.author ?? t.anonymous;
 
@@ -142,7 +156,7 @@ function ReviewCard({ review }: { review: Review }) {
 
 /** Carrossel com scroll-snap nativo: toque no mobile, botões no teclado, sem autoplay. */
 function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
-  const locale = useHydratedLocale();
+  const locale = useReviewsLocale();
   const t = reviewsLabels[locale];
   const list = useRef<HTMLUListElement>(null);
   const [edges, setEdges] = useState({ overflow: false, start: true, end: false });
@@ -222,8 +236,9 @@ function ReviewsCarousel({ reviews }: { reviews: Review[] }) {
   );
 }
 
-export function ReviewsSkeleton() {
-  const locale = useHydratedLocale();
+export function ReviewsSkeleton({ locale: explicitLocale }: { locale?: Locale } = {}) {
+  const hydratedLocale = useHydratedLocale();
+  const locale = explicitLocale ?? hydratedLocale;
   const t = reviewsLabels[locale];
   return (
     <>
@@ -247,8 +262,16 @@ export function ReviewsSkeleton() {
   );
 }
 
-export function ReviewsContent({ data }: { data: ReviewsData }) {
-  const locale = useHydratedLocale();
+export function ReviewsContent({
+  data,
+  locale: explicitLocale,
+}: {
+  data: ReviewsData;
+  /** Idioma da rota; quando ausente, segue o seletor global com proteção de hidratação. */
+  locale?: Locale;
+}) {
+  const hydratedLocale = useHydratedLocale();
+  const locale = explicitLocale ?? hydratedLocale;
   const t = reviewsLabels[locale];
 
   if (data.status === "unavailable") {
@@ -264,7 +287,7 @@ export function ReviewsContent({ data }: { data: ReviewsData }) {
         }).format(data.averageRating);
 
   return (
-    <>
+    <ReviewsLocaleContext.Provider value={explicitLocale ?? null}>
       {data.source === "demo" && (
         <p className="mb-4 rounded-md border border-dashed border-brand-gold p-3 text-sm font-semibold text-foreground">
           {t.demo}
@@ -290,6 +313,6 @@ export function ReviewsContent({ data }: { data: ReviewsData }) {
       ) : (
         <p className="text-sm text-foreground-muted">{t.empty}</p>
       )}
-    </>
+    </ReviewsLocaleContext.Provider>
   );
 }

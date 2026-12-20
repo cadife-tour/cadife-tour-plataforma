@@ -4,14 +4,19 @@ import { baiJamjuree, roboto } from "@/core/theme/fonts";
 
 const read = (p: string) => readFileSync(p, "utf8");
 
+/** Dois root layouts: PT na raiz e idiomas prefixados. */
+const rootLayouts = ["src/app/(site)/layout.tsx", "src/app/(intl)/[locale]/layout.tsx"];
+
 describe("Tipografia oficial", () => {
   it("carrega Roboto para corpo e Bai Jamjuree para títulos", () => {
     expect(roboto.variable).toBe("font-roboto");
     expect(baiJamjuree.variable).toBe("font-bai-jamjuree");
 
-    const layout = read("src/app/layout.tsx");
-    expect(layout).toContain("roboto.variable");
-    expect(layout).toContain("baiJamjuree.variable");
+    for (const file of rootLayouts) {
+      const layout = read(file);
+      expect(layout).toContain("roboto.variable");
+      expect(layout).toContain("baiJamjuree.variable");
+    }
 
     const tokens = read("src/core/theme/tokens.css");
     expect(tokens).toMatch(/--font-sans:\s*var\(--font-roboto(?:, Roboto)?\),[^;]*sans-serif;/);
@@ -28,11 +33,7 @@ describe("Tipografia oficial", () => {
   });
 
   it("não usa Fraunces nem Manrope", () => {
-    for (const file of [
-      "src/core/theme/fonts.ts",
-      "src/core/theme/tokens.css",
-      "src/app/layout.tsx",
-    ]) {
+    for (const file of ["src/core/theme/fonts.ts", "src/core/theme/tokens.css", ...rootLayouts]) {
       expect(read(file)).not.toMatch(/fraunces|manrope/i);
     }
   });

@@ -13,6 +13,14 @@ Os três cards seguem a copy aprovada na issue:
 
 PT/EN/ES ficam em `agencyValues` (`src/content/data.ts`).
 
+## Uso nas landings de destino
+
+As landings de destino usam o mesmo `DifferentialCards` da home, sem variante
+compacta e com o mesmo palco sticky/progressive enhancement. A única prop
+adicional é `locale`, quando o componente é renderizado com o idioma explícito
+da rota. Assim qualquer ajuste nos cards ou na interação altera home e landings
+no mesmo lugar.
+
 ## Progressive enhancement
 
 A lista nasce **estática** em SSR, com `ul`/`li` e um card abaixo do outro. O
@@ -63,7 +71,9 @@ Automatizada (`src/test/issue-37-differentials.test.tsx`):
 - lista estática por padrão, sem `data-enhanced`;
 - ativação do palco somente com o media query completo;
 - remoção do palco e limpeza dos offsets na mudança de viewport;
-- contrato do CSS (media query, seletor `data-enhanced`, alturas e transforms).
+- contrato do CSS (media query, seletor `data-enhanced`, alturas e transforms);
+- landings de destino usando o mesmo modo completo (`data-enhanced="true"` com
+  o media query correspondente, sem variante compacta) em `destination-trust-50`.
 
 Manual (Chromium headless, registrada na PR):
 

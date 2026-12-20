@@ -1,5 +1,9 @@
 # CADIFE Tour — GitHub Project Guide
 
+> **Fonte única de verdade** da organização do GitHub Project. Substitui o
+> antigo `docs/github-project.md`, removido por duplicar este conteúdo com
+> divergências de taxonomia (Type/Area/Workstream) e filtro de views.
+
 Este documento consolida a estrutura recomendada para o GitHub Project responsável pela nova landing page imersiva da CADIFE Tour.
 
 ## 1. Objetivo do Project

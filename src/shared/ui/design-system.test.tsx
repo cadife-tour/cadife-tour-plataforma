@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, within } from "@testing-library/react";
-import { metadata } from "@/app/design-system/page";
+import { metadata } from "@/app/(site)/design-system/page";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import { sharedUiComponents } from "@/shared/ui";
 import { sharedUiCatalog } from "@/shared/ui/catalog";

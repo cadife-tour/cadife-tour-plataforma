@@ -50,6 +50,7 @@ prompt.md
 references.md
 skills-lock.json
 scratch/
+.tmp/
 scripts/
 
 
@@ -71,9 +72,13 @@ docs/*
 !docs/ABOUT_SECTION.md
 !docs/INSTITUTIONAL_IDENTITY.txt
 !docs/DESIGN_SYSTEM.md
+!docs/DESTINATION_LANDINGS.md
 !docs/ai/
 docs/ai/*
 !docs/ai/MOTION_GUIDELINES.md
+!docs/ai/adr/
+docs/ai/adr/*
+!docs/ai/adr/0003-destination-routing.md
 ARCHITECTURE.md
 CONTRIBUTING.md
 

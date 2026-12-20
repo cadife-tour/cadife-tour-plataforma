@@ -5,16 +5,16 @@ cards obtidos da Google Business Profile API (somente leitura).
 
 ## Arquitetura (`src/features/reviews/`)
 
-| Arquivo                    | Papel                                                                 |
-| -------------------------- | --------------------------------------------------------------------- |
-| `config.server.ts`         | Lê modo, flag de exibição e credenciais                               |
-| `google-auth.server.ts`    | Renova o Access Token (cache só em memória, uma renovação por vez)    |
-| `google-reviews.server.ts` | `reviews.list` com paginação limitada                                 |
-| `normalize.ts`             | Valida a resposta e mantém apenas os campos exibíveis                 |
-| `provider.server.ts`       | Única saída de avaliações para o site; nunca lança                    |
-| `GoogleReviewsSlot.tsx`    | Server Component usado por `/`, `/home-2` e `/destinos/[destination]` |
-| `ReviewsContent.tsx`       | Resumo, cards, carrossel, carregamento, vazio e fallback              |
-| `ReviewsActions.tsx`       | Os dois links oficiais e a telemetria                                 |
+| Arquivo                    | Papel                                                                                                                   |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| `config.server.ts`         | Lê modo, flag de exibição e credenciais                                                                                 |
+| `google-auth.server.ts`    | Renova o Access Token (cache só em memória, uma renovação por vez)                                                      |
+| `google-reviews.server.ts` | `reviews.list` com paginação limitada                                                                                   |
+| `normalize.ts`             | Valida a resposta e mantém apenas os campos exibíveis                                                                   |
+| `provider.server.ts`       | Única saída de avaliações para o site; nunca lança                                                                      |
+| `GoogleReviewsSlot.tsx`    | Server Component usado por `/`, `/home-2`, `/destinos/*`, `/en/destinos/*` e `/es/destinos/*`; recebe `locale` opcional |
+| `ReviewsContent.tsx`       | Resumo, cards, carrossel, carregamento, vazio e fallback                                                                |
+| `ReviewsActions.tsx`       | Os dois links oficiais e a telemetria                                                                                   |
 
 Não há rota de API nem banco de dados. Para trocar de provedor, basta outra implementação que
 devolva `ReviewsData`.
@@ -38,9 +38,14 @@ para preview, staging e qualquer servidor acessível pela internet.
 O modo é avaliado no build das páginas estáticas: após mudar variáveis em um deploy, gere um novo
 build. No `npm run dev`, reinicie o servidor.
 
-Com `live` + `true` + credenciais, `/`, `/home-2` e `/destinos/*` passam a ser renderizadas por
-requisição (`Cache-Control: no-store`), sem ISR nem cache de CDN. A tabela do `next build` pode
-continuar mostrando `●` em `/destinos/[destination]`, mas nenhum HTML dessas rotas é gerado.
+Com `live` + `true` + credenciais, `/`, `/home-2`, `/destinos/*` e
+`/en|es/destinos/*` passam a ser renderizadas por requisição
+(`Cache-Control: no-store`), sem ISR nem cache de CDN. A tabela do `next build`
+pode continuar mostrando `●` em `/destinos/[destination]`, mas nenhum HTML
+dessas rotas é gerado. Hoje a exibição pública real segue desligada
+(`GOOGLE_REVIEWS_PUBLIC_DISPLAY_ENABLED=false`); nesse cenário as 30 variantes
+de destino continuam estáticas, com o texto de fallback e os dois links oficiais
+no HTML.
 
 ## Variáveis
 
@@ -92,7 +97,7 @@ GOOGLE_REVIEWS_MODE=mock GOOGLE_REVIEWS_MOCK_SCENARIO=empty npm run dev   # empt
 $env:GOOGLE_REVIEWS_MODE="mock"; npm run dev          # Windows PowerShell
 ```
 
-Roteiro: abrir `/#depoimentos` (também `/home-2` e `/destinos/chile`); confirmar o aviso de dados
+Roteiro: abrir `/#depoimentos` (também `/home-2`, `/destinos/chile` e `/en/destinos/chile`); confirmar o aviso de dados
 fictícios, nota média, cards e carrossel (toque, setas, teclado); alternar PT/EN/ES; testar desktop e
 mobile; testar `empty`, `error` e `slow`; conferir os dois links oficiais; rodar
 `npm run format:check && npm run lint && npm run typecheck && npm test && npm run build`.
@@ -122,6 +127,10 @@ campo de idioma, original ou tradução
 [Review](https://developers.google.com/my-business/reference/rest/v4/accounts.locations.reviews)).
 O texto aparece como o Google o envia, inclusive quando já traz tradução embutida; esse formato não
 é documentado e não é interpretado pelo código.
+
+Nas landings de destino, `GoogleReviewsSlot`/`ReviewsContent` recebem `locale` explícito e
+renderizam esses rótulos já no idioma da rota desde o HTML do servidor; na home, sem `locale`
+explícito, os componentes mantêm o seletor global e a proteção de hidratação da `LocaleContext`.
 
 Alternativas, todas dependentes de decisão do proprietário (custo, termos e privacidade): Places
 API, que expõe `text` e `originalText` com `languageCode`, mas retorna no máximo 5 avaliações;

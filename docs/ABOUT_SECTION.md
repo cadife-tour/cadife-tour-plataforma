@@ -19,15 +19,33 @@ PT/EN/ES.
 ## Estrutura
 
 - `src/content/aboutInstitutional.ts` — copy localizada, separada da camada visual.
-- `InstitutionalIdentity.tsx` — introdução, história, linha do tempo, origem do
-  nome, missão e visão.
+- `InstitutionalPresentation.tsx` — apresentação institucional reutilizável
+  (eyebrow, título e introdução completa aprovada).
+- `InstitutionalIdentity.tsx` — usa a apresentação + história, linha do tempo,
+  origem do nome, missão e visão.
 - `InstitutionalValues.tsx` — valores institucionais.
 - `WorkingModel.tsx` — atendimento B2C/B2B e independência multibandeiras.
-- `AboutAndTrustSection.tsx` — composição da seção, diferenciais, depoimentos e
-  card CADIFE Tour Oficial/Cadastur.
+- `CadasturOfficialCard.tsx` — card CADIFE Tour Oficial, dados validados e selo
+  Cadastur, reutilizado na home e nas landings de destino.
+- `AboutAndTrustSection.tsx` — composição completa da home: apresentação,
+  história, valores, diferenciais, modelo de trabalho, depoimentos e card
+  CADIFE Tour Oficial/Cadastur.
 
 A seção permanece em `#agencia`; `#depoimentos` continua aninhada e o Header
 segue priorizando a subseção menor.
+
+## Uso nas landings de destino
+
+As landings `/destinos/<slug>` (PT/EN/ES) renderizam a mesma seção completa
+`AboutAndTrustSection` da home, apenas com `locale` explícito da rota e o
+`GoogleReviewsSlot` recebendo esse mesmo locale. Isso inclui apresentação,
+história, linha do tempo, origem do nome, missão, visão, valores, diferenciais
+com o palco sticky da home, modelo de trabalho, avaliações e card Cadastur, sem
+uma composição compacta paralela. Alterações em qualquer subcomponente
+(`InstitutionalPresentation`, `InstitutionalIdentity`, `InstitutionalValues`,
+`WorkingModel`, `DifferentialCards`, `CadasturOfficialCard`) propagam para a
+home e para as landings. O idioma da rota é autoridade; a preferência salva no
+navegador não troca o conteúdo do bloco.
 
 ## Conteúdo e status de validação
 
@@ -86,7 +104,8 @@ exibida. O rodapé continua mostrando apenas o número, com o link de verificaç
 
 Limites: sem JavaScript, e no HTML estático, o card permanece até um novo build ou atualização dos
 dados. A renovação depende do proprietário: com o novo certificado, atualizar `validFrom`,
-`validUntil`, `issuedAt` e o selo, e publicar.
+`validUntil`, `issuedAt` e o selo, e publicar. Esse limite também vale para o bloco de confiança
+das landings de destino, que usa o mesmo `CadasturOfficialCard` extraído.
 
 ## Motion e acessibilidade
 
@@ -105,7 +124,8 @@ dados. A renovação depende do proprietário: com o novo certificado, atualizar
 
 ## Testes
 
-`src/test/issue-39-about-institutional.test.tsx` cobre:
+- `src/test/issue-39-about-institutional.test.tsx` e
+  `src/test/destination-trust-50.test.tsx` cobrem:
 
 - âncora única e `aria-labelledby`;
 - história com 2012 e 2020;
@@ -118,7 +138,10 @@ dados. A renovação depende do proprietário: com o novo certificado, atualizar
 - B2C, B2B, independência, rede de parceiros e apoio documental;
 - redação oficial de missão e visão;
 - depoimentos e card CADIFE Tour Oficial;
-- versões EN/ES de história, missão, visão, valores e forma de trabalhar.
+- versões EN/ES de história, missão, visão, valores e forma de trabalhar;
+- landings reutilizando a seção completa compartilhada (apresentação, história,
+  valores, diferenciais, modelo de trabalho, avaliações/CTAs e card Cadastur)
+  nos três idiomas, com locale explícito e sem repetir o H1.
 
 ## Limitações
 
