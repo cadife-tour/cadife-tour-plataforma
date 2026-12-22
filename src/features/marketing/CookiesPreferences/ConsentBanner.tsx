@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Button } from "@/shared/ui/Button/Button";
@@ -19,10 +19,14 @@ export function ConsentBanner() {
   const pathname = usePathname();
   const { locale } = useLocale();
   const { hydrated, record, acceptAll, rejectAll } = useConsent();
+  const [saveError, setSaveError] = useState(false);
   const copy = cookieConsentCopy[locale] || cookieConsentCopy.pt;
 
-  if (!hydrated || record !== null) return null;
+  if (!hydrated || (record !== null && !saveError)) return null;
   if (pathname && HIDDEN_PATHS.some((path) => pathname.startsWith(path))) return null;
+
+  const handleAccept = () => setSaveError(!acceptAll().persisted);
+  const handleReject = () => setSaveError(!rejectAll().persisted);
 
   return (
     <aside
@@ -38,13 +42,18 @@ export function ConsentBanner() {
             <p className="text-sm leading-relaxed text-foreground-muted">
               {copy.bannerDescription}
             </p>
+            {saveError && (
+              <p role="alert" className="text-sm font-medium text-foreground">
+                {copy.saveErrorMessage}
+              </p>
+            )}
           </div>
 
           <div className="flex shrink-0 flex-wrap items-center gap-2">
-            <Button variant="primary" size="sm" onClick={acceptAll}>
+            <Button variant="primary" size="sm" onClick={handleAccept}>
               {copy.acceptAll}
             </Button>
-            <Button variant="primary" size="sm" onClick={rejectAll}>
+            <Button variant="primary" size="sm" onClick={handleReject}>
               {copy.rejectAll}
             </Button>
             <Link

@@ -11,6 +11,7 @@ import {
   subscribeConsent,
   type ConsentChoices,
   type ConsentRecord,
+  type ConsentWriteResult,
 } from "./index";
 
 export interface UseConsentResult {
@@ -18,9 +19,9 @@ export interface UseConsentResult {
   hydrated: boolean;
   record: ConsentRecord | null;
   choices: ConsentChoices;
-  save: (choices: Partial<ConsentChoices>) => ConsentRecord;
-  acceptAll: () => ConsentRecord;
-  rejectAll: () => ConsentRecord;
+  save: (choices: Partial<ConsentChoices>) => ConsentWriteResult;
+  acceptAll: () => ConsentWriteResult;
+  rejectAll: () => ConsentWriteResult;
   clear: () => void;
 }
 
@@ -36,21 +37,21 @@ export function useConsent(): UseConsentResult {
   }, []);
 
   const save = useCallback((choices: Partial<ConsentChoices>) => {
-    const next = saveConsent(choices);
-    setRecord(next);
-    return next;
+    const result = saveConsent(choices);
+    setRecord(result.record);
+    return result;
   }, []);
 
   const acceptAll = useCallback(() => {
-    const next = acceptAllConsent();
-    setRecord(next);
-    return next;
+    const result = acceptAllConsent();
+    setRecord(result.record);
+    return result;
   }, []);
 
   const rejectAll = useCallback(() => {
-    const next = rejectAllConsent();
-    setRecord(next);
-    return next;
+    const result = rejectAllConsent();
+    setRecord(result.record);
+    return result;
   }, []);
 
   const clear = useCallback(() => {

@@ -11,7 +11,10 @@
 
 - `src/core/consent/index.ts` e `useConsent.ts`: registro local versionado
   (`cadife_consent`), padrão negado, categorias `preferences`, `analytics` e
-  `marketing`, aceitar/rejeitar/revogar e assinatura de mudanças.
+  `marketing`, aceitar/rejeitar/revogar e assinatura de mudanças. Se o
+  navegador recusar a gravação, a escolha (inclusive revogação) continua valendo
+  em memória nesta página, o registro antigo é removido quando possível e a
+  interface mostra erro em vez de confirmar “salvo”.
 - `src/features/marketing/CookiesPreferences/ConsentBanner.tsx`: banner
   acessível com “Aceitar todos” e “Rejeitar não essenciais” equivalentes e link
   para personalizar.
@@ -54,7 +57,11 @@ desenvolvimento em `localhost:3100`, provider `none`):
 - com `NEXT_PUBLIC_ANALYTICS_PROVIDER=none`, nenhum script Umami foi inserido.
 - Limites: a validação visual foi em viewport desktop única (~1000×658, sem
   emulação móvel/leitor de tela); o teste com website ID/instância real do Umami
-  continua pendente.
+  continua pendente;
+- Falha de armazenamento: coberta por testes automatizados (gravação recusada,
+  remoção recusada e aviso na interface); quando o navegador bloqueia todo o
+  armazenamento, a revogação vale na página atual, mas não há como persistir
+  entre recarregamentos — a interface informa essa condição.
 
 Pendências para fechar a issue com evidência de produção:
 

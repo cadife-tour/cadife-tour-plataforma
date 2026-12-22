@@ -4,6 +4,10 @@
  * Padrão negado para todas as categorias opcionais. O registro fica apenas no
  * navegador (localStorage), sem PII, com versão de política e data da escolha.
  * `necessary` não é armazenada porque é sempre permitida.
+ *
+ * Se o navegador bloquear ou recusar a gravação, a escolha continua valendo na
+ * memória para esta página (inclusive uma revogação), e o resultado informa
+ * `persisted: false` para a interface avisar que não houve persistência.
  */
 
 export type OptionalConsentCategory = "preferences" | "analytics" | "marketing";
@@ -18,6 +22,12 @@ export interface ConsentRecord {
   version: number;
   choices: ConsentChoices;
   updatedAt: string;
+}
+
+export interface ConsentWriteResult {
+  record: ConsentRecord;
+  /** true somente quando o registro foi lido de volta do armazenamento. */
+  persisted: boolean;
 }
 
 export const CONSENT_POLICY_VERSION = 1;
@@ -36,6 +46,9 @@ export const DEFAULT_CONSENT_CHOICES: Readonly<ConsentChoices> = Object.freeze({
 });
 
 const CONSENT_CHANGE_EVENT = "cadife:consent-change";
+
+/** undefined = sem override; null = limpo só na memória; registro = gravação falhou. */
+let memoryConsent: ConsentRecord | null | undefined;
 
 function isOptionalCategory(value: unknown): value is OptionalConsentCategory {
   return value === "preferences" || value === "analytics" || value === "marketing";
@@ -102,7 +115,27 @@ function notifyConsentChange(): void {
   }
 }
 
+function persistRecord(record: ConsentRecord): boolean {
+  const store = storage();
+  if (!store) return false;
+  const serialized = JSON.stringify(record);
+  try {
+    store.setItem(CONSENT_STORAGE_KEY, serialized);
+    if (store.getItem(CONSENT_STORAGE_KEY) === serialized) return true;
+  } catch {
+    // Abaixo tentamos remover o registro antigo para que o padrão negado valha
+    // no próximo carregamento, mesmo sem conseguir salvar a nova escolha.
+  }
+  try {
+    store.removeItem(CONSENT_STORAGE_KEY);
+  } catch {
+    // Storage totalmente indisponível: resta o override em memória desta página.
+  }
+  return false;
+}
+
 export function readConsent(): ConsentRecord | null {
+  if (memoryConsent !== undefined) return memoryConsent;
   const store = storage();
   if (!store) return null;
   try {
@@ -116,41 +149,40 @@ export function getConsentChoices(): ConsentChoices {
   return readConsent()?.choices ?? { ...DEFAULT_CONSENT_CHOICES };
 }
 
-export function saveConsent(choices: Partial<ConsentChoices>): ConsentRecord {
+export function saveConsent(choices: Partial<ConsentChoices>): ConsentWriteResult {
   const record: ConsentRecord = {
     version: CONSENT_POLICY_VERSION,
     choices: normalizeChoices(choices),
     updatedAt: new Date().toISOString(),
   };
-  const store = storage();
-  if (store) {
-    try {
-      store.setItem(CONSENT_STORAGE_KEY, JSON.stringify(record));
-    } catch {
-      // Storage bloqueado: o consentimento não persiste e o padrão seguro continua negado.
-    }
-  }
+  const persisted = persistRecord(record);
+  // Em falha de gravação a escolha continua valendo para a página atual —
+  // em especial uma revogação nunca fica desfazendo o bloqueio neste carregamento.
+  memoryConsent = persisted ? undefined : record;
   notifyConsentChange();
-  return record;
+  return { record, persisted };
 }
 
-export function acceptAllConsent(): ConsentRecord {
+export function acceptAllConsent(): ConsentWriteResult {
   return saveConsent({ preferences: true, analytics: true, marketing: true });
 }
 
-export function rejectAllConsent(): ConsentRecord {
+export function rejectAllConsent(): ConsentWriteResult {
   return saveConsent({ preferences: false, analytics: false, marketing: false });
 }
 
 export function clearConsent(): void {
   const store = storage();
+  let removed = false;
   if (store) {
     try {
       store.removeItem(CONSENT_STORAGE_KEY);
+      removed = true;
     } catch {
-      // Sem storage, não há registro persistido para remover.
+      // Storage indisponível: o override em memória garante o padrão negado.
     }
   }
+  memoryConsent = removed ? undefined : null;
   notifyConsentChange();
 }
 
@@ -165,7 +197,11 @@ export function hasAnalyticsConsent(): boolean {
 export function subscribeConsent(listener: () => void): () => void {
   if (typeof window === "undefined") return () => {};
   const onStorage = (event: StorageEvent) => {
-    if (event.key === CONSENT_STORAGE_KEY || event.key === null) listener();
+    if (event.key === CONSENT_STORAGE_KEY || event.key === null) {
+      // Outra aba alterou o registro: ele passa a ser a fonte de verdade.
+      memoryConsent = undefined;
+      listener();
+    }
   };
   window.addEventListener(CONSENT_CHANGE_EVENT, listener);
   window.addEventListener("storage", onStorage);

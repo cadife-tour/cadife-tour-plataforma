@@ -52,6 +52,8 @@ beforeEach(() => {
 
 afterEach(() => {
   cleanup();
+  vi.restoreAllMocks();
+  clearConsent();
   localStorage.clear();
   delete window.umamiConfig;
   vi.unstubAllEnvs();
@@ -72,23 +74,86 @@ describe("Issue #44 — consentimento local (Rota A)", () => {
 
   it("salva escolhas com versão e data, permite aceitar/rejeitar e revogar", () => {
     const accepted = acceptAllConsent();
-    expect(accepted.version).toBe(CONSENT_POLICY_VERSION);
-    expect(accepted.choices).toEqual({ preferences: true, analytics: true, marketing: true });
-    expect(new Date(accepted.updatedAt).toString()).not.toBe("Invalid Date");
-    expect(readConsent()).toEqual(accepted);
+    expect(accepted.persisted).toBe(true);
+    expect(accepted.record.version).toBe(CONSENT_POLICY_VERSION);
+    expect(accepted.record.choices).toEqual({
+      preferences: true,
+      analytics: true,
+      marketing: true,
+    });
+    expect(new Date(accepted.record.updatedAt).toString()).not.toBe("Invalid Date");
+    expect(readConsent()).toEqual(accepted.record);
     expect(hasConsent("analytics")).toBe(true);
 
     const partial = saveConsent({ analytics: true });
-    expect(partial.choices).toEqual({ preferences: false, analytics: true, marketing: false });
+    expect(partial.persisted).toBe(true);
+    expect(partial.record.choices).toEqual({
+      preferences: false,
+      analytics: true,
+      marketing: false,
+    });
     expect(hasConsent("analytics")).toBe(true);
     expect(hasConsent("preferences")).toBe(false);
 
     const rejected = rejectAllConsent();
-    expect(rejected.choices).toEqual({ preferences: false, analytics: false, marketing: false });
+    expect(rejected.persisted).toBe(true);
+    expect(rejected.record.choices).toEqual({
+      preferences: false,
+      analytics: false,
+      marketing: false,
+    });
     expect(hasAnalyticsConsent()).toBe(false);
 
     clearConsent();
     expect(readConsent()).toBeNull();
+  });
+
+  it("mantém a revogação ativa na página e informa falha quando o armazenamento recusa a gravação", () => {
+    expect(acceptAllConsent().persisted).toBe(true);
+    expect(hasAnalyticsConsent()).toBe(true);
+
+    const setItem = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("QuotaExceededError", "QuotaExceededError");
+    });
+
+    const result = rejectAllConsent();
+    expect(result.persisted).toBe(false);
+    expect(result.record.choices).toEqual({
+      preferences: false,
+      analytics: false,
+      marketing: false,
+    });
+    // Mesmo sem conseguir gravar, a revogação bloqueia imediatamente nesta página
+    // e o registro antigo é removido para o próximo carregamento cair no padrão negado.
+    expect(hasAnalyticsConsent()).toBe(false);
+    expect(localStorage.getItem(CONSENT_STORAGE_KEY)).toBeNull();
+
+    vi.stubEnv("NEXT_PUBLIC_ANALYTICS_PROVIDER", "umami");
+    vi.stubEnv("NEXT_PUBLIC_UMAMI_WEBSITE_ID", "site-test");
+    const track = vi.fn();
+    vi.stubGlobal("umami", { track });
+    trackEvent("whatsapp_conversion", { cta_location: "footer", locale: "pt" });
+    expect(track).not.toHaveBeenCalled();
+
+    setItem.mockRestore();
+  });
+
+  it("mantém a revogação em memória mesmo quando gravar e remover o registro falham", () => {
+    expect(acceptAllConsent().persisted).toBe(true);
+    const setItem = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("QuotaExceededError", "QuotaExceededError");
+    });
+    const removeItem = vi.spyOn(Storage.prototype, "removeItem").mockImplementation(() => {
+      throw new DOMException("SecurityError", "SecurityError");
+    });
+
+    const result = rejectAllConsent();
+    expect(result.persisted).toBe(false);
+    expect(hasAnalyticsConsent()).toBe(false);
+    expect(readConsent()?.choices.analytics).toBe(false);
+
+    setItem.mockRestore();
+    removeItem.mockRestore();
   });
 
   it("ignora registro inválido ou de versão anterior e volta ao padrão negado", () => {
@@ -328,6 +393,24 @@ describe("Issue #44 — banner e central de preferências", () => {
     expect(screen.getByRole("button", { name: "Rechazar no esenciales" })).toBeInTheDocument();
   });
 
+  it("avisa no banner quando não consegue salvar a escolha no navegador", async () => {
+    const setItem = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("QuotaExceededError", "QuotaExceededError");
+    });
+    render(
+      <LocaleProvider initialLocale="pt">
+        <ConsentBanner />
+      </LocaleProvider>
+    );
+
+    expect(await screen.findByRole("heading", { name: "Sua privacidade" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Aceitar todos" }));
+
+    expect(screen.getByRole("alert")).toHaveTextContent(/não foi possível salvar neste navegador/i);
+    expect(screen.getByRole("heading", { name: "Sua privacidade" })).toBeInTheDocument();
+    setItem.mockRestore();
+  });
+
   it("central de preferências salva escolhas granulares e permite revogar", async () => {
     render(
       <LocaleProvider initialLocale="pt">
@@ -358,6 +441,33 @@ describe("Issue #44 — banner e central de preferências", () => {
       analytics: false,
       marketing: false,
     });
+  });
+
+  it("mostra erro de gravação e ainda revoga imediatamente na central", async () => {
+    expect(saveConsent({ analytics: true }).persisted).toBe(true);
+    const setItem = vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("QuotaExceededError", "QuotaExceededError");
+    });
+
+    render(
+      <LocaleProvider initialLocale="pt">
+        <CookiesPreferencesView />
+      </LocaleProvider>
+    );
+
+    const analyticsSwitch = screen.getByRole("switch", {
+      name: /permitir 3\.3\. cookies de análise/i,
+    });
+    expect(analyticsSwitch).toBeChecked();
+
+    fireEvent.click(screen.getByRole("button", { name: "Rejeitar não essenciais" }));
+
+    expect(screen.getByText(/não foi possível salvar neste navegador/i)).toBeInTheDocument();
+    expect(screen.queryByText("Preferências salvas.")).toBeNull();
+    expect(hasAnalyticsConsent()).toBe(false);
+    expect(analyticsSwitch).not.toBeChecked();
+
+    setItem.mockRestore();
   });
 
   it("registra cliques de navegação entre seções no Header e no Footer", () => {

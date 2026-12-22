@@ -11,6 +11,7 @@ export interface CookieConsentCopy {
   preferencesDescription: string;
   savePreferences: string;
   savedMessage: string;
+  saveErrorMessage: string;
   alwaysActive: string;
   active: string;
   inactive: string;
@@ -32,6 +33,8 @@ export const cookieConsentCopy: Record<Locale, CookieConsentCopy> = {
       "Escolha quais categorias opcionais podem ser ativadas. As escolhas ficam salvas neste navegador e podem ser alteradas quando você quiser.",
     savePreferences: "Salvar preferências",
     savedMessage: "Preferências salvas.",
+    saveErrorMessage:
+      "Não foi possível salvar neste navegador. A escolha vale apenas nesta página; verifique se o armazenamento local está liberado.",
     alwaysActive: "Sempre ativo",
     active: "Ativo",
     inactive: "Desativado",
@@ -50,6 +53,8 @@ export const cookieConsentCopy: Record<Locale, CookieConsentCopy> = {
       "Choose which optional categories may be enabled. Your choices are saved in this browser and can be changed at any time.",
     savePreferences: "Save preferences",
     savedMessage: "Preferences saved.",
+    saveErrorMessage:
+      "We could not save in this browser. Your choice applies only on this page; check whether local storage is enabled.",
     alwaysActive: "Always active",
     active: "Active",
     inactive: "Disabled",
@@ -68,6 +73,8 @@ export const cookieConsentCopy: Record<Locale, CookieConsentCopy> = {
       "Elija qué categorías opcionales pueden activarse. Las elecciones se guardan en este navegador y pueden modificarse cuando quiera.",
     savePreferences: "Guardar preferencias",
     savedMessage: "Preferencias guardadas.",
+    saveErrorMessage:
+      "No fue posible guardar en este navegador. La elección solo vale en esta página; compruebe si el almacenamiento local está habilitado.",
     alwaysActive: "Siempre activo",
     active: "Activo",
     inactive: "Desactivado",

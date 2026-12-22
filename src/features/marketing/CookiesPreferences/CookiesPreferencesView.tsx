@@ -22,7 +22,7 @@ export const CookiesPreferencesView: React.FC = () => {
   const consentCopy = cookieConsentCopy[locale] || cookieConsentCopy.pt;
   const { hydrated, choices, save, acceptAll, rejectAll } = useConsent();
   const [draft, setDraft] = useState<ConsentChoices>(choices);
-  const [saved, setSaved] = useState(false);
+  const [feedback, setFeedback] = useState<"saved" | "error" | null>(null);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -34,25 +34,25 @@ export const CookiesPreferencesView: React.FC = () => {
   }, [hydrated, choices.preferences, choices.analytics, choices.marketing]);
 
   const updateDraft = (category: OptionalConsentCategory, checked: boolean) => {
-    setSaved(false);
+    setFeedback(null);
     setDraft((previous) => ({ ...previous, [category]: checked }));
   };
 
   const handleSave = () => {
-    save(draft);
-    setSaved(true);
+    const result = save(draft);
+    setFeedback(result.persisted ? "saved" : "error");
   };
 
   const handleAcceptAll = () => {
-    const next = acceptAll();
-    setDraft(next.choices);
-    setSaved(true);
+    const result = acceptAll();
+    setDraft(result.record.choices);
+    setFeedback(result.persisted ? "saved" : "error");
   };
 
   const handleRejectAll = () => {
-    const next = rejectAll();
-    setDraft(next.choices);
-    setSaved(true);
+    const result = rejectAll();
+    setDraft(result.record.choices);
+    setFeedback(result.persisted ? "saved" : "error");
   };
 
   return (
@@ -201,7 +201,11 @@ export const CookiesPreferencesView: React.FC = () => {
                 {consentCopy.rejectAll}
               </Button>
               <span role="status" aria-live="polite" className="text-sm text-foreground-muted">
-                {saved ? consentCopy.savedMessage : ""}
+                {feedback === "saved"
+                  ? consentCopy.savedMessage
+                  : feedback === "error"
+                    ? consentCopy.saveErrorMessage
+                    : ""}
               </span>
             </div>
             <p className="sr-only" role="status">
