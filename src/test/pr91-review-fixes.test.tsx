@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { destinationLabel, destinationPages } from "@/content/destinationPages";
 import { destinationPath } from "@/core/routing/destinations";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
-import { DestinationLinks } from "@/features/marketing/DestinationLinks";
+import { DestinationLinks } from "@/features/destinations/DestinationLinks";
 import { DestinationsSection } from "@/features/destinations/DestinationsSection/DestinationsSection";
 
 afterEach(cleanup);

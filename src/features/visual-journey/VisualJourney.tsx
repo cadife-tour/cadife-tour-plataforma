@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { useGpuCapability } from "./hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 import { useScrollProgress } from "./hooks/useScrollProgress";
 import { StaticAtmosphere } from "./fallback/StaticAtmosphere";
 

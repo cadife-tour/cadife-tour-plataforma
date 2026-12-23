@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { LandingSections } from "@/features/marketing/LandingSections";
+import { LandingSections } from "@/app/(site)/_components/LandingSections";
 import { GoogleReviewsSlot } from "@/features/reviews/GoogleReviewsSlot";
 import { HomePageSwitcher } from "@/features/marketing/HomePageSwitcher";
 import { ContinuousJourneyHero } from "@/features/travel-experience/components/ContinuousJourneyHero";

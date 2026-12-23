@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { render, screen, within } from "@testing-library/react";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
-import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 import { DestinationLanding } from "@/features/destinations/DestinationLanding/DestinationLanding";
 import { destinationLandings, getDestinationLanding } from "@/content/destinations";
 import { destinationPages, destinationLabel } from "@/content/destinationPages";
@@ -17,7 +17,7 @@ import sitemap from "@/app/sitemap";
 import nextConfig from "../../next.config";
 import type { Locale } from "@/content/types";
 
-vi.mock("@/features/visual-journey/hooks/useGpuCapability", () => ({
+vi.mock("@/core/device/useGpuCapability", () => ({
   useGpuCapability: vi.fn(),
 }));
 

@@ -6,14 +6,14 @@ import { LocaleProvider, useLocale } from "@/core/i18n/LocaleContext";
 import { DestinationLanding } from "@/features/destinations/DestinationLanding/DestinationLanding";
 import { getDestinationLanding } from "@/content/destinations";
 import { destinationLocaleFromPath } from "@/core/routing/destinations";
-import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 
 vi.mock("next/navigation", async (importOriginal) => {
   const actual = await importOriginal<typeof NavigationModule>();
   return { ...actual, usePathname: vi.fn(() => "/") };
 });
 
-vi.mock("@/features/visual-journey/hooks/useGpuCapability", () => ({
+vi.mock("@/core/device/useGpuCapability", () => ({
   useGpuCapability: vi.fn(),
 }));
 

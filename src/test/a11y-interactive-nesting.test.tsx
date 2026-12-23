@@ -5,7 +5,7 @@ import { SkipToContent } from "@/shared/ui/SkipToContent/SkipToContent";
 import { Header } from "@/features/marketing/Header/Header";
 import { Footer } from "@/features/marketing/Footer/Footer";
 import { HeroSection } from "@/features/marketing/HeroSection/HeroSection";
-import { LandingSections } from "@/features/marketing/LandingSections";
+import { LandingSections } from "@/app/(site)/_components/LandingSections";
 
 /**
  * Guarda de regressao de semantica interativa.

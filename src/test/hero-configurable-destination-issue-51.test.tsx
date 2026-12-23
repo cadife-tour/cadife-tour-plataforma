@@ -6,9 +6,9 @@ import {
   getDestinationConfig,
   getExperiencePhases,
 } from "@/features/travel-experience/config/travelExperienceConfig";
-import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 
-vi.mock("@/features/visual-journey/hooks/useGpuCapability", () => ({
+vi.mock("@/core/device/useGpuCapability", () => ({
   useGpuCapability: vi.fn(),
 }));
 

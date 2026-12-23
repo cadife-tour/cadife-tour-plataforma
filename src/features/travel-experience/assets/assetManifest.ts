@@ -1,19 +1,8 @@
 /**
- * Manifesto de mídia da Hero.
- * Os modelos experimentais não são carregados pela POC híbrida.
+ * Manifesto de mídia da Hero em vídeo.
+ * Cada destino referencia apenas o vídeo, poster e still usados pela engine.
  */
 export const ASSET_MANIFEST = {
-  models: {
-    airplane: "/assets/models/airplane.glb",
-    chile: "/assets/models/chile_andes.glb",
-  },
-  textures: {
-    cloud: "/assets/textures/cloud.webp",
-    patagonia: "/assets/destinations/patagonia.webp",
-  },
-  videos: {
-    heroJourney: "/assets/hero/airplane-journey-scrub.mp4",
-  },
   destinations: {
     chile: {
       videoSrc: "/assets/hero/airplane-journey-scrub.mp4",

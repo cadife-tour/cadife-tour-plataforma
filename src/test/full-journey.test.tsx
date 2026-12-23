@@ -3,9 +3,9 @@ import { act, render, screen } from "@testing-library/react";
 import { HeroSection } from "@/features/marketing/HeroSection/HeroSection";
 import { TravelExperience } from "@/features/travel-experience/TravelExperience";
 import { JOURNEY_SCENES } from "@/features/travel-experience/config/journeyScenes";
-import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 
-vi.mock("@/features/visual-journey/hooks/useGpuCapability", () => ({ useGpuCapability: vi.fn() }));
+vi.mock("@/core/device/useGpuCapability", () => ({ useGpuCapability: vi.fn() }));
 const capability = vi.mocked(useGpuCapability);
 const base = {
   canRender3D: true,

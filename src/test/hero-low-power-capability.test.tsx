@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, fireEvent, render, renderHook, screen, within } from "@testing-library/react";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import { HeroSection } from "@/features/marketing/HeroSection/HeroSection";
-import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 
 const originalMatchMedia = window.matchMedia;
 

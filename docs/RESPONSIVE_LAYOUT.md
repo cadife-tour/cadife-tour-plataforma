@@ -58,7 +58,7 @@ não só `scrollWidth`. Canvases do Liquid Glass fora da viewport são decorativ
 
 ## Mídia (`object-fit`)
 
-Auditadas: Hero (`ContinuousJourneyHero`, `TravelExperience`, `TravelVideoScrubber`) e ContactSection usam
+Auditadas: Hero (`ContinuousJourneyHero`, `TravelExperience`) e ContactSection usam
 `object-cover` (superfícies imersivas); Header usa logo `object-contain`; Footer usa selo `object-contain`;
 selo Cadastur usa `h-auto w-full` (proporção intrínseca, sem corte); cards de Destinos usam `aspect-video` +
 `object-cover`. Todos já estavam adequados e foram mantidos. Único ajuste: `sizes` das imagens de Destinos, alinhado

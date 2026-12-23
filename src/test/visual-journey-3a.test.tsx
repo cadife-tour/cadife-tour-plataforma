@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, renderHook, act } from "@testing-library/react";
 import { StaticAtmosphere } from "@/features/visual-journey/fallback/StaticAtmosphere";
-import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 import { useScrollProgress } from "@/features/visual-journey/hooks/useScrollProgress";
 
 describe("Fase 3A — Visual Journey Hooks & Static Fallback", () => {

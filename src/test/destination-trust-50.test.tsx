@@ -14,9 +14,9 @@ import type { ReviewsData } from "@/features/reviews/types";
 import { AboutAndTrustSection } from "@/features/marketing/AboutAndTrustSection/AboutAndTrustSection";
 import { DestinationLanding } from "@/features/destinations/DestinationLanding/DestinationLanding";
 import * as analytics from "@/core/analytics";
-import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 
-vi.mock("@/features/visual-journey/hooks/useGpuCapability", () => ({
+vi.mock("@/core/device/useGpuCapability", () => ({
   useGpuCapability: vi.fn(),
 }));
 
