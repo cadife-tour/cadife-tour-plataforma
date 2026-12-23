@@ -7,6 +7,7 @@ import { WhatsAppCta } from "@/shared/ui/WhatsAppCta";
 import { contactInfo, institutionalInfo } from "@/content/data";
 import { SocialIcon } from "@/shared/ui/SocialIcon";
 import { useLocale } from "@/core/i18n/LocaleContext";
+import { trackEvent } from "@/core/analytics";
 
 const linkClass =
   "inline-flex min-h-[44px] items-center rounded py-0.5 transition-colors duration-micro ease-standard hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-focus motion-reduce:transition-none";
@@ -158,7 +159,17 @@ export const Footer: React.FC = () => {
             <ul className="space-y-0.5 text-sm">
               {NAV_ITEMS.map(({ href, key }) => (
                 <li key={href}>
-                  <a href={href} className={linkClass}>
+                  <a
+                    href={href}
+                    className={linkClass}
+                    onClick={() =>
+                      trackEvent("section_navigation", {
+                        section_id: href.replace("/#", ""),
+                        source: "footer",
+                        locale,
+                      })
+                    }
+                  >
                     {t[key]}
                   </a>
                 </li>

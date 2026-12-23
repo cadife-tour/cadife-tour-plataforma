@@ -1,16 +1,59 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ExternalLink, ShieldCheck } from "lucide-react";
+import { Button } from "@/shared/ui/Button/Button";
 import { Container } from "@/shared/ui/Container/Container";
 import { useLocale } from "@/core/i18n/LocaleContext";
+import {
+  isOptionalConsentCategory,
+  type ConsentChoices,
+  type OptionalConsentCategory,
+} from "@/core/consent";
+import { useConsent } from "@/core/consent/useConsent";
+import { cookieConsentCopy } from "@/content/cookieConsent";
 import { cookiesPolicyContent } from "@/content/cookiesPolicy";
 import { institutionalInfo } from "@/content/data";
 
 export const CookiesPreferencesView: React.FC = () => {
   const { locale } = useLocale();
   const content = cookiesPolicyContent[locale] || cookiesPolicyContent.pt;
+  const consentCopy = cookieConsentCopy[locale] || cookieConsentCopy.pt;
+  const { hydrated, choices, save, acceptAll, rejectAll } = useConsent();
+  const [draft, setDraft] = useState<ConsentChoices>(choices);
+  const [feedback, setFeedback] = useState<"saved" | "error" | null>(null);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    setDraft({
+      preferences: choices.preferences,
+      analytics: choices.analytics,
+      marketing: choices.marketing,
+    });
+  }, [hydrated, choices.preferences, choices.analytics, choices.marketing]);
+
+  const updateDraft = (category: OptionalConsentCategory, checked: boolean) => {
+    setFeedback(null);
+    setDraft((previous) => ({ ...previous, [category]: checked }));
+  };
+
+  const handleSave = () => {
+    const result = save(draft);
+    setFeedback(result.persisted ? "saved" : "error");
+  };
+
+  const handleAcceptAll = () => {
+    const result = acceptAll();
+    setDraft(result.record.choices);
+    setFeedback(result.persisted ? "saved" : "error");
+  };
+
+  const handleRejectAll = () => {
+    const result = rejectAll();
+    setDraft(result.record.choices);
+    setFeedback(result.persisted ? "saved" : "error");
+  };
 
   return (
     <article className="pb-20 pt-28 sm:pt-32 lg:pb-28">
@@ -57,6 +100,118 @@ export const CookiesPreferencesView: React.FC = () => {
               </a>
             </div>
           </header>
+
+          {/* Interactive preferences center */}
+          <section
+            aria-labelledby="cookie-preferences-heading"
+            className="space-y-5 rounded-xl border border-border bg-surface p-6 sm:p-8"
+          >
+            <div className="max-w-2xl space-y-2">
+              <h2
+                id="cookie-preferences-heading"
+                className="font-heading text-2xl font-bold text-foreground"
+              >
+                {consentCopy.preferencesTitle}
+              </h2>
+              <p className="text-sm leading-relaxed text-foreground-muted">
+                {consentCopy.preferencesDescription}
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {content.categories.map((category) => {
+                const categoryId = category.id;
+                if (!isOptionalConsentCategory(categoryId)) {
+                  return (
+                    <div
+                      key={categoryId}
+                      className="flex items-start justify-between gap-4 rounded-lg border border-border bg-surface-elevated p-4"
+                    >
+                      <div className="space-y-1">
+                        <h3 className="font-heading text-base font-bold text-foreground">
+                          {category.title}
+                        </h3>
+                        <p className="text-sm leading-relaxed text-foreground-muted">
+                          {category.description}
+                        </p>
+                      </div>
+                      <span className="shrink-0 rounded-md bg-brand-primary/20 px-2.5 py-1 text-xs font-semibold text-foreground">
+                        {consentCopy.alwaysActive}
+                      </span>
+                    </div>
+                  );
+                }
+
+                const checked = draft[categoryId];
+                const inputId = `consent-${categoryId}`;
+                const descriptionId = `consent-${categoryId}-description`;
+                return (
+                  <div
+                    key={categoryId}
+                    className="flex items-start justify-between gap-4 rounded-lg border border-border bg-surface-elevated p-4"
+                  >
+                    <div className="space-y-1">
+                      <label
+                        htmlFor={inputId}
+                        className="font-heading text-base font-bold text-foreground"
+                      >
+                        {category.title}
+                      </label>
+                      <p
+                        id={descriptionId}
+                        className="text-sm leading-relaxed text-foreground-muted"
+                      >
+                        {category.description}
+                      </p>
+                    </div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <span className="text-xs font-semibold text-foreground-muted">
+                        {checked ? consentCopy.active : consentCopy.inactive}
+                      </span>
+                      <label className="relative inline-flex min-h-[44px] cursor-pointer items-center">
+                        <input
+                          id={inputId}
+                          type="checkbox"
+                          role="switch"
+                          checked={checked}
+                          onChange={(event) => updateDraft(categoryId, event.currentTarget.checked)}
+                          aria-describedby={descriptionId}
+                          aria-label={consentCopy.preferencesToggleLabel(category.title)}
+                          className="peer sr-only"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="relative h-6 w-11 rounded-full bg-surface-muted transition-colors after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:transition-transform peer-checked:bg-brand-primary peer-checked:after:translate-x-5 peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus motion-reduce:transition-none motion-reduce:after:transition-none"
+                        />
+                      </label>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="flex flex-col gap-3 border-t border-border/60 pt-4 sm:flex-row sm:flex-wrap sm:items-center">
+              <Button variant="primary" onClick={handleSave}>
+                {consentCopy.savePreferences}
+              </Button>
+              <Button variant="outline" onClick={handleAcceptAll}>
+                {consentCopy.acceptAll}
+              </Button>
+              <Button variant="outline" onClick={handleRejectAll}>
+                {consentCopy.rejectAll}
+              </Button>
+              <span role="status" aria-live="polite" className="text-sm text-foreground-muted">
+                {feedback === "saved"
+                  ? consentCopy.savedMessage
+                  : feedback === "error"
+                    ? consentCopy.saveErrorMessage
+                    : ""}
+              </span>
+            </div>
+            <p className="sr-only" role="status">
+              {hydrated ? "" : "Preferências de consentimento carregando."}
+            </p>
+          </section>
 
           {/* Current Operational Status */}
           <section

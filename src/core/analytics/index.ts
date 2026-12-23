@@ -1,12 +1,15 @@
 import type { Locale } from "@/content/types";
+import { hasAnalyticsConsent } from "@/core/consent";
+import { getAnalyticsConfig } from "./config";
 
 /**
  * Contrato estrito e fechado de eventos de telemetria da CADIFE Tour.
  *
- * Princípios Invioláveis:
- * 1. Zero PII (Sem nomes, telefones, IPs ou mensagens pessoais).
+ * Princípios invioláveis:
+ * 1. Zero PII (sem nomes, telefones, IPs ou mensagens pessoais).
  * 2. Tipagem estrita: impede eventos ou payloads arbitrários em compile-time.
  * 3. Privacy-First: responde "qual ação comercial ocorreu" e não "quem é o usuário".
+ * 4. Rota A: nada é enviado antes do consentimento da categoria `analytics`.
  */
 export type AnalyticsEventMap = {
   /** Evento central de negócio disparado em cliques de WhatsApp */
@@ -27,6 +30,13 @@ export type AnalyticsEventMap = {
     question_id: string;
     locale: Locale;
     state: "opened" | "closed";
+  };
+
+  /** Mede navegação intencional entre seções (Header/Footer) */
+  section_navigation: {
+    section_id: string;
+    source: "header" | "footer";
+    locale: Locale;
   };
 
   /** Mede alternância intencional de idioma pelo usuário */
@@ -61,39 +71,37 @@ export type AnalyticsEventMap = {
 
 export type AnalyticsEventName = keyof AnalyticsEventMap;
 
+interface UmamiWindow extends Window {
+  umami?: {
+    track?: (eventName?: string | Record<string, unknown>, data?: Record<string, unknown>) => void;
+  };
+}
+
 /**
- * Fachada Central de Telemetria Privacy-First.
+ * Fachada central de telemetria privacy-first.
  *
- * Operação não-bloqueante, segura e desacoplada de provedores externos.
+ * Envia apenas para o provedor configurado (atualmente Umami) e somente depois
+ * de `analytics` estar autorizado no consentimento local. Falhas nunca
+ * interrompem a navegação.
  */
 export function trackEvent<K extends AnalyticsEventName>(
   event: K,
   payload: AnalyticsEventMap[K]
 ): void {
   try {
-    if (typeof window !== "undefined") {
-      // 1. Log seguro em desenvolvimento (nunca polui produção)
-      if (process.env.NODE_ENV === "development") {
-        console.info(`[Telemetry Event: ${event}]`, payload);
-      }
+    if (typeof window === "undefined") return;
+    if (!getAnalyticsConfig()) return;
+    if (!hasAnalyticsConsent()) return;
 
-      // 2. Adapter agnóstico para provedores privacy-first compatíveis (ex: Plausible)
-      const win = window as unknown as {
-        plausible?: (eventName: string, options?: { props: Record<string, unknown> }) => void;
-      };
-      if (typeof win.plausible === "function") {
-        win.plausible(event, { props: payload as unknown as Record<string, unknown> });
-      }
+    const tracker = (window as UmamiWindow).umami;
+    if (typeof tracker?.track !== "function") return;
 
-      // 3. Adapter agnóstico para gtag (se explicitamente injetado)
-      const winGtag = window as unknown as {
-        gtag?: (command: string, eventName: string, eventParams: Record<string, unknown>) => void;
-      };
-      if (typeof winGtag.gtag === "function") {
-        winGtag.gtag("event", event, payload as unknown as Record<string, unknown>);
-      }
+    if (process.env.NODE_ENV === "development") {
+      console.info(`[Telemetry Event: ${event}]`, payload);
     }
+
+    tracker.track(event, payload as unknown as Record<string, unknown>);
   } catch {
-    // Falha silenciosa total para garantir que a navegação do usuário NUNCA seja interrompida
+    // Falha silenciosa total: a navegação do usuário nunca é interrompida.
   }
 }
