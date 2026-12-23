@@ -158,12 +158,13 @@ describe("Issue #43 — Dados oficiais e legais centralizados", () => {
         name: /política de cookies e preferências de cookies/i,
       })
     ).toBeInTheDocument();
-    expect(screen.getByText("15 de novembro de 2026")).toBeInTheDocument();
+    expect(screen.getByText("19 de dezembro de 2026")).toBeInTheDocument();
     expect(screen.getByText("cadife_locale")).toBeInTheDocument();
+    expect(screen.getByText("cadife_consent")).toBeInTheDocument();
     expect(screen.getByText("contato@cadifetour.com")).toBeInTheDocument();
     expect(screen.getByText("+55 47 99671-4510")).toBeInTheDocument();
     expect(screen.getByText("40.357.012/0001-92")).toBeInTheDocument();
-    expect(screen.queryByRole("switch")).not.toBeInTheDocument();
+    expect(screen.getAllByRole("switch")).toHaveLength(3);
     unmount();
 
     const { unmount: unmountEn } = render(
