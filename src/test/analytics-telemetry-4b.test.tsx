@@ -6,7 +6,7 @@ import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import { DestinationsSection } from "@/features/destinations/DestinationsSection/DestinationsSection";
 import { FaqAndCtaSection } from "@/features/marketing/FaqAndCtaSection/FaqAndCtaSection";
 import { AboutAndTrustSection } from "@/features/marketing/AboutAndTrustSection/AboutAndTrustSection";
-import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 
 describe("Fase 4B — Telemetria & Analytics Privacy-First", () => {
   beforeEach(() => {

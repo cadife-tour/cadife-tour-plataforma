@@ -2,10 +2,10 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
 import { TravelExperience } from "@/features/travel-experience/TravelExperience";
-import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 import { createWhatsAppUrl } from "@/shared/utils/whatsapp";
 
-vi.mock("@/features/visual-journey/hooks/useGpuCapability", () => ({
+vi.mock("@/core/device/useGpuCapability", () => ({
   useGpuCapability: vi.fn(),
 }));
 

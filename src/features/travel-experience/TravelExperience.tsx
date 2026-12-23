@@ -8,7 +8,7 @@ import { useLocale } from "@/core/i18n/LocaleContext";
 import { Container } from "@/shared/ui/Container/Container";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGpuCapability } from "@/features/visual-journey/hooks/useGpuCapability";
+import { useGpuCapability } from "@/core/device/useGpuCapability";
 import { TravelOverlay } from "./components/TravelOverlay";
 import { ASSET_MANIFEST } from "./assets/assetManifest";
 import { clamp } from "./timeline/timelineUtils";

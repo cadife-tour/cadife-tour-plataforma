@@ -28,7 +28,7 @@
 - `src/core/analytics/index.ts`: adapter único Umami, sem enviar eventos antes do
   consentimento; adicionado `section_navigation` e instrumentação nas âncoras de
   Header/Footer.
-- `src/shared/layout/SiteChrome.tsx`: banner e carregador de analytics montados
+- `src/app/_components/SiteChrome.tsx`: banner e carregador de analytics montados
   nos dois root layouts.
 - `src/content/cookieConsent.ts` e `src/content/cookiesPolicy.ts`: copy PT/EN/ES
   e política/inventário atualizados.

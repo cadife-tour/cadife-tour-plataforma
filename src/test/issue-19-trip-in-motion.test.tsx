@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
-import { LandingSections } from "@/features/marketing/LandingSections";
+import { LandingSections } from "@/app/(site)/_components/LandingSections";
 import { TripInMotionSection } from "@/features/marketing/TripInMotionSection/TripInMotionSection";
 
 describe("Issue #19 — Seção Sua Viagem em Movimento", () => {

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "@/core/theme/globals.css";
 import { baiJamjuree, roboto } from "@/core/theme/fonts";
 import { LocaleProvider } from "@/core/i18n/LocaleContext";
-import { SiteChrome } from "@/shared/layout/SiteChrome";
+import { SiteChrome } from "@/app/_components/SiteChrome";
 import { rootMetadata } from "@/shared/layout/rootMetadata";
 
 export const metadata: Metadata = rootMetadata;
