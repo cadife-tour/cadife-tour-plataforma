@@ -2,6 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent } from "@testing-library/react";
 import { LocaleProvider, useLocale } from "@/core/i18n/LocaleContext";
 import { metadata } from "@/app/(site)/layout";
+import { DEFAULT_SOCIAL_IMAGE, SITE_ORIGIN } from "@/shared/layout/rootMetadata";
 
 const LocaleConsumer = () => {
   const { locale, setLocale } = useLocale();
@@ -40,17 +41,11 @@ describe("Fase 4E — SEO, Metadata e i18n Boundaries", () => {
 
   it("ISS-02: configures real Open Graph and Twitter card images", () => {
     expect(metadata.openGraph).toBeDefined();
-    expect(metadata.openGraph?.images).toEqual([
-      {
-        url: "/assets/brand/logo.webp",
-        width: 768,
-        height: 264,
-        alt: "CADIFE Tour — Consultoria e Experiências de Viagem Sob Medida",
-      },
-    ]);
+    expect(metadata.openGraph?.url).toBe(SITE_ORIGIN);
+    expect(metadata.openGraph?.images).toEqual([DEFAULT_SOCIAL_IMAGE]);
 
     expect(metadata.twitter).toBeDefined();
-    expect(metadata.twitter?.images).toEqual(["/assets/brand/logo.webp"]);
+    expect(metadata.twitter?.images).toEqual([DEFAULT_SOCIAL_IMAGE]);
   });
 
   it("ISS-03: preserves clean canonical and avoids misleading query-based hreflang", () => {

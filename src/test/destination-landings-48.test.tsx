@@ -200,11 +200,18 @@ describe("Landings de destino — metadata e SEO técnico (#52)", () => {
       params: Promise.resolve({ locale: "es", destination: "peru" }),
     });
     const copy = getDestinationLanding("peru")?.copy;
-    const still = "/assets/hero/destinations/peru-still.webp";
+    const still = "/assets/og/peru.jpg";
+    const socialImage = (locale: "pt" | "en" | "es") => ({
+      url: still,
+      width: 1200,
+      height: 630,
+      type: "image/jpeg",
+      alt: copy?.[locale].meta.title,
+    });
 
-    expect(pt.openGraph?.images).toEqual([{ url: still, alt: copy?.pt.meta.title }]);
-    expect(en.openGraph?.images).toEqual([{ url: still, alt: copy?.en.meta.title }]);
-    expect(es.openGraph?.images).toEqual([{ url: still, alt: copy?.es.meta.title }]);
+    expect(pt.openGraph?.images).toEqual([socialImage("pt")]);
+    expect(en.openGraph?.images).toEqual([socialImage("en")]);
+    expect(es.openGraph?.images).toEqual([socialImage("es")]);
 
     for (const [metadata, locale] of [
       [pt, "pt"],
@@ -215,7 +222,7 @@ describe("Landings de destino — metadata e SEO técnico (#52)", () => {
         card: "summary_large_image",
         title: copy?.[locale].meta.title,
         description: copy?.[locale].meta.description,
-        images: [still],
+        images: [socialImage(locale)],
       });
     }
 

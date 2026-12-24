@@ -9,7 +9,7 @@ import { DestinationLink } from "@/features/destinations/DestinationLink";
 /** Introdução editorial exclusiva do destino, em HTML puro. */
 export function DestinationIntroSection({ copy }: { copy: DestinationCopy }) {
   return (
-    <section className="border-b border-border py-16 lg:py-20">
+    <section aria-label={copy.eyebrow} className="border-b border-border py-16 lg:py-20">
       <Container>
         <div className="max-w-3xl space-y-5">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">

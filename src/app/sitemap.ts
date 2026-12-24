@@ -6,11 +6,11 @@ import {
   destinationAlternates,
   destinationPath,
 } from "@/core/routing/destinations";
+import { SITE_ORIGIN, absoluteUrl } from "@/shared/layout/rootMetadata";
 import type { MetadataRoute } from "next";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://cadifetour.com.br";
-  const lastModified = new Date();
+  const baseUrl = SITE_ORIGIN;
   const publishedSlugs = new Set(getPublishedDestinationSlugs());
 
   /** hreflang exige URL absoluta no sitemap. */
@@ -18,17 +18,22 @@ export default function sitemap(): MetadataRoute.Sitemap {
     return Object.fromEntries(
       Object.entries(destinationAlternates(slug)).map(([language, path]) => [
         language,
-        new URL(path, baseUrl).href,
+        absoluteUrl(path),
       ])
     );
   }
 
+  /**
+   * Sem `lastModified`: o conteúdo ainda não possui data de atualização
+   * confiável por página, e a data do build sinalizaria mudança inexistente.
+   * Somente URLs canônicas e indexáveis entram aqui; páginas com noindex
+   * (`/home-2`, demos e POCs) ficam de fora.
+   */
   const destinationEntries: MetadataRoute.Sitemap = destinationPages
     .filter(({ slug }) => publishedSlugs.has(slug))
     .flatMap(({ slug }) =>
       [DEFAULT_LOCALE, ...PREFIXED_LOCALES].map((locale) => ({
-        url: new URL(destinationPath(slug, locale), baseUrl).href,
-        lastModified,
+        url: absoluteUrl(destinationPath(slug, locale)),
         changeFrequency: "monthly" as const,
         priority: locale === DEFAULT_LOCALE ? 0.8 : 0.7,
         alternates: { languages: absoluteAlternates(slug) },
@@ -38,13 +43,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified,
       changeFrequency: "weekly",
       priority: 1.0,
     },
     {
-      url: new URL("/preferencias-de-cookies", baseUrl).href,
-      lastModified,
+      url: absoluteUrl("/preferencias-de-cookies"),
       changeFrequency: "monthly",
       priority: 0.3,
     },

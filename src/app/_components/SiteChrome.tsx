@@ -5,6 +5,7 @@ import { Footer } from "@/features/marketing/Footer/Footer";
 import { VisualJourney } from "@/features/visual-journey/VisualJourney";
 import { ConsentBanner } from "@/features/marketing/CookiesPreferences/ConsentBanner";
 import { AnalyticsScript } from "@/core/analytics/AnalyticsScript";
+import { SiteStructuredData } from "./SiteStructuredData";
 
 /**
  * Estrutura comum a todos os root layouts: fica dentro do `LocaleProvider` de
@@ -14,6 +15,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <SkipToContent />
+      <SiteStructuredData />
       <VisualJourney />
       <Header />
       <main id="main-content" className="flex-1">
