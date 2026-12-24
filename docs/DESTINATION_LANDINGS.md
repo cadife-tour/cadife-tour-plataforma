@@ -109,6 +109,15 @@ landings —, conforme `docs/GOOGLE_REVIEWS.md`.
 - links da home usam `destinationPath(slug, locale)`, então um visitante EN/ES
   não cai em landing portuguesa.
 
+## Dívida técnica
+
+- **Cartão social padrão reutiliza a cena Chile (#42).** `public/assets/og/default.jpg`
+  é byte-idêntico a `public/assets/og/chile.jpg` (mesmo SHA-256) e é usado como imagem
+  social padrão da home, de `/preferencias-de-cookies`, do fallback de destinos e de
+  `TravelAgency.image` no JSON-LD. A home ainda não possui cartão social neutro próprio;
+  follow-up: gerar um `default.jpg` neutro (ou cartão próprio da home/cookies), validar
+  que ele não duplica um card de destino e atualizar o `alt` se necessário.
+
 ## Decisão de escopo — Brasil
 
 O card "Brasil" do épico #48 é publicado como a landing do Rio de Janeiro

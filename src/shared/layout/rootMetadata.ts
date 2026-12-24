@@ -29,6 +29,37 @@ export const DEFAULT_SOCIAL_IMAGE = {
 export const SITE_DESCRIPTION =
   "Consultoria especializada em viagens internacionais, nacionais, ecoturismo e cruzeiros. Atendimento humano, seguro e personalizado com suporte do embarque ao retorno.";
 
+export interface PageSocialMetadataInput {
+  title: string;
+  description: string;
+  url: string;
+}
+
+/** Metadados sociais compartilhados por páginas com URL própria. */
+export function createPageSocialMetadata({
+  title,
+  description,
+  url,
+}: PageSocialMetadataInput): Pick<Metadata, "openGraph" | "twitter"> {
+  return {
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: SITE_NAME,
+      locale: "pt_BR",
+      type: "website",
+      images: [DEFAULT_SOCIAL_IMAGE],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [DEFAULT_SOCIAL_IMAGE],
+    },
+  };
+}
+
 /**
  * Metadata base compartilhada pelos dois root layouts (PT na raiz e idiomas
  * prefixados). Metadados de página sobrescrevem título e canonical.
@@ -40,30 +71,19 @@ export const rootMetadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  openGraph: {
+  ...createPageSocialMetadata({
     title: "CADIFE Tour — Consultoria de Viagens Sob Medida",
     description:
       "Planejamento completo, roteiros personalizados e suporte humanizado do embarque ao retorno.",
     url: SITE_ORIGIN,
-    siteName: SITE_NAME,
-    locale: "pt_BR",
-    type: "website",
-    images: [DEFAULT_SOCIAL_IMAGE],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "CADIFE Tour — Consultoria de Viagens Sob Medida",
-    description:
-      "Planejamento completo, roteiros personalizados e suporte humanizado do embarque ao retorno.",
-    images: [DEFAULT_SOCIAL_IMAGE],
-  },
+  }),
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "32x32" },
       { url: "/assets/brand/cadife-icon-192.png", sizes: "192x192", type: "image/png" },
-      { url: "/assets/brand/cadife-icon-full.png", sizes: "512x512", type: "image/png" },
+      { url: "/assets/brand/cadife-icon-full.png", sizes: "1206x1236", type: "image/png" },
     ],
-    apple: [{ url: "/assets/brand/cadife-icon-192.png", sizes: "180x180", type: "image/png" }],
+    apple: [{ url: "/assets/brand/cadife-icon-192.png", sizes: "192x192", type: "image/png" }],
   },
   robots: {
     index: true,

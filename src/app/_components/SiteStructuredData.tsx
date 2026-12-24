@@ -56,11 +56,13 @@ export function buildSiteStructuredData() {
 }
 
 export function SiteStructuredData() {
+  const jsonLd = JSON.stringify(buildSiteStructuredData()).replace(/</g, "\\u003c");
+
   return (
     <script
       type="application/ld+json"
       // Conteúdo estático e controlado pelo próprio site; nenhum dado de usuário.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(buildSiteStructuredData()) }}
+      dangerouslySetInnerHTML={{ __html: jsonLd }}
     />
   );
 }

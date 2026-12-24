@@ -41,12 +41,14 @@ export function DestinationBreadcrumb({ slug, locale, name }: DestinationBreadcr
     ],
   };
 
+  const breadcrumbJson = JSON.stringify(breadcrumbJsonLd).replace(/</g, "\\u003c");
+
   return (
     <>
       <script
         type="application/ld+json"
         // Conteúdo estático e controlado pelo próprio site; nenhum dado de usuário.
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: breadcrumbJson }}
       />
 
       <div className="border-b border-border bg-surface/40">
