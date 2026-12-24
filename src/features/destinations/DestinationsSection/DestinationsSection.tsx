@@ -93,13 +93,20 @@ export const DestinationsSection: React.FC = () => {
   }, [locale]);
 
   return (
-    <section id="destinos" className="scroll-mt-24 border-b border-border py-20 lg:py-28">
+    <section
+      id="destinos"
+      aria-labelledby="destinations-title"
+      className="scroll-mt-24 border-b border-border py-20 lg:py-28"
+    >
       <Container size="wide">
         <Reveal variant="editorial" className="mb-16 max-w-2xl">
           <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
             {t.badge}
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2
+            id="destinations-title"
+            className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+          >
             {t.title}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-foreground-muted sm:text-lg">

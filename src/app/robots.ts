@@ -1,13 +1,14 @@
 import type { MetadataRoute } from "next";
+import { absoluteUrl } from "@/shared/layout/rootMetadata";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || "https://cadifetour.com.br";
-
   return {
     rules: {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: `${baseUrl}/sitemap.xml`,
+    // Páginas internas/experimentais usam noindex no HTML; bloqueá-las aqui
+    // impediria o crawler de ver a diretiva. O robots.txt só aponta o sitemap.
+    sitemap: absoluteUrl("/sitemap.xml"),
   };
 }

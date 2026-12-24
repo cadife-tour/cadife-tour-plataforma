@@ -96,6 +96,9 @@ landings —, conforme `docs/GOOGLE_REVIEWS.md`.
 - canonical auto-referente por idioma;
 - `hreflang` PT/EN/ES com `x-default` em PT;
 - sitemap com uma entrada por variante e `alternates` absolutos;
+- imagem social própria 1200×630 em JPEG por destino (`/assets/og/<scene>.jpg`),
+  com dimensões e alt localizado em Open Graph/Twitter;
+- JSON-LD `BreadcrumbList` por landing e `TravelAgency`/`WebSite` global;
 - `html lang` definido no servidor (dois root layouts);
 - redirects 308 dos aliases antigos de raiz para `/destinos/<slug>`
   (incluindo `/brasil` → `/destinos/rio-de-janeiro`);
@@ -105,6 +108,15 @@ landings —, conforme `docs/GOOGLE_REVIEWS.md`.
   nesse idioma ao voltar;
 - links da home usam `destinationPath(slug, locale)`, então um visitante EN/ES
   não cai em landing portuguesa.
+
+## Dívida técnica
+
+- **Cartão social padrão reutiliza a cena Chile (#42).** `public/assets/og/default.jpg`
+  é byte-idêntico a `public/assets/og/chile.jpg` (mesmo SHA-256) e é usado como imagem
+  social padrão da home, de `/preferencias-de-cookies`, do fallback de destinos e de
+  `TravelAgency.image` no JSON-LD. A home ainda não possui cartão social neutro próprio;
+  follow-up: gerar um `default.jpg` neutro (ou cartão próprio da home/cookies), validar
+  que ele não duplica um card de destino e atualizar o `alt` se necessário.
 
 ## Decisão de escopo — Brasil
 
@@ -120,11 +132,13 @@ migração da URL atual.
 2. Criar `src/content/destinations/<slug>.ts` com os três idiomas.
 3. Registrar o arquivo em `src/content/destinations/index.ts`.
 4. Declarar `related` com slugs já publicados.
-5. Rodar `npm run test` — o teste `destination-landings-48` falha se faltar
+5. Gerar o derivado social 1200×630 em `public/assets/og/<scene>.jpg` a partir
+   do still oficial da Hero; o teste da issue #42 falha se ele não existir.
+6. Rodar `npm run test` — o teste `destination-landings-48` falha se faltar
    idioma, se houver título/descrição/H1 repetido ou se um link relacionado
    apontar para destino inexistente; `destination-trust-50` cobre o bloco de
    confiança compartilhado em PT/EN/ES.
-6. Conferir `npm run build`: cada variante precisa aparecer como SSG.
+7. Conferir `npm run build`: cada variante precisa aparecer como SSG.
 
 ## Limitações conhecidas
 

@@ -42,6 +42,7 @@ export const HowItWorksSection: React.FC = () => {
   return (
     <section
       id="como-funciona"
+      aria-labelledby="how-it-works-title"
       className="scroll-mt-24 border-b border-border bg-surface/30 py-20 lg:py-28"
     >
       <Container>
@@ -49,7 +50,10 @@ export const HowItWorksSection: React.FC = () => {
           <span className="text-xs font-bold uppercase tracking-wider text-brand-accent-text">
             {t.badge}
           </span>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+          <h2
+            id="how-it-works-title"
+            className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+          >
             {t.title}
           </h2>
           <p className="mt-4 text-base text-foreground-muted sm:text-lg">{t.subtitle}</p>
