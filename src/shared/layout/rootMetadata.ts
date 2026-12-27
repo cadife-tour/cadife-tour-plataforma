@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-const DEFAULT_SITE_URL = "https://cadifetour.com.br";
+const DEFAULT_SITE_URL = "https://cadifetour.com";
 
 /** Origem absoluta do site; sobrescrita por `NEXT_PUBLIC_APP_URL` em preview/staging. */
 export const SITE_URL = new URL(process.env.NEXT_PUBLIC_APP_URL || DEFAULT_SITE_URL);

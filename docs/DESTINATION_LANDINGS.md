@@ -93,6 +93,8 @@ landings —, conforme `docs/GOOGLE_REVIEWS.md`.
 
 ## SEO técnico
 
+- URL base padrão `https://cadifetour.com` (o domínio `.com.br` redireciona
+  para `.com`), com `NEXT_PUBLIC_APP_URL` como override em preview/staging;
 - canonical auto-referente por idioma;
 - `hreflang` PT/EN/ES com `x-default` em PT;
 - sitemap com uma entrada por variante e `alternates` absolutos;

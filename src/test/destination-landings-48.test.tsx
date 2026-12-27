@@ -239,10 +239,10 @@ describe("Landings de destino — metadata e SEO técnico (#52)", () => {
     expect(chileEn).toBeDefined();
     expect(chileEs).toBeDefined();
     expect(chile?.alternates?.languages).toMatchObject({
-      "pt-BR": "https://cadifetour.com.br/destinos/chile",
-      en: "https://cadifetour.com.br/en/destinos/chile",
-      es: "https://cadifetour.com.br/es/destinos/chile",
-      "x-default": "https://cadifetour.com.br/destinos/chile",
+      "pt-BR": "https://cadifetour.com/destinos/chile",
+      en: "https://cadifetour.com/en/destinos/chile",
+      es: "https://cadifetour.com/es/destinos/chile",
+      "x-default": "https://cadifetour.com/destinos/chile",
     });
     // home + preferências de cookies + três idiomas por destino
     expect(entries).toHaveLength(2 + destinationPages.length * 3);
