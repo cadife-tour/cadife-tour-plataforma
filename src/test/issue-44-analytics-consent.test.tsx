@@ -211,11 +211,11 @@ describe("Issue #44 — consentimento local (Rota A)", () => {
         NEXT_PUBLIC_ANALYTICS_PROVIDER: "umami",
         NEXT_PUBLIC_UMAMI_WEBSITE_ID: "site",
         NEXT_PUBLIC_UMAMI_SCRIPT_URL: "https://analytics.example.com/script.js",
-        NEXT_PUBLIC_UMAMI_DOMAINS: "cadifetour.com.br, www.cadifetour.com.br",
+        NEXT_PUBLIC_UMAMI_DOMAINS: "cadifetour.com, www.cadifetour.com",
       })
     ).toMatchObject({
       hostUrl: "https://analytics.example.com",
-      domains: ["cadifetour.com.br", "www.cadifetour.com.br"],
+      domains: ["cadifetour.com", "www.cadifetour.com"],
     });
   });
 

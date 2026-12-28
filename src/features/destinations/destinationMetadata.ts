@@ -4,7 +4,11 @@ import type { DestinationCopy } from "@/content/destinations/types";
 import { destinationPages } from "@/content/destinationPages";
 import { getDestinationCopy } from "@/content/destinations";
 import { destinationAlternates, destinationPath } from "@/core/routing/destinations";
-import { destinationStillImage } from "./DestinationLanding/destinationMedia";
+import {
+  DESTINATION_SOCIAL_IMAGE_HEIGHT,
+  DESTINATION_SOCIAL_IMAGE_WIDTH,
+  destinationStillImage,
+} from "./DestinationLanding/destinationMedia";
 
 export type DestinationPageEntry = (typeof destinationPages)[number];
 
@@ -34,6 +38,13 @@ export function buildDestinationMetadata(
 ): Metadata {
   const url = destinationPath(slug, locale);
   const image = destinationStillImage(page.scene);
+  const socialImage = {
+    url: image,
+    width: DESTINATION_SOCIAL_IMAGE_WIDTH,
+    height: DESTINATION_SOCIAL_IMAGE_HEIGHT,
+    type: "image/jpeg",
+    alt: copy.meta.title,
+  };
 
   return {
     title: copy.meta.title,
@@ -42,6 +53,10 @@ export function buildDestinationMetadata(
       canonical: url,
       languages: destinationAlternates(slug),
     },
+    robots: {
+      index: true,
+      follow: true,
+    },
     openGraph: {
       title: copy.meta.title,
       description: copy.meta.description,
@@ -49,13 +64,13 @@ export function buildDestinationMetadata(
       siteName: "CADIFE Tour",
       locale: openGraphLocale[locale],
       type: "website",
-      images: [{ url: image, alt: copy.meta.title }],
+      images: [socialImage],
     },
     twitter: {
       card: "summary_large_image",
       title: copy.meta.title,
       description: copy.meta.description,
-      images: [image],
+      images: [socialImage],
     },
   };
 }

@@ -6,6 +6,8 @@ import { ContinuousJourneyHero } from "@/features/travel-experience/components/C
 
 export const metadata: Metadata = {
   title: "CADIFE Tour — Jornada contínua",
+  description:
+    "Versão alternativa da página inicial da CADIFE Tour com jornada contínua de destinos.",
   robots: { index: false, follow: true },
   alternates: { canonical: "/" },
 };
